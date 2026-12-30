@@ -121,7 +121,6 @@ const ORD = {
   "oppsirkulering": "å gjøre om noe brukt til noe nytt og mer verdifullt",
   "prosessbok": "bok der du samler skisser, prøver, valg og feil mens du arbeider",
   "prototype": "en enkel utgave som er laget for å prøves",
-  "rakel": "gumminal som drar fargen gjennom duken i silketrykk",
   "sarg": "listene under setet på en stol eller plata på et bord, som holder beina sammen",
   "siktemåling": "å måle med blyanten på strak arm når du tegner",
   "sjablong": "plate med hull som fargen går gjennom",
@@ -146,7 +145,7 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
 
     «De er til dere», sier Torill Hagen. Hun leder styret i forsamlingshuset Fram, det hvite huset nede ved kaia. Huset er stengt fordi inngangen og taket skal bygges om. Lørdag 8. mai åpner det igjen, og før den tid skal stolene være hele. «Halvparten av dem knirker. Tre har vært satt vekk siden i vår fordi noen holdt på å dette av.»`,
     { f: fig(640, 360, R(0, 0, 640, 252, "#ece4cf", 0, 0) + R(0, 252, 640, 108, "#c49a66", 0, 0) + strek("M0 252H640", "#7d5a34", 3) + rekke(7, 1, {}, { s: .155, dx: 89, y: 266 }) + rekke(7, 8, {}, { s: .155, dx: 89, y: 350 }), "Fjorten grønne stoler på to rekker, med numrene 1 til 14 malt på ryggen."), t: "Stolene fra Fram. Numrene ble malt på i 1961.", stor: true },
-    `Stolene er grønne. De har fire bein, et flatt sete og to brett til å lene seg mot. På ryggen er det malt et nummer fra 1 til 14. De er ikke spesielt pene og ikke spesielt stygge. De ligner på stoler.
+    `Stolene er grønne. De har fire bein, et flatt sete og to brett til å lene seg mot. På ryggen er det malt et nummer fra 1 til 14. Ingen ville snudd seg etter dem. De ligner på stoler.
 
     «Én ting til», sier Torill og tar et messingskilt opp av lomma. Det har hengt i gangen siden huset fylte femti år. Hun vil ha et nytt, for dette er så slitt at det nesten ikke kan leses. Det som skal stå på det nye, må klassen finne ut.`,
     { f: fig(600, 170, R(20, 10, 560, 146, "#d9b65a", 8, 4, "#7a5d1c") + C(44, 34, 7, "#8a6a22", 2) + C(556, 34, 7, "#8a6a22", 2) + C(44, 132, 7, "#8a6a22", 2) + C(556, 132, 7, "#8a6a22", 2) + TX(300, 70, "DE FJORTEN STOLENE I DETTE HUSET", { s: 22, f: "#4c3808", v: 700 }) + TX(300, 104, "ER LAGET AV SNEKKER", { s: 22, f: "#4c3808", v: 700 }) + TX(300, 136, "NILS AASEN · 1958", { s: 22, f: "#4c3808", v: 700 }), "Messingskilt med teksten: De fjorten stolene i dette huset er laget av snekker Nils Aasen, 1958."), t: "Skiltet fra 1987. Den nye teksten skal være ferdig til 8. mai." },
@@ -222,7 +221,7 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
       { tab: [["Jobben", "Verktøyet"], ["merke rett vinkel", "vinkelhake"], ["dele en list nøyaktig", "ryggsag i gjæringskasse"], ["gjøre en flate jevn", "høvel"], ["hugge ut et hakk", "stemjern og klubbe"], ["runde en kurve", "rasp, så fil, så sandpapir"], ["holde mens limet tørker", "tvinge"]], t: "Alle bildene og forklaringene står i 7B." },
       `### Målestreken har også en tykkelse
       En blyantstrek er rundt en halv millimeter bred, og et sagspor er gjerne en til to. Sager du midt på streken, blir delen for kort. Derfor merker du siden som skal bort med skravering, og sager **ved siden av streken**, så halve streken står igjen på det du skal beholde.`,
-      { eks: "En list på 900 mm skal deles i fire like deler. Sagsporet er 1,5 mm bredt. Hvor lange blir delene?", los: ["Fire deler trenger tre kutt.", "Tre kutt blir til 3 · 1,5 mm = 4,5 mm sagflis.", "900 − 4,5 = 895,5 mm igjen, og 895,5 : 4 = 223,9 mm.", "Merker du alle delene på 225 mm før du sager, blir den siste 4,5 mm for kort. Mål, sag, mål på nytt."] },
+      { eks: "En list på 900 mm skal deles i fire like deler. Sagsporet er 1,5 mm bredt. Hvor lange blir delene?", los: ["Fire deler trenger tre kutt.", "Tre kutt blir til 3 · 1,5 mm = 4,5 mm sagflis.", "900 − 4,5 = 895,5 mm igjen, og 895,5 : 4 = 223,9 mm.", "Merker du av 225, 450 og 675 mm på forhånd, spiser saga av delene: Den første blir 225 mm og de tre andre 223,5. Mål, sag, mål på nytt."] },
       `### Når maskinen har motor
       En drill er en motor med to innstillinger som betyr noe. **Momentringen** bestemmer når den slutter å dra i skruen, så hodet ikke forsvinner ned i treet. **Bryteren** styrer farten: Jo lenger inn du trykker, desto fortere går den. Begynn sakte til boret har fått tak.`,
       { f: F.bilde("drill_deler", { navn: true }), t: "Momentring på lavt tall til små skruer, på bortegnet når du borer", stor: true },
@@ -249,7 +248,7 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
     ] }
 ,
     { navn: "Tre som holder sammen", ferd: ["kh8-tre"], antall: [2, 1, 2, 1, 1], inn: [
-      `«Hvor mye tyngre?» spør Viggo. Klassen låner badevekta til sykepleieren. Matheo veier seg selv, først uten og så med en stol. Nummer 1 til 13 veier omtrent 4,1 kg. Nummer 14 veier 4,4.
+      `«Hvor mye tyngre?» spør Viggo. Klassen låner ei badevekt. Matheo legger ei plate på vekta, leser av, setter en stol oppå og trekker fra plata. Nummer 1 til 13 veier omtrent 4,1 kg. Nummer 14 veier 4,4.
 
       Målene er de samme. Da må det være noe med materialet.`,
       `### Les fibrene først
@@ -278,14 +277,14 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
       { regel: `En klut med **linolje** kan ta fyr av seg selv når den ligger krøllet sammen. Oljen blir varm mens den tørker, og varmen slipper ikke ut. Legg kluten i vann eller i en tett metallboks med lokk med en gang.
 
       Slipestøv er skadelig å puste inn. Bruk avsug, støvsug i stedet for å koste, og bruk maske når læreren sier det.`, navn: "To ting som ikke synes farlige" },
-      arbeid(2, "bordskåner i halvt i halvt", { tid: "tre skoletimer", trenger: "to lister av bjørk eller furu, 20 × 40 × 180 mm, ryggsag, vinkelhake, stemjern, klubbe, tvinge, trelim, sandpapir P80, P120 og P180.", bytt: "Har du ikke stemjern, sager du mange tette kutt og filer bort resten. Tvingen kan være en bunke bøker med bakepapir imellom.", trygt: "Spenn fast lista. Begge hendene bak eggen på stemjernet, alltid. Har du langt hår, setter du det opp." }),
+      arbeid(2, "bordskåner i halvt i halvt", { tid: "tre skoletimer", trenger: "to lister av bjørk eller furu, 20 × 40 × 180 mm, ryggsag, vinkelhake, stemjern, klubbe, tvinge, trelim, sandpapir P80, P120 og P180, olje som er laget for skjærefjøler, klut.", bytt: "Har du ikke stemjern, sager du mange tette kutt og filer bort resten. Tvingen kan være en bunke bøker med bakepapir imellom.", trygt: "Spenn fast lista. Begge hendene bak eggen på stemjernet, alltid. Har du langt hår, setter du det opp." }),
       { f: fig(640, 250, G(20, 40, 1, R(0, 50, 250, 56, BJORK, 2) + R(97, 50, 56, 56, "#c9a469", 0) + mm(0, 34, 250, 34, "180") + mm(97, 128, 153, 128, "40", { under: 1 }) + mm(0, 128, 97, 128, "70", { under: 1 }) + mm(153, 128, 250, 128, "70", { under: 1 }) + TX(125, 194, "ovenfra", { s: 18 })) + G(330, 40, 1, P("M0 62H97V76H153V62H250V90H0Z", BJORK) + mm(0, 34, 250, 34, "180") + TX(276, 84, "20", { s: 18, f: BLA, v: 700 }) + strek("M256 62V90M252 62h8M252 90h8", BLA, 1.8) + pil(125, 48, 125, 72, ROD) + TX(125, 126, "hakket er 10 dypt", { s: 18, f: ROD }) + TX(125, 194, "fra siden", { s: 18 })), "Lista sett ovenfra og fra siden. Den er 180 millimeter lang, 40 bred og 20 tykk. Hakket er 40 millimeter bredt, 10 dypt og begynner 70 millimeter fra hver ende."), t: "Alle mål i mm. 70 + 40 + 70 = 180.", stor: true },
-      `1. Merk hakket på begge listene. Det ene hakket er på oversiden og det andre på undersiden når delene ligger i kryss.
-      2. Sag, hugg og prøv, slik eksempelet viser.
-      3. Puss listene med P80 før du limer. Etterpå kommer du ikke til i hjørnene.
+      `1. Puss listene med P80 først. Pusser du sidene etter at hakket er laget, blir skjøten løs.
+      2. Merk hakket på begge listene. Det ene hakket er på oversiden og det andre på undersiden når delene ligger i kryss.
+      3. Sag, hugg og prøv, slik eksempelet viser.
       4. Stryk et tynt lag lim i begge hakkene. Sett sammen, kontroller med vinkelhaken, og sett på tvinge. Tørk bort lim som kommer ut, med en fuktig klut.
       5. La det stå så lenge det står på flaska. Puss med P120 og P180, og ta av de skarpe kantene.
-      6. Gni inn med matolje, eller la treet være som det er.`,
+      6. Gni inn med oljen, tørk av det som blir liggende, og ta hånd om kluten slik ramma over sier. Du kan også la treet være som det er.`,
       sjekk("Bordskåneren", "den ligger flatt uten å vippe, vinkelhaken viser 90 grader, og et papirark ikke går inn i skjøten.", "Vipper den, er ett av hakkene for grunt: Puss undersiden mot et sandpapir som ligger flatt på bordet. Er det glipe i siden, blander du slipestøv og trelim og fyller den.", "Gjør endene skrå, kutt et mønster av hakk langs kanten, eller lag en utgave der listene krysser utenfor midten.")
     ], oppg: [
       { grad: 1, sp: "Du skal lage en huskestang som skal tåle vekten av et barn. Skal fibrene gå langs stanga eller på tvers? Hvorfor?", svar: "På langs. Tre er sterkest når kreftene går på langs av fibrene. Går de på tvers, kan stanga knekke." },
@@ -316,7 +315,7 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
       kv("maanekrukke", 360),
       `Månekrukka fra Korea er satt sammen av to skåler, rand mot rand, akkurat slik du skjøter lærhard leire. Se etter hvor halvdelene møtes. Formen er ikke lik på begge sider, og mange setter pris på nettopp det.
 
-      Krukka fra Peru under er laget uten dreieskive, i former. Den er både et portrett av et bestemt menneske og en beholder å helle fra. Hanken er en bue som blir til en tut.`,
+      Krukka fra Peru under er laget uten dreieskive, i former. Den er både et portrett, trolig av et bestemt menneske, og en beholder å helle fra. Hanken er en bue som blir til en tut.`,
       kv("moche", 280),
       arbeid(3, "en boks av plater", { tid: "to timer, pluss minst en uke med tørking og to brenninger", trenger: "omtrent 1 kg leire, to lister på 7 mm, kjevle, tøystykke, papp til maler, kniv, slikker, pensel, svamp, linjal.", bytt: "Har skolen ikke ovn, bruker du selvherdende leire og lager en boks til binders eller nøkler, ikke til mat.", trygt: "Tørk opp med våt svamp. Ovnen er de voksnes jobb." }),
       { f: fig(640, 250, G(20, 14, 1, R(0, 0, 130, 130, "#a08d7d", 2) + TX(65, 72, "bunn", { s: 19 }) + mm(0, 150, 130, 150, "100", { under: 1 })) + G(210, 14, 1, R(0, 40, 130, 91, "#b3a08f", 2) + TX(65, 92, "2 vegger", { s: 19 }) + mm(0, 150, 130, 150, "100", { under: 1 }) + mm(-14, 40, -14, 131, "70")) + G(394, 14, 1, R(0, 40, 112, 91, "#b3a08f", 2) + TX(56, 92, "2 vegger", { s: 19 }) + mm(0, 150, 112, 150, "86", { under: 1 }) + mm(-14, 40, -14, 131, "70")) + G(536, 14, 1, R(0, 70, 96, 40, "#a08d7d", 2) + strek("M8 82V98M88 82V98M8 90H88", S, 2) + TX(48, 60, "prøvebit", { s: 18 }) + TX(48, 136, "100", { s: 18, f: BLA })) + TX(320, 236, "Mål i mm. Leira er 7 mm tykk.", { s: 18, v: 500 }), "Fire maler: en bunn på 100 ganger 100 millimeter, to vegger på 100 ganger 70, to vegger på 86 ganger 70, og en prøvebit med et merke på 100 millimeter."), t: "To av veggene står mellom de andre. 100 − 7 − 7 = 86.", stor: true },
@@ -360,13 +359,13 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
       { f: F.trygg("symaskin"), t: "Hendene ligger flatt på hver side. Ta foten av pedalen før du trer nåla eller flytter noe." },
       `Må du sy for hånd, er **attersting** det sterkeste av de enkle stingene. Oppå ligger de tett i tett, og under er de dobbelt så lange.`,
       steg("attersting", { til: 2, tekst: true, min: 220 }), steg("attersting", { fra: 3, tekst: true, min: 220 }),
-      arbeid(4, "mappe til nettbrett", { tid: "to–tre timer", trenger: "et gammelt par dongeribukser, sytråd, stoffsaks, skredderkritt, knappenåler, målebånd, strykejern, symaskin med nål nr. 90 eller 100.", bytt: "Kanvas, et gammelt forheng eller tykk ull virker like godt. Uten symaskin syr du attersting for hånd og bruker en time til.", trygt: "Ta ut nålene før de kommer til trykkfoten. Strykejernet står på høykant når du ikke bruker det." }),
+      arbeid(4, "mappe til nettbrett", { tid: "to–tre timer", trenger: "et gammelt par dongeribukser, sytråd, stoffsaks, skredderkritt, knappenåler, målebånd, strykejern, symaskin med nål nr. 90 eller 100.", bytt: "Kanvas, et gammelt forheng eller tykk ull virker like godt. Er buksebeinet for smalt eller for kort, syr du sammen to stykker og legger til 1,5 cm sømrom på hvert av dem. Uten symaskin syr du attersting for hånd og bruker en time til.", trygt: "Ta ut nålene før de kommer til trykkfoten. Strykejernet står på høykant når du ikke bruker det." }),
       { eks: "Nettbrettet er 25 cm langt, 18 cm bredt og 1 cm tykt. Mappa sys av ett stykke stoff som brettes i bunnen. Hvor stort må stykket være?", los: ["Bredden: 18 cm + 2 cm for tykkelsen + 1,5 cm sømrom på hver side = 23 cm.", "Høyden på én side: 25 cm + 1 cm for tykkelsen og 1 cm luft = 27 cm.", "Øverst skal det være en fald på 1 + 2 = 3 cm. Hver side blir 27 + 3 = 30 cm.", "Stykket brettes i bunnen: 2 · 30 = 60 cm. Klipp 23 × 60 cm, med de 60 langs trådretningen."] },
       { f: fig(640, 280, G(30, 14, 1, R(0, 0, 92, 240, "#8fb0cc", 2) + strek("M0 12H92M0 228H92", S, 1.8, 'stroke-dasharray="6 5"') + strek("M0 120H92", ROD, 2.4, 'stroke-dasharray="10 6"') + mm(108, 0, 108, 240, "60 cm").replace(/rotate\(-90 99/, "rotate(-90 126").replace('x="99"', 'x="126"') + TX(46, 262, "23 cm", { s: 18, f: BLA })) + pil(196, 134, 250, 134) + G(276, 74, 1, P("M0 0H92V120H0Z", "#8fb0cc") + strek("M6 0V120M86 0V120", ROD, 2.4, 'stroke-dasharray="7 5"') + TX(46, 146, "rett mot rett,", { s: 17, v: 500 }) + TX(46, 168, "sy sidene", { s: 17, v: 500 })) + pil(400, 134, 454, 134) + G(486, 74, 1, P("M0 0H82V118H0Z", "#5e86aa") + strek("M0 12H82", GUL, 2.4, 'stroke-dasharray="6 4"') + P("M8 0V-22H74V0", "#3a3f4a") + TX(41, 146, "vreng, press", { s: 17, v: 500 })), "Et stykke stoff på 23 ganger 60 centimeter brettes på midten, sys i sidene og vrenges."), stor: true },
       `1. Mål *ditt* nettbrett, og regn slik eksempelet viser. Klipp langs trådretningen, helst der buksa er hel.
       2. Sy en prøve på to lag restestoff. Se på begge sidene av sømmen.
       3. Fald begge kortsidene: 1 cm inn, press, 2 cm inn, press, og sy like ved den innerste kanten.
-      4. Brett stykket på midten, rette mot rette. Fest nåler på tvers, og sy sidene 1,5 cm fra kanten. Sy litt fram og tilbake i begge ender.
+      4. Brett stykket på midten, rette mot rette. Fest nåler på tvers, og sy sidene 1,5 cm fra kanten. Sy litt fram og tilbake i begge ender, og gå sakte over faldene. Der er det seks lag stoff.
       5. Klipp de to hjørnene i bunnen på skrå, uten å klippe i sømmen. Sikksakk kantene, vreng, og press.`,
       sjekk("Mappa", "nettbrettet glir ned uten å sitte løst, og du kan dra i sømmen uten at det kommer lys gjennom den.", "Er den for trang, syr du en ny søm 5 mm nærmere kanten og spretter opp den gamle. Er den for løs, syr du en ny innenfor.", "La baklomma på buksa bli en lomme på mappa. Da må du planlegge hvor den havner, før du klipper.")
     ], oppg: [
@@ -423,7 +422,7 @@ bok("kunst-8", { navn: "Kunst og håndverk 8", under: "Stol nr. 14", fag: ["kuns
       **Slik vet du at det holder:** De fire hjørnene møtes i midten med høyst 3 mm feil, og trekket måler 40 cm hver vei.`, navn: "Pute av fire plagg (to–tre timer)" },
       kv("rosekiste", 480),
       `Kista er fra 1796 og laget av gran med beslag av jern. Se på hjørnene, der jernet tar imot støtene. På slike kister malte man ofte navn eller forbokstaver og årstall. Den som hadde en kiste med navnet sitt på, passet på den. Å vite hvem noe tilhører, og hvem som laget det, er også en måte å gi det et langt liv på.`,
-      arbeid(5, "en lapp som skal synes", { tid: "en til to timer", trenger: "et plagg med hull, en lapp av et stoff med samme slags fiber, tråd i en farge som synes (perlegarn eller sytråd lagt dobbelt), synål, nåler, saks, strykejern.", bytt: "Er hullet i strikk, stopper du det i stedet: Se framgangsmåten i 7C.", trygt: "Legg noe hardt inni ermet eller beinet, så du ikke syr gjennom begge lagene, eller inn i lårbeinet." }),
+      arbeid(5, "en lapp som skal synes", { tid: "en til to timer", trenger: "et plagg med hull, en lapp av et stoff med samme slags fiber, tråd i en farge som synes (perlegarn eller sytråd lagt dobbelt), synål, nåler, saks, strykejern.", bytt: "Er hullet i strikk, stopper du det i stedet: Se framgangsmåten i 7C.", trygt: "Legg noe hardt inni ermet eller beinet, så du ikke syr gjennom begge lagene. Ta alltid av deg plagget før du syr i det." }),
       steg("lapp", { til: 2, tekst: true, min: 230 }), steg("lapp", { fra: 3, tekst: true, min: 230 }),
       `Lappen skal være minst 2 cm større enn hullet på alle sider, og kantene brettes 1 cm. Er hullet 4 × 6 cm, blir den ferdige lappen 8 × 10 cm, og du klipper 10 × 12 cm. Sy rundt kanten først. Sy så flere rader med forsting tvers over hele lappen, med en halv centimeter mellom radene. Da bærer hele flaten draget, ikke bare kanten.`,
       sjekk("Lappen", "plagget ligger flatt, og stoffet rundt hullet ikke strammer når du beveger deg i det.", "Bølger lappen seg, er den tråklet for stramt eller klippet på skrå av trådretningen. Sprett opp én side, legg den flat, og sy på nytt.", "Bruk radene med sting til å tegne noe: et rutenett, bølger eller et kart. Ingen skal være i tvil om at det er med vilje."),

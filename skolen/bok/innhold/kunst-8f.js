@@ -60,7 +60,7 @@ BOKER["kunst-8"].mer.push(() => [
       { eks: "Hedvig har ti timer. Hvordan kan hun dele dem i en fordypning i tekstil?", los: ["Oppdraget: tre poser til knaggene på stolene, med synlig søm.", "Idé og ti skisser: 1 time. Prøvelapper med tre sting: 1 time.", "Mønster og prototype i gammelt laken: 2 timer.", "Søm: 4 timer.", "Feil og endringer: 1 time. Bilder, tekst og oppheng: 1 time.", "Sum: 1 + 1 + 2 + 4 + 1 + 1 = 10. Hun har satt av tid til å ta feil, og det er det de fleste glemmer."] },
       `### Tre elever, tre veier
       Slik valgte tre av dem i 8A.`,
-      { tab: [["", "Silje", "Matheo", "Bashir"], ["Oppdrag", "fem portretter av hender som arbeider", "krakk til gangen hjemme, uten skruer", "fotofortelling fra et naust"], ["Undersøkte", "hvordan lyset viser alder", "om en kryssfelling holder", "hvor mye han kan vise uten folk"], ["Gikk galt", "alle hendene lå stille", "hakket ble 2 mm for bredt", "førti like bilder"], ["Endret", "tegnet mens de skrelte poteter", "limte inn flis og byttet side", "bestemte seg for bare høyre lys"], ["Ferdig når", "en annen ser hva hver hånd gjør", "den tåler at faren hans hopper", "ti bilder gir en dag"]], t: "Legg merke til raden «Gikk galt». Alle tre har noe der." },
+      { tab: [["", "Silje", "Matheo", "Bashir"], ["Oppdrag", "fem portretter av hender som arbeider", "krakk til gangen hjemme, uten skruer", "fotofortelling fra et naust"], ["Undersøkte", "hvordan lyset viser alder", "om en kryssfelling holder", "hvor mye han kan vise uten folk"], ["Gikk galt", "alle hendene lå stille", "hakket ble 2 mm for bredt", "førti like bilder"], ["Endret", "tegnet mens de skrelte poteter", "limte inn flis og byttet side", "bestemte seg for bare høyre lys"], ["Ferdig når", "en annen ser hva hver hånd gjør", "den tåler at faren hans står på den", "ti bilder gir en dag"]], t: "Legg merke til raden «Gikk galt». Alle tre har noe der." },
       `Bashirs nittende bilde viser en båt med to bokstaver på baugen. Under står det: «Jeg så etter en stol her inne i to timer. Da jeg sluttet, så jeg båten.»`,
       `### Når det stopper
       Alle fordypninger har en uke der ingenting virker. Da er det tre ting som pleier å hjelpe.
@@ -73,7 +73,7 @@ BOKER["kunst-8"].mer.push(() => [
       { gjor: `Skriv oppdraget ditt på fem linjer. Bytt med en annen. Still hverandre bare to spørsmål: «Hvordan ser jeg at du er ferdig?» og «Hva kan gå galt?». Skriv om oppdraget etterpå. Lag en tidslinje med datoer, og regn baklengs fra den dagen det skal stå ferdig.`, navn: "Et oppdrag som holder (45 minutter)" }
     ], oppg: [
       { grad: 1, sp: "Hvilket oppdrag er tydeligst? a) Jeg skal lage noe fint i leire. b) Jeg skal lage tre krus som kan stables, til kjøkkenet på Fram.", svar: "b). Det sier hva, hvor mange, til hvem og et krav som kan prøves: at de kan stables." },
-      { grad: 2, sp: "Gjør «jeg vil tegne mer» om til et oppdrag med fem linjer.", svar: "For eksempel: Hva: en serie på seks tegninger av kjøkkenbordet hjemme. Til hvem: familien, skal henge i gangen. Undersøke: hvordan lyset endrer formene gjennom døgnet. Rammer: blyant og ett kull, A4, åtte timer. Ferdig når: alle seks er tegnet fra samme sted, og en annen kan legge dem i riktig rekkefølge etter lyset." },
+      { grad: 2, sp: "Gjør «jeg vil tegne mer» om til et oppdrag med fem linjer.", svar: "For eksempel: Hva: en serie på seks tegninger av kjøkkenbordet hjemme. Til hvem: familien, skal henge i gangen. Undersøke: hvordan lyset endrer formene gjennom døgnet. Rammer: blyant og kull, A4, åtte timer. Ferdig når: alle seks er tegnet fra samme sted, og en annen kan legge dem i riktig rekkefølge etter lyset." },
       { grad: 3, sp: "Du har 12 timer. Lag en tidsplan der minst en firedel går til idé og prøver, og en tidel til feil.", svar: "En firedel av 12 er 3 timer, og en tidel er 1,2 timer. For eksempel: idé og prøver 3, prototype 2, utførelse 4,5, feil og endringer 1,5, dokumentasjon og oppheng 1. Sum: 3 + 2 + 4,5 + 1,5 + 1 = 12." },
       { grad: 4, sp: "Hvorfor kan en trang ramme gi flere ideer enn helt fritt valg? Bruk et arbeid du har gjort i år som eksempel.", svar: "Når noe er bestemt, slipper du å lete overalt og kan bruke kreftene på variasjoner. Et eksempel er bildet med ett motiv og tre fargevalg: Fordi motivet var låst, ble fargene det du undersøkte. Svaret bør vise til noe du selv har laget." },
       { grad: 5, sp: "En i klassen velger foto «fordi det går fort». Hva ville du spurt om, og hvordan kan foto bli en like dyp fordypning som et møbel?", svar: "Spør: Hva vil du undersøke, og hvordan vet du når du er ferdig? Foto blir dypt når det er et tydelig spørsmål, mange forsøk med én endring om gangen, notater om blender, tid og lys, et strengt utvalg og en rekkefølge som gir mening. Tiden går da til å se, velge og ta om igjen, ikke til å trykke på knappen." }
@@ -85,7 +85,7 @@ BOKER["kunst-8"].mer.push(() => [
       `### Hva som skal være med
       - **Utgangspunktet:** oppdraget, og hva som satte deg på sporet.
       - **Inspirasjonen:** hvem du har sett på. Skriv navn, tittel og sted. Det er ikke juks å se på andre. Det er juks å late som om du ikke gjorde det.
-      - **Skisser og prøver:** også de stygge, med dato.
+      - **Skisser og prøver:** også de du forkastet, med dato.
       - **Valgene:** hva du valgte, *fordi* …
       - **Feilene:** hva som gikk galt, og hva du gjorde da.
       - **Resultatet:** bilder fra flere sider, i godt lys, med noe som viser størrelsen.`,
@@ -142,7 +142,7 @@ BOKER["kunst-8"].mer.push(() => [
 
       Hun snur fotografiet så alle ser baksiden. *Fra venstre: Borghild, Inga, Solveig, Dagny.*
 
-      «Vi har brukt fem måneder på å finne ut hvem som sto *bak* kameraet. Det er fire mennesker *foran* det. De eide rommet stolen ble malt i. Det er en av dem som sitter på den. Og vi har ikke spurt om en eneste.»
+      «Vi har brukt over fire måneder på å finne ut hvem som sto *bak* kameraet. Det er fire mennesker *foran* det. De brukte rommet stolen ble malt i, og stolen står rett ved siden av dem. Og vi har ikke spurt om en eneste.»
 
       Ingen sier noe. Så reiser Bashir seg og henter telefonen.`,
       `### «Mor»
@@ -163,7 +163,7 @@ BOKER["kunst-8"].mer.push(() => [
       «Det passer på *alle*», sier han.`,
       { regel: `**Nr. 14 er ikke den siste stolen. Den er den første.**
 
-      Dagny Strand var sydame og 22 år gammel våren 1951 da hun tegnet den, klippet mønster til den og bygde den til systua på loftet. Snekker Nils Aasen lånte den i 1958 og laget tretten etter den. Han skrev det rett ut på regningen: *etter modell*.`, navn: "Svaret" },
+      Dagny Strand var sydame og fylte 22 år i 1951. Den våren tegnet hun stolen, klippet mønster til den og bygde den til systua på loftet. Snekker Nils Aasen lånte den i 1958 og laget tretten etter den. Han skrev det rett ut på regningen: *etter modell*.`, navn: "Svaret" },
       `### Papiret som bekrefter
       Nå vet Torill hvilket ord hun skal lete etter. Hun finner det på en halvtime.`,
       { f: papirfram(["Møtebok for Huset Fram", "Mandag 3. mars 1958. Sak 4: Stoler", "Syforeningen ber om fjorten stoler til basaren.", "Vi har én fra før. Snekker Aasen får låne den", "med seg og lager tretten etter den.", "Vedtatt. Alle males i samme farge."]), t: "Fra møteboka", stor: true },
@@ -178,7 +178,7 @@ BOKER["kunst-8"].mer.push(() => [
       { snakk: "Hvilke yrker så du for deg da du leste om stolen? Var du mer våken enn 8A? Finn en ting hjemme uten navn på. Hvem kan ha laget den, og hvem kan du spørre?" },
       `### Stol nummer femten
       «Skal det ikke være én til?» sier Unni før hun går. «Når dere først har mønsteret.»`,
-      arbeid(21, "en stol i full størrelse", { tid: "ti til tolv timer, gjerne to eller tre sammen", trenger: "høvlet furu etter kapplista, 32 treplugger på 8 × 40 mm, trelim, håndsag og gjæringskasse, bor på 8 mm med dybdemerke, vinkel, fire tvinger, klubbe, sandpapir 80, 120 og 180, maling eller olje.", bytt: "Finner dere ikke bord på 30 × 30 mm, kan læreren høvle dem til, eller dere kan bruke en litt annen tykkelse og regne alt om. Skruer i stedet for plugger går fortere. Er verkstedet for lite, lager du modellen i 1 : 5 fra kapittel 2 ferdig.", trygt: "Fest alt før du sager og borer. Vernebriller ved boring, og hår og snorer unna. Søylebor bruker dere bare der dere har fått opplæring og læreren sier ja." }),
+      arbeid(21, "en stol i full størrelse", { tid: "ti til tolv timer, gjerne to eller tre sammen", trenger: "høvlet furu etter kapplista, 32 treplugger på 8 × 40 mm, trelim, fire små vinkler med skruer på 15 mm til setet, kritt, håndsag og gjæringskasse, bor på 8 mm med dybdemerke, skrutrekker, vinkel, fire tvinger, klubbe, sandpapir 80, 120 og 180, maling eller olje.", bytt: "Finner dere ikke bord på 30 × 30 mm, kan læreren høvle dem til, eller dere kan bruke en litt annen tykkelse og regne alt om. Skruer i stedet for plugger går fortere. Er verkstedet for lite, lager du modellen i 1 : 5 fra kapittel 2 ferdig.", trygt: "Fest alt før du sager og borer. Vernebriller ved boring, og hår og snorer unna. Søylebor bruker dere bare der dere har fått opplæring og læreren sier ja." }),
       { tab: [["Del", "Antall", "Lengde", "Tverrmål"], ["forbein", "2", "410", "30 × 30"], ["bakbein", "2", "800", "30 × 30"], ["sarg", "4", "300", "60 × 20"], ["stag", "2", "300", "30 × 20"], ["ryggbrett", "2", "300", "80 × 20"], ["sete, limt", "1", "400", "380 × 20"]], t: "Kappliste, mål i millimeter" },
       { f: V.plugg(), t: "Hullene i de to flatene sitter i ulik høyde. Da går pluggene forbi hverandre inne i beinet.", stor: true },
       `1. **Sete først.** Lim fire bord på 95 × 20 mm kant i kant (4 · 95 = 380). La det stå i tvinger til neste dag.
@@ -188,7 +188,7 @@ BOKER["kunst-8"].mer.push(() => [
       5. **Tørrmonter** alt uten lim. Mål diagonalene. Er de like lange, er rammen rett.
       6. **Lim sidene** først: ett forbein, ett bakbein, sarg og stag. Lag to.
       7. **Bind sammen** med sargene foran og bak og de to ryggbrettene. Sett stolen på en flat benk mens limet tørker.
-      8. **Fest setet** med klosser eller vinkler nedenfra. I bakkant må det skjæres ut to hakk på 30 × 30 mm til bakbeina, 20 mm inn fra hver side.
+      8. **Fest setet** med fire vinkler nedenfra, skrudd i innsiden av sargene. I bakkant må det skjæres ut to hakk på 30 × 30 mm til bakbeina, 20 mm inn fra hver side.
       9. **Puss** med fibrene: 80, 120, 180. Bryt alle kanter.
       10. **Overflate:** Mal eller olje i to tynne strøk. Oljekluter kan ta fyr av seg selv. Legg dem i vann eller heng dem ut flatt.
       11. **Signer** med ditt eget merke, og skriv dato.`,
@@ -214,8 +214,8 @@ BOKER["kunst-8"].mer.push(() => [
       { rad: [{ f: fig(300, 200, R(4, 4, 288, 190, "#fff", 2, 2) + ["Kveld i gangen", "Silje, 2026", "Linosnitt, 10 × 10 cm", "Lyset kommer fra et rom", "vi ikke ser. Hvem er der?"].map((t, i) => TX(22, 40 + i * 32, t, { s: i ? 19 : 22, a: "start", v: i ? 500 : 700 })).join(""), "Merkelapp: Kveld i gangen. Silje, 2026. Linosnitt, 10 ganger 10 centimeter. Lyset kommer fra et rom vi ikke ser. Hvem er der?"), t: "Åpner" }, { f: fig(300, 200, R(4, 4, 288, 190, "#fff", 2, 2) + ["Mitt bilde", "Dette er en gang.", "Jeg syntes det var", "vanskelig, men det", "ble ganske bra."].map((t, i) => TX(22, 40 + i * 32, t, { s: i ? 19 : 22, a: "start", v: i ? 500 : 700 })).join(""), "Merkelapp: Mitt bilde. Dette er en gang. Jeg syntes det var vanskelig, men det ble ganske bra."), t: "Lukker" }] },
       { feil: "Feltet for navn står tomt fordi «alle vet jo hvem som har laget det».", rett: "Navn og år står på alt, også på det som er laget sammen. Om femti år er det ingen som vet." },
       `### Invitasjonen
-      Hedvig har laget to utkast til plakat. Teksten er den samme, og papiret er like stort.`,
-      { rad: [{ f: F.plakat("loppemarked", "hierarki"), t: "Alt er like stort. Hvor begynner du?" }, { f: F.plakat("loppemarked", "god"), t: "Én ting er størst. Resten venter på tur." }], t: "To plakater for et loppemarked viser den samme forskjellen." },
+      Hedvig øver seg på to plakater for et loppemarked. Teksten er den samme, og papiret er like stort.`,
+      { rad: [{ f: F.plakat("loppemarked", "hierarki"), t: "Alt er like stort. Hvor begynner du?" }, { f: F.plakat("loppemarked", "god"), t: "Én ting er størst. Resten venter på tur." }], t: "Samme tekst, to plakater" },
       `Et **hierarki** er en rekkefølge du bygger med størrelse, tykkelse og luft. Bestem den før du tegner: Hva må folk vite om de bare ser på plakaten i to sekunder? Hva må de vite hvis de stopper? Skriv *hva*, *når* og *hvor* på tre lapper, og legg dem i ulik rekkefølge til du er sikker.`,
       { gjor: `Lag en invitasjon til utstillingen din i A5. Bruk ett bilde av et arbeid, høyst to skriftstørrelser og én farge i tillegg til svart.
 
