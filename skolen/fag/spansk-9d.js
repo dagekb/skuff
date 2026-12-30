@@ -341,7 +341,7 @@ N Hva heter aztekernes by, der Mexico by ligger nå? | Tenochtitlan | Machu Picc
 B Hvilket ord kommer fra náhuatl, språket til aztekerne? | chocolate | mesa | libro | ventana || <Chocolate, tomate, aguacate> og <chile> kommer fra náhuatl.
 N Når feirer Mexico uavhengighetsdagen? | 16. september | 5. mai | 12. oktober | 1. november || Kvelden før roper folk <¡Viva México!> på torgene. 5. mai er noe annet: et slag i Puebla i 1862.
 N Hva er <pan de muerto>? | Et søtt brød til de dødes dag | Gammelt brød | En suppe | En kake til bursdager || Brødet er pyntet med biter som likner knokler.
-N Hva er en <quinceañera>? | En jente som fyller femten, og festen hennes | En lærer på videregående | En gammel dans der femten par danser i ring | En matrett || Femtenårsdagen feires stort mange steder i Latin-Amerika.
+N Hva er en <quinceañera>? | En jente som fyller femten | En lærer på videregående | En gammel dans der femten par danser i ring | En matrett || Femtenårsdagen feires stort mange steder i Latin-Amerika.
 F Hvilke land grenser til Mexico? | USA ; Guatemala ; Belize | Cuba ; Colombia || Mexico har USA i nord og Guatemala og Belize i sør.
 N Hva er spesielt med akkurat Mexico blant landene der de snakker spansk? | Det har flest innbyggere | Det er minst | Det ligger lengst sør | Det er det eneste med kongehus || Mexico har rundt 130 millioner innbyggere (2025), langt flere enn Spania.
 N Hva sier man i Mexico når man tar telefonen? | ¿Bueno? | ¿Diga? | ¿Aló? | ¿Qué? || I Spania sier man <¿Diga?> eller <¿Sí?>, og mange steder i Sør-Amerika <¿Aló?>
@@ -395,13 +395,13 @@ el zócalo = det store torget i en by
 las posadas = festene de ni kveldene før jul
 el peso = pengene i Mexico`);
 const MXT = tekster(`# El altar de la abuela Carmen
-En la casa de Mateo hay un altar a finales de octubre. La abuela Carmen pone una mesa con un mantel morado. Encima hay velas, flores naranjas, pan de muerto y la foto del abuelo Ramiro.
+En la casa de Mateo hay un altar a finales de octubre. La abuela Carmen pone una mesa con un mantel morado. Encima hay velas, flores naranjas, pan de muerto y la foto del abuelo Ramón.
 
 —Al abuelo le gusta el café muy fuerte —dice Carmen—. Y las canciones tristes.
 
 Mateo pone una taza de café delante de la foto. También pone un cuaderno pequeño con un dibujo: el abuelo en bicicleta, con el sombrero en la mano. El gato Taco se come un trozo de pan. Nadie se enfada. «Al abuelo también le gustan los gatos», dice Carmen.
 % a finales de = i slutten av, un mantel = en duk, morado = lilla, fuerte = sterk, un trozo = en bit
-N Hvem er alteret laget for? | Bestefaren til Mateo | Katten | Bestemor Carmen | En kjent sanger || <La foto del abuelo Ramiro.>
+N Hvem er alteret laget for? | Bestefaren til Mateo | Katten | Bestemor Carmen | En kjent sanger || <La foto del abuelo Ramón.>
 N Hva setter Mateo foran bildet? | En kopp kaffe | En sykkel | Et glass vann | En hatt || <Mateo pone una taza de café delante de la foto.>
 N Hva har Mateo tegnet? | Bestefaren på sykkel | Katten på bordet | Bestemoren med blomster | En hodeskalle || <El abuelo en bicicleta, con el sombrero en la mano.>
 N Hvorfor blir ingen sinte på katten? | Bestefaren likte katter | Brødet var gammelt | Katten er syk og veldig tynn | Ingen så det || <Al abuelo también le gustan los gatos.> De snakker om ham i nåtid, som om han fortsatt er der.

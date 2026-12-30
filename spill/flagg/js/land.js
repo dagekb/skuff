@@ -104,7 +104,7 @@ const LAND = {
   CF: ["Den sentralafrikanske republikk","Bangui","Afrika",5,"","CD CG CM SD SS TD","CM UA IR MZ LS LB LV SA PH"],
   DJ: ["Djibouti","Djibouti","Afrika",5,"","ER ET SO","UZ AR FM MG LS LC PW SO FJ"],
   EG: ["Egypt","Kairo","Afrika",3,"?","IL LY PS SD","IQ YE HU NL PY SD AT TJ SY"],
-  GQ: ["Ekvatorial-Guinea","Malabo","Afrika",5,"!","CM GA","IR KW AT ET LV SY SL AE HU"],
+  GQ: ["Ekvatorial-Guinea","Ciudad de la Paz","Afrika",5,"!","CM GA","IR KW AT ET LV SY SL AE HU"],
   CI: ["Elfenbenskysten","Yamoussoukro","Afrika",4,"!","BF GH GN LR ML","NG GN PE GT GY CA IT IE VA"],
   ER: ["Eritrea","Asmara","Afrika",5,"","DJ ET SD","GY GN ST NP MA SR GA BD KP"],
   SZ: ["Eswatini","Mbabane","Afrika",5,"!","MZ ZA","KP KH MA NP SR GY XK TG MN"],

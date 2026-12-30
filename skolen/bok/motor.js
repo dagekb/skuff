@@ -79,7 +79,7 @@ function bokBlokk(x, c) {
 }
 // Et kapittel som HTML, med alle svarene til fasiten
 // Fra 5. trinn står oppgavene i to spalter gjennom hele delen. En oppgave går over begge spaltene bare når den trenger det
-const abc = s => { s = String(s); if (!/(^|[.:?!][*»)]*\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n][*»)]*\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
+const abc = s => { s = String(s); if (/\{es:/.test(s)) s = s.replace(/([.:?!]\})\s+(a\) (?=[\s\S]*\sb\) ))/, "$1\n$2"); if (!/(^|[.:?!][*»)]*\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n][*»)]*\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
 const trengerBredde = (h, kart) => {
   for (const [, b, x] of h.matchAll(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/g)) { if (!kart && +b > 440 || (kart || +b > 250) && b / x > 1.75) return true; break; }
   for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true;
