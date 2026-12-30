@@ -216,6 +216,74 @@ videre, 3 lang, i retningen man tegner) og ^3 (pels som ligger mot retningen man
 - `dyretenner` Tenner som passer til maten: rev (rev: kjøtteter), sau (sau: planteeter), bever (bever: gnager), bjorn (bjørn: alteter), hjorne (hjørnetann), rov (rovtann), jeksler (jeksler), plate (plate uten tenner), for (fortenner), bjornjeksel (brede jeksler)
 - funksjoner: `F.dyrinfo`, `F.dyr` (se forklaringen øverst i filen)
 
+## esbilder
+Bilder til spansk: hjemmet, skolen, byen, folk, kropp, klær, mat, dyr, vær, steder og fester (js/bilde.js forklarer bildene). Planen må ha tegn: ["esbilder"]  
+SAMTALE   F.esDialog([["Lucía", "¡Hola! ¿Qué tal?"], ["Mateo", "Muy bien, gracias."]], { nb: ["Hei! Hvordan går det?", "Veldig bra, takk."] })  
+Snakkebobler annenhver side, med portrett. nb: norsk tekst smått under hver replikk (utelat den, eller bruk null på en replikk, når eleven skal forstå selv). **fet** og hull (____) kan brukes i replikkene.  
+maks: største bredde i piksler (460). navn: false tar bort navnene over boblene  
+PORTRETT  F.esFolk("Lucía", { b: 90 })   hode og skuldre, b er bredden i piksler. humor: se es-emociones (contento, triste …). alt: egen tekst til skjermlesere  
+De faste personene ser alltid slik ut (bruk det når utseendet beskrives):  
+Lucía   langt, mørkebrunt hår, brune øyne, rød genser, små øreringer  
+Mateo   kort, rett, svart hår, brune øyne, grønn hettegenser  
+Camila  krøllete, svart hår med gult hårbånd, mørke øyne, dongerijakke og hvit t-skjorte  
+Thiago  tykt, bølgete, brunt hår, grønne øyne, briller, lyseblå genser  
+Jonas   kort, lyst hår, blå øyne, fregner, mørkeblå genser  
+Amina   lange, svarte fletter, brune øyne, lilla genser  
+Også: Hugo (broren til Lucía), Andrés (tvillingbroren til Camila), Carmen (mormoren til Mateo), og rollene Camarero, Camarera, Dependiente, Dependienta, Médico, Médica, Profesor, Profesora, Madre, Padre, Abuelo, Abuela.  
+Andre navn får en nøytral figur med forbokstaven. Alle navnene som er tegnet, står i F.ESFOLK  
+BILDER MED DELER   F.bilde("es-casa", { navn: true }). Nøklene (skilles med komma):  
+es-animales   perro, gato, conejo, tortuga, pajaro, pez, caballo, vaca, cerdo, gallina  
+es-emociones  contento, triste, enfadado, cansado, nervioso, sorprendido, enamorado, aburrido   (gutter. { jenter: true } gir jenter; da passer ikke navnene på -o)  
+es-cara       pelo, ojo, nariz, boca, oreja, diente, ceja, mejilla          es-cuerpo   cabeza, cuello, hombro, brazo, mano, dedo, barriga, espalda, pierna, rodilla, pie  
+es-familia    abuelo, abuela, padre, madre, tio, tia, perro, hermano, lucia, prima  
+es-casa       tejado, balcon, dormitorio, pasillo, bano, salon, escalera, cocina, garaje, jardin  
+es-dormitorio ventana, espejo, estanteria, puerta, armario, cama, ordenador, lampara, escritorio, silla, alfombra  
+es-cocina     nevera, fregadero, horno, silla, mesa, plato, vaso, tenedor, cuchillo, cuchara  
+es-clase      pizarra, reloj, silla, mochila, papelera, libro, cuaderno, estuche, lapiz, boligrafo, regla, tijeras, mesa  
+es-ropa       abrigo, chaqueta, vestido, camiseta, jersey, pantalones, falda, bufanda, calcetines, gorra, zapatos, zapatillas  
+es-ciudad     estacion, museo, banco, hospital, iglesia, plaza, farmacia, cine, parque, supermercado, cafeteria, parada, escuela, aqui  
+es-fruteria   manzana, platano, naranja, limon, fresa, uva, sandia, tomate, zanahoria, lechuga, patata, cebolla  
+es-cafe       cafe, zumo, agua, helado, bocadillo, tortilla, cuenta, churros, chocolate  
+es-tiempo     sol, lluvia, nieve, viento, nubes, tormenta, calor, frio  
+es-calle      avion, barco, tren, autobus, taxi, semaforo, coche, moto, bicicleta, metro  
+es-deportes   futbol, baloncesto, natacion, tenis, ciclismo, esqui, baile, guitarra  
+es-dia        despertarse, levantarse, ducharse, desayunar, clase, comer, deberes, deporte, cenar, acostarse  
+es-muertos    papel, foto, vela, calavera, pan, flores  
+BILDER UTEN DELER (navn, altså teksten til skjermlesere, sier ikke hvilket sted det er)  
+Steder: es-alhambra, es-sagrada, es-machu, es-chichen, es-habana, es-andes. Fester og dans: es-reyes, es-pinata, es-flamenco, es-tango. Mat: es-paella, es-tacos, es-tapas
+- `es-animales` Dyr på gården: pajaro (el pájaro), caballo (el caballo), vaca (la vaca), cerdo (el cerdo), gallina (la gallina), perro (el perro), gato (el gato), conejo (el conejo), tortuga (la tortuga), pez (el pez)
+- `es-emociones` Åtte ansikter med ulike følelser: contento (contento), triste (triste), enfadado (enfadado), cansado (cansado), nervioso (nervioso), sorprendido (sorprendido), enamorado (enamorado), aburrido (aburrido)
+- `es-cara` Et ansikt: pelo (el pelo), ceja (la ceja), ojo (el ojo), oreja (la oreja), nariz (la nariz), mejilla (la mejilla), boca (la boca), diente (el diente)
+- `es-cuerpo` Kroppen forfra og bakfra, med en forstørret hånd: cabeza (la cabeza), cuello (el cuello), hombro (el hombro), brazo (el brazo), barriga (la barriga), pierna (la pierna), rodilla (la rodilla), pie (el pie), espalda (la espalda), mano (la mano), dedo (el dedo)
+- `es-familia` Stamtreet til Lucía: abuelo (el abuelo), abuela (la abuela), padre (el padre), madre (la madre), tio (el tío), tia (la tía), perro (el perro), hermano (el hermano), lucia (Lucía), prima (la prima)
+- `es-casa` Et hus sett innenfra: tejado (el tejado), balcon (el balcón), dormitorio (el dormitorio), pasillo (el pasillo), bano (el baño), salon (el salón), escalera (la escalera), cocina (la cocina), garaje (el garaje), jardin (el jardín)
+- `es-dormitorio` Et soverom: ventana (la ventana), espejo (el espejo), estanteria (la estantería), puerta (la puerta), armario (el armario), cama (la cama), ordenador (el ordenador), lampara (la lámpara), escritorio (el escritorio), silla (la silla), alfombra (la alfombra)
+- `es-cocina` Et kjøkken med dekket bord: nevera (la nevera), fregadero (el fregadero), horno (el horno), silla (la silla), mesa (la mesa), plato (el plato), vaso (el vaso), tenedor (el tenedor), cuchillo (el cuchillo), cuchara (la cuchara)
+- `es-clase` Et klasserom med skolesaker på en pult: pizarra (la pizarra), reloj (el reloj), silla (la silla), mochila (la mochila), papelera (la papelera), libro (el libro), cuaderno (el cuaderno), estuche (el estuche), lapiz (el lápiz), boligrafo (el bolígrafo), regla (la regla), tijeras (las tijeras), mesa (la mesa)
+- `es-ropa` Klær i et klesskap: abrigo (el abrigo), chaqueta (la chaqueta), vestido (el vestido), camiseta (la camiseta), jersey (el jersey), pantalones (los pantalones), falda (la falda), bufanda (la bufanda), calcetines (los calcetines), gorra (la gorra), zapatos (los zapatos), zapatillas (las zapatillas)
+- `es-ciudad` Kart over en by, med en rød nål der du står: estacion (la estación), museo (el museo), banco (el banco), hospital (el hospital), iglesia (la iglesia), plaza (la plaza), farmacia (la farmacia), cine (el cine), parque (el parque), supermercado (el supermercado), cafeteria (la cafetería), parada (la parada), escuela (la escuela), aqui (aquí)
+- `es-fruteria` En torgbod med frukt og grønnsaker: manzana (la manzana), platano (el plátano), naranja (la naranja), limon (el limón), fresa (la fresa), uva (la uva), sandia (la sandía), tomate (el tomate), zanahoria (la zanahoria), lechuga (la lechuga), patata (la patata), cebolla (la cebolla)
+- `es-cafe` Mat og drikke på et kafébord: cafe (el café), zumo (el zumo), agua (el agua), helado (el helado), bocadillo (el bocadillo), tortilla (la tortilla), cuenta (la cuenta), churros (los churros), chocolate (el chocolate)
+- `es-tiempo` Åtte bilder av været: sol (el sol), lluvia (la lluvia), nieve (la nieve), viento (el viento), nubes (las nubes), tormenta (la tormenta), calor (el calor), frio (el frío)
+- `es-calle` Trafikk i en by: avion (el avión), barco (el barco), tren (el tren), autobus (el autobús), taxi (el taxi), semaforo (el semáforo), coche (el coche), moto (la moto), bicicleta (la bicicleta), metro (el metro)
+- `es-deportes` Åtte bilder av ungdommer som driver med ulike ting: futbol (el fútbol), baloncesto (el baloncesto), natacion (la natación), tenis (el tenis), ciclismo (el ciclismo), esqui (el esquí), baile (el baile), guitarra (la guitarra)
+- `es-dia` Dagen til Lucía i ti ruter: despertarse (despertarse), levantarse (levantarse), ducharse (ducharse), desayunar (desayunar), clase (ir a clase), comer (comer), deberes (hacer los deberes), deporte (hacer deporte), cenar (cenar), acostarse (acostarse)
+- `es-alhambra` En rødlig borg med firkantede tårn på en skogkledd høyde, med snøkledde fjell bak
+- `es-sagrada` En stor kirke med mange høye, spisse tårn, speilet i en dam
+- `es-machu` Ruinene av en by av stein høyt oppe i fjellene, med en bratt fjelltopp bak
+- `es-chichen` En trappepyramide av stein med ni avsatser og en trapp midt på
+- `es-habana` En strandpromenade med fargerike, gamle hus og veteranbiler
+- `es-andes` Høye fjell med snø, en innsjø og en gjeter med lamaer
+- `es-muertos` Et pyntet alter til minne om døde i familien: papel (el papel picado), foto (la foto), vela (la vela), calavera (la calavera), pan (el pan de muerto), flores (las flores)
+- `es-reyes` Tre konger på en pyntet vogn kaster godteri til barna om kvelden
+- `es-pinata` Barn slår på en pyntet stjerne med sju spisser som henger i et tau
+- `es-flamenco` En danser i lang, rød kjole med volanger, med gitarist og en som klapper
+- `es-tango` Et par danser på et torg om kvelden mens en musiker spiller bandoneon
+- `es-paella` En stor panne med gul ris, kylling og grønne bønner, sett litt ovenfra
+- `es-tacos` Tre sammenbrettede maislefser med fyll på et fat, med sauser og lime rundt
+- `es-tapas` En bardisk med mange små retter på hvert sitt fat
+- funksjoner: `F.ESFOLK`, `F.esFolk`, `F.esDialog` (se forklaringen øverst i filen)
+
 ## folk
 Folk, dyr, hus og skrivelinjer til bøkene for de yngste (førskole–4. trinn). Selen Selma og barna Leo, Mira, Omar (rullestol) og Una kommer fra Norsk 1  
 og går igjen i bøkene, så barnet kjenner dem. Boka må ha tegn: ["folk"]. Alt ligger i F.folk:  
@@ -1103,6 +1171,32 @@ slag: sang, sanglek, regle, rap, kanon, dans, instrumental, groove (trommer), ak
 Opphavsrett: alt her er folkemusikk, verk der opphaverne (også oversetteren) døde i 1955 eller før, eller laget til Skolen. Legg aldri til noe som er nyere. Joik står ikke her: den hører til personer og familier.  
 Prøves med skriptet prov.js (takter, stavelser, akkorder, omfang og bredde), som ligger utenfor repoet.
 - funksjoner: `F.sangstykke`, `F.sang`, `F.sangtekst`, `F.sanglek`, `F.kanon`, `F.sangliste`, `F.SANGER`, `F.sangbiter` (se forklaringen øverst i filen)
+
+## spansk
+Spansk: verb, tall, klokka, gloser og uttaleøving  
+Alt ligger i F.es. Planen må ha tegn: ["spansk"] på kapitlene som bruker det.  
+F.es.verb("hablar", "yo", "presente")       -> "hablo". Personene: yo tu el nosotros vosotros ellos (også 0–5). Refleksive: verb("llamarse", "yo") -> "me llamo"  
+tider: presente indefinido imperfecto perfecto pluscuamperfecto futuro condicional subjuntivo, og imperativo (bare tu, el (= usted), nosotros, vosotros, ellos (= ustedes))  
+Et verb som ikke står i VERB, gir feil: legg det til der, så er bøyningen kontrollert (node skolen/tegn/spansk-test.js).  
+F.es.gerundio("leer") -> "leyendo"          F.es.participio("ver") -> "visto"          F.es.betyr("hablar") -> "snakke"  
+F.es.PRON[i] / F.es.HVEM[i]                 "él, ella, usted" / "han, hun"  
+F.es.skjema("tener", "presente", { skjul: [2] })   bøyningen som tabell. { nb: false } uten norsk  
+F.es.tall(21) -> "veintiuno"   F.es.tall(21, "m") -> "veintiún" (foran et ord i hankjønn)   F.es.tall(21, "f") -> "veintiuna"  
+F.es.klokka(7, 45) -> "Son las ocho menos cuarto"  
+F.es.flertall("la canción") -> "las canciones"      F.es.artikkel("el agua") -> "f" / "m"  
+GLOSER. En liste med ord: [spansk, norsk, "Setning med [ordet] i klammer.", "Setningen på norsk.", emoji]. De to siste kan mangle.  
+Flere riktige skilles med |, den vanligste først: ["el ordenador|la computadora", "datamaskin|pc", "Mi [ordenador] es nuevo.", "Datamaskinen min er ny."]  
+const G = [ … minst 20 ord … ];  
+oppgave: (n, r) => F.es.gloser(G, n, r)   lager oppgaver på de fem gradene (velge, pare, lytte, skrive, fylle inn, bygge setninger)  
+rask: (r, n) => F.es.raskGlose(G, r, n)   til hurtigtreningen  
+F.es.glosebord(G, 0, 8)                   ordene 0 til 8 som tabell, til forklaringen og boka  
+Ordene man bommer på, kommer oftere igjen (GLOSEVEKT i js/app.js).  
+BØYNING. F.es.boying(["hablar", "comer"], "presente", n, r)  -> en oppgave: velge, pare, finne personen, skrive  
+Oppgavetypen snakk: høre, si høyt, ta opp seg selv og sammenlikne. Den teller når man har krysset av for det man skal høre etter.  
+{ type: "snakk", sp: "Hør, og si det høyt.", svar: "Me llamo Ana.", betyr: "Jeg heter Ana.", sjekk: ["Dobbel l høres ut som j"], losning: "…" }  
+skjul: true    viser ikke teksten før man trykker «Vis et eksempel» (når man skal si noe eget)  
+Ferdigheter som bare har snakk, må ha uprovd: true.
+- funksjoner: `F.es` (se forklaringen øverst i filen)
 
 ## stoff
 
