@@ -1,4 +1,4 @@
-/* Kunst og håndverk, 5. trinn. Målene er felles for 5.–7. trinn (KHV01-02). Trinnet begynner på alle målene med det som er nytt etter 4. trinn:
+/* Kunst og håndverk, 5. trinn. Målene er felles for 5.–7. trinn (KHV01-03). Trinnet begynner på alle målene med det som er nytt etter 4. trinn:
    elektriske verktøy, symaskin, virkemidler i bilder, enkel programmering og utstilling. 6. og 7. trinn går videre. */
 plan("kunst", 5, {
   sett: [], mot: "kunst-7", kort: "Verktøy og symaskin, bygge så det står, farge og foto, klær som forteller, og kode som lager mønster.",

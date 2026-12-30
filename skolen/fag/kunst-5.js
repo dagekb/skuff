@@ -164,7 +164,7 @@ const elRek = rekkene(`
 12 # Du skal bore et hull. Hva er rekkefølgen? # Merk stedet med et kryss|Lag en grop midt i krysset med sylen|Sett boret i gropa og bor rett ned|Vent til boret står stille|Støvsug bort flisene # Merket kommer først. # Krysset viser stedet, og gropa holder boret på plass. Flisene tas først når ingenting går rundt.
 123 # Du skal lime med limpistol. Hva er rekkefølgen? # Legg et underlag på bordet|Sett i støpselet og vent til den er varm|Legg en stripe lim|Trykk delene sammen med en gang|Dra ut støpselet # Limet stivner fort, så delene må være klare. # Underlag først, og strømmen av til slutt. Limet stivner på noen sekunder.
 234 # Du skal skru sammen to bord. Hva er rekkefølgen? # Spenn bordene sammen|Bor et hull som er litt tynnere enn skruen|Lag en liten senkning til skruhodet|Skru inn til hodet er i flukt # Bordene må ligge i ro før noe annet skjer. # Spenn → bor → senk → skru. Da sprekker ikke treet, og skruhodet stikker ikke opp.
-345 # Du skal sage ut en stjerne **inne i** en plate med løvsag. Hva er rekkefølgen? # Tegn stjernen på platen|Bor et hull inni stjernen|Løsne bladet i den ene enden|Tre bladet gjennom hullet|Fest og stram bladet|Sag langs streken # Bladet må gjennom platen før du kan sage. # Hullet gir bladet en vei inn. Etterpå løsner du bladet igjen og tar det ut.
+345 # Du skal sage ut en stjerne **inne i** en plate med løvsag. Hva er rekkefølgen? # Tegn stjernen på platen|Bor et hull inni stjernen|Løsne bladet i den ene enden, og tre det gjennom hullet|Fest og stram bladet|Sag langs streken # Bladet må gjennom platen før du kan sage. # Hullet gir bladet en vei inn. Etterpå løsner du bladet igjen og tar det ut.
 345 # Du skal bytte bor i drillen. Hva er rekkefølgen? # Slipp bryteren og vent til boret står stille|Ta ut batteriet|Åpne chucken og ta ut boret|Sett det nye boret midt i chucken|Stram chucken godt|Sett batteriet i igjen # Strømmen skal være borte før fingrene er nær boret. # Stille → batteriet ut → bytt → stram → batteriet i.
 45 # Skruen ble skjev, og treet begynte å sprekke. Hva gjør du? # Stopp med en gang|Snu retningen og skru ut|Flytt litt vekk fra sprekken|Bor et nytt, tynnere hull|Skru inn på nytt # Den skjeve skruen må ut før du kan begynne på nytt. # Stopp, skru ut, flytt, bor og prøv igjen. En skrue som er skjev fra start, blir aldri rett av mer kraft.
 `);
@@ -180,7 +180,7 @@ Beskytte øynene mot fliser # vernebriller # stovmaske|forkle|horselsvern
 Hindre at støv kommer ned i lungene # stovmaske # vernebriller|horselsvern|forkle
 Sjekke om hjørnet er 90 grader # vinkel # vater|passer|maalebaand
 Dra ut en skjev spiker # knipetang # stjerneskrutrekker|syl|fil
-Gjøre en trekant glatt langs fibrene # sandpapir # hovel|syl|knipetang
+Gjøre en rund trefigur helt glatt til slutt # sandpapir # drill|syl|knipetang
 Sage en tynn list helt rett # ryggsag # lovsag|papirkniv|saks
 `).map(([t, k, f]) => ({ t, k, f: D(f) }));
 const elJobb = (n, r) => { const x = r.av(JOBB), v = k => ({ f: F.verktoy(k, { b: 100, alt: n < 3 ? F.VERKTOY[k].navn : "Et verktøy" }), ...(n < 3 && { t: F.VERKTOY[k].navn }) }), V = F.VERKTOY[x.k]; return { type: "valg", sp: `**Jobben:** ${x.t}.\n\nHvilket verktøy velger du?`, svar: v(x.k), feil: r.trekk(x.f, 3).map(v), hint: "Se for deg jobben. Hva skal verktøyet gjøre med materialet?", losning: `${stor1(V.navn)}: ${liten1(V.til)} ${V.husk}` }; };
@@ -246,7 +246,7 @@ const syK = kurvene(["Før du syr", "Mens du syr", "Når sømmen er ferdig"], `
 1 # Trykk rolig på pedalen. # Pedalen styrer farten.
 2 # Klipp av trådene. # Løse tråder setter seg fast i neste søm.
 2 # Press sømrommet flatt til hver side. # En voksen er med ved strykejernet. Da blir sømmen glatt.
-2 # Sikksakk langs kanten så stoffet ikke rakner. # Sikksakk holder de løse trådene på plass. # 2345
+2 # Sy sikksakk utenfor den ferdige sømmen, så kanten ikke rakner. # Sikksakk holder de løse trådene på plass. # 2345
 2 # Brett ut, og se på sømmen fra retten. # Fra retten skal du bare se en fin linje.
 `, { sp: "Når gjør du dette? Sorter.", en: t => `«${t}»\n\nNår gjør du dette?`, alle: (k, i) => `Velg alt du gjør **${["før du syr", "mens du syr", "når sømmen er ferdig"][i]}**.`, hint: "Se for deg hele arbeidet fra stoffbit til ferdig søm." });
 FIG.sytrygg = b => F.trygg("symaskin", b === "ja");
@@ -391,7 +391,7 @@ const skQ = lesQ(`
 45 # Et bord i en skuff sprakk om vinteren. Skuffen sto trangt og kunne ikke gi etter. Hva er den beste forklaringen? # Treet krympet på tvers i den tørre lufta # Limet ble for sterkt i kulda|Treet ble lengre på langs i den tørre lufta|Skuffen var pusset med for fint papir # Tre krymper og sveller mest på tvers av fibrene. Derfor lar snekkere brede bord få litt plass. # Hva skjer med tre når lufta er tørr, og hvilken vei?
 45 # En elev vil spare tid og hopper over prøvemonteringen. Hva kan gå galt? # Skjøten passer ikke, og limet er alt på # Limet blir hvitt i stedet for gjennomsiktig|Treet mister fargen sin|Tvingene kan ikke skrus til # Med lim på flatene er det for sent å file til. # Når oppdager du at en tapp er for tykk?
 5 # Påstand: «En skjøt som er vanskelig å lage, er alltid den beste.» Hva er den beste kommentaren? # Nei, det kommer an på hva den skal tåle # Ja, for da har man brukt mest tid|Nei, for butt i butt er sterkest av alle|Ja, for enkle skjøter faller alltid fra hverandre # En kasse til vedkubber klarer seg med skruer. En skuff som dras i hver dag, trenger mer. # Finnes det oppgaver der en enkel skjøt er nok?
-5 # Du lager et skrin av fire bord med fingerskjøt. Tennene er 10 mm brede, og bordet er 90 mm høyt. Hvorfor er 90 mm et lurt mål? # Det blir 9 tenner, og begge ender får tre på samme bord # Det blir 9 tenner, og da trengs det ikke lim|Fordi 90 grader og 90 mm hører sammen|Fordi bordet da veier akkurat passe # Med et oddetall av felt blir skjøten lik øverst og nederst. # Del høyden på bredden av tennene, og tenk på hva som er øverst og nederst. # sk:finger:fra
+5 # Du lager et skrin av fire bord med fingerskjøt. Hvert felt (tann eller hull) er 10 mm bredt, og bordet er 90 mm høyt. Hvorfor er 90 mm et lurt mål? # Det blir 9 felt, så ett bord får tann både øverst og nederst # Det blir 9 felt, og da trengs det ikke lim i skjøten|Fordi 90 grader og 90 mm hører sammen|Fordi bordet da veier akkurat passe # Med et oddetall av felt blir skjøten lik øverst og nederst. # Del høyden på bredden av et felt, og tenk på hva som er øverst og nederst. # sk:finger:fra
 `);
 const skP = lesP(`
 12 # En tvinge holder delene sammen mens limet tørker. # En tvinge varmer opp limet så det tørker.
@@ -575,7 +575,7 @@ const maG = kurvene(["Tre", "Tekstil", "Metall", "Leire"], `
 1 # !lin=lin # Lin lages av stenglene på linplanten.
 1 # !silke=silke # Silke er tråd fra silkelarven.
 1 # !polyester=polyester # Polyester er en tekstil laget av plast.
-2 # !kobber=kobber # Kobber er rødgult og mykt metall.
+2 # !kobber=kobber # Kobber er et rødbrunt og mykt metall.
 2 # !aluminium=aluminium # Aluminium er lett og ruster ikke.
 2 # !staal=stål # Stål er jern med litt karbon.
 3 # !leirelaer=lærhard leire # Leire som har tørket litt.
@@ -634,14 +634,14 @@ const maP = lesP(`
 45 # Kvister gjør en list svakere der de sitter. # Kvister gjør en list sterkere der de sitter.
 `);
 const maRek = rekkene(`
-123 # Du skal teste hvilket stoff som suger best. Hva er rekkefølgen? # Klipp like store biter|Skriv ned hva du tror|Drypp like mye vann på hver bit|Mål hvor mye som er sugd opp|Sammenlign resultatene # Du må ha bitene klare før vannet. # Gjett først, test så. Da ser du om du tok feil, og det er nyttig.
-234 # Du skal pusse en smørkniv av bjørk. Hva er rekkefølgen? # Puss med papir nummer 80|Støvsug bort støvet|Puss med nummer 120|Puss med nummer 180 # Lavt tall er grovt. # Grovt papir tar bort mye, fint papir tar bort ripene. Støvet må vekk, ellers riper det videre.
+123 # Du skal teste hvilket stoff som suger best. Hva er rekkefølgen? # Klipp like store biter, og skriv ned hva du tror|Drypp like mye vann på hver bit|Mål hvor mye som er sugd opp|Sammenlign resultatene # Du må ha bitene klare før vannet. # Gjett først, test så. Da ser du om du tok feil, og det er nyttig.
+234 # Du skal pusse en smørkniv av bjørk. Hva er rekkefølgen? # Puss med papir nummer 80|Puss med nummer 120|Puss med nummer 180|Smør inn med matolje # Lavt tall er grovt. # Grovt papir tar bort mye, fint papir tar bort ripene. Fjern støvet mellom hver runde, ellers riper det videre.
 345 # Du skal velge materiale til en lampe. Hva er rekkefølgen? # Skriv hva lampen må tåle|Finn tre materialer som kan passe|Test prøver av dem|Velg og begrunn valget|Lag lampen # Begynn med kravene. # Krav → forslag → test → valg. Da velger du ikke bare det som ligger nærmest.
 `);
 const TETT = [["gran", 0.47], ["furu", 0.52], ["bjørk", 0.63], ["ask", 0.69], ["einer", 0.64], ["osp", 0.49]];
 const maRegn = lista([
   { g: "1234", f: (n, r) => { const [a, b, c] = r.trekk(TETT, 3), l = [a, b, c].sort((x, y) => y[1] - x[1]); if (l[0][1] - l[1][1] < .03) return maRegn(n, r); const v = r.av([100, 200, 1000]); return { type: "valg", sp: `Tre klosser er like store. De veier:\n\n${[a, b, c].map(x => `- ${x[0]}: ${tall(x[1] * v)} g`).join("\n")}\n\nHvilket treslag er **tettest**?`, svar: stor1(l[0][0]), feil: l.slice(1).map(x => stor1(x[0])), hint: "Klossene er like store. Da er den tyngste tettest.", losning: `${stor1(l[0][0])} veier mest, ${tall(l[0][1] * v)} g, og er tettest. Tallene er gjennomsnitt for tørt tre.` }; } },
-  { g: "2345", f: (n, r) => { const [t, d] = r.av([["gran", 0.47], ["furu", 0.52], ["bjørk", 0.63], ["eik", 0.69]]), v = r.av([100, 200, 300, 1000]); return regnut(`En kubikkcentimeter ${t} veier ${tall(d)} g. En kloss er ${v} cm³.\n\nHvor mye veier klossen?`, d * v, "g", "Hver kubikkcentimeter veier like mye. Hvor mange er det?", `${tall(d)} · ${v} = **${tall(Math.round(d * v * 100) / 100)} g**.`, [[v / d, "Her skal du gange."]]); } },
+  { g: "2345", f: (n, r) => { const [t, d] = r.av([["gran", 0.47], ["furu", 0.52], ["bjørk", 0.63], ["eik", 0.69]]), v = r.av([100, 200, 300, 1000]); return regnut(`En kubikkcentimeter ${t} veier ${tall(d)} g. En kloss er ${v} cm³.\n\nHvor mye veier klossen?`, Math.round(d * v), "g", "Hver kubikkcentimeter veier like mye. Hvor mange er det?", `${tall(d)} · ${v} = **${tall(Math.round(d * v * 100) / 100)} g**.`, [[v / d, "Her skal du gange."]]); } },
   { g: "234", f: (n, r) => { const a = r.hel(4, 9), b = a + r.hel(-1, 2), c = 3 * r.hel(5, 8) - a - b, m = (a + b + c) / 3; return regnut(`Du tester den samme listen tre ganger. Den tåler ${a}, ${b} og ${c} lodd.\n\nHva er gjennomsnittet?`, m, "lodd", "Legg sammen de tre tallene og del på tre.", `${a} + ${b} + ${c} = ${a + b + c}. ${a + b + c} : 3 = **${m} lodd**.`, [[a + b + c, "Det er summen. Del på antall forsøk."]]); } },
   { g: "345", f: (n, r) => { const bruk = r.av([3, 4, 5]), L = r.av([2, 3, 4]) * 10, pr = r.av([18, 24, 30, 36]); return regnut(`En list koster ${pr} kr per meter. Klassen skal ha ${L} biter på ${bruk * 10} cm.\n\nHva koster listene?`, L * bruk / 10 * pr, "kr", "Finn først hvor mange meter dere trenger.", `${L} · ${bruk * 10} cm = ${tall(L * bruk * 10)} cm = ${L * bruk / 10} m. ${L * bruk / 10} · ${pr} kr = **${tall(L * bruk / 10 * pr)} kr**.`, [[L * pr, "Bitene er kortere enn en meter."], [L * bruk * pr, "Sjekk hvor mange meter det blir til sammen."]]); } }
 ]);
@@ -665,7 +665,7 @@ femte({
     { t: "I en **rettferdig test** er bare én ting forskjellig: materialet. Bitene er like store, det er like mye vann, og tiden er lik.", f: TABELL.drypp() },
     { t: "Sandpapir har nummer. **Lavt tall er grovt**, høyt tall er fint. Puss langs fibrene: først 80, så 120 og til slutt 180. Støvet skal suges opp, ikke blåses.", f: F.teknikk("pusse", 2) },
     { t: "Velg ikke materiale etter hva som ligger nærmest. Spør: **Hva skal tingen tåle? Hvor lenge skal den brukes? Kan jeg bruke noe som finnes fra før?**", f: F.stoffprove("finer") },
-    { t: "**Prøv selv:** Test tre stoffer hjemme. Klipp like store biter (10 cm · 10 cm), legg hver over et glass og drypp 20 dråper vann på. Du trenger filler, tre glass, teskje og klokke, og omtrent 20 minutter. Du har lyktes når du kan si hvilket stoff du ville valgt til oppvaskklut, **og** peke på tallene som viser det.", f: F.stoffprove("bomull") }
+    { t: "**Prøv selv:** Test tre stoffer hjemme. Klipp like store biter (5 cm · 5 cm), og fest hver over et glass med strikk. Drypp én og én dråpe vann midt på, og tell hvor mange stoffet tar imot før det drypper ned i glasset. Du trenger filler, tre glass, strikk og en dråpeteller eller teskje, og omtrent 20 minutter. Du har lyktes når du kan si hvilket stoff du ville valgt til oppvaskklut, **og** peke på tallene som viser det.", f: F.stoffprove("bomull") }
   ],
   oppgave: blanding(["gvqpEtTo", "sqpEtrTRfo", "sqqTREprfo", "qqqRTprsEh", "qqRRprsqTh"], { g: maG.s, v: maG.v, f: maG.f, t: maFast.v, T: maFast.s, s: maFast.f, q: spm(maQ), p: sanne(maP, "Tenk på en ting du kjenner som er laget av materialet."), r: maRek, R: maRegn, E: maEgen, o: maOrd.p, h: maOrd.o }),
   rask: raskAv(`
@@ -674,7 +674,7 @@ Kommer fra silkelarven # silke
 Plast som er tekstil # polyester
 Plater limt på kryss # kryssfiner
 Stivest langs bølgene # bølgepapp
-Rødgult metall # kobber
+Rødbrunt metall # kobber
 Bark fra bjørk # never
 Tykk, vevd bomull # denim
 Ull gnidd med såpe og vann # tovet ull
@@ -695,7 +695,7 @@ const rePaa = kurvene(["Lappe", "Stoppe", "Sy", "Lime"], `
 0 # Bunnen på et stoffnett har revnet på midten # En lapp på begge sider holder vekten.
 0 # En rift i et telt av tett stoff # Lappen må være større enn riften på alle sider.
 1 # Et lite hull i en strikket sokk # Stopping lager en liten vev over hullet.
-1 # En votte som er slitt hull på i tommelen # Stopp med ullgarn som ligner.
+1 # En strikket vott med hull på tommelen # Stopp med ullgarn som ligner.
 1 # En strikket genser med et lite møllhull # Fang løse masker først, så de ikke rakner videre.
 2 # En knapp som henger i en tråd # Sy den på med fire runder og lag en hals.
 2 # Sømmen på siden av T-skjorta har gått opp # Sy den på nytt med attersting eller symaskin.
@@ -715,7 +715,7 @@ const reSort = kurvene(["Repareres", "Gis videre", "Sorteres som avfall"], `
 1 # En vinterdress du har vokst ut av # Hele klær kan brukes av andre.
 1 # En bok du har lest og ikke skal lese igjen # Gi den bort, bytt eller selg.
 1 # Et spill med alle brikkene som ingen bruker # Hele ting er mest verdt når de blir brukt.
-2 # En T-skjorte som er full av hull og ikke kan brukes til noe # Utslitte klær skal i tekstilavfallet, ikke i restavfallet.
+2 # En ren T-skjorte som er full av hull og ikke kan brukes til noe # Rene og tørre, utslitte klær skal i tekstilavfallet.
 2 # Et papirark som er brukt på begge sider # Papir kan bli til nytt papir.
 2 # En knust plastboks # Den kan ikke gis videre, men sorteres.
 2 # En malingsflekkete avis fra gulvet # Den er brukt opp.
@@ -735,7 +735,7 @@ const reQ = lesQ(`
 345 # Hva slags garn velger du til å stoppe en ullsokk? # Ullgarn som er omtrent like tykt # Tynn sytråd av polyester|Tykt bomullstau|Metalltråd # Like tykt garn gir et stopp som er mykt å gå på og oppfører seg som resten av sokken i vask. # Hvordan kjennes det under hælen?
 345 # Du har limt en stol, og den løsnet igjen etter en uke. Hva glemte du mest sannsynlig? # Å skrape bort det gamle limet # Å male stolen i en lys farge|Å bruke et tykt nok lag med lim|Å sette stolen ute i sola # Nytt lim får ikke tak i gammelt, blankt lim. Flaten må være ren tre. # Hva må limet få tak i?
 345 # Hvorfor er det viktig at ting kan tas fra hverandre? # Da kan du bytte bare den delen som er ødelagt # Da blir tingen billigere å frakte rundt i huset|Da trenger du aldri å vaske den|Da kan du kaste en del av gangen # Skruer og løse deler gjør det lettere å reparere enn lim gjør. # Hva må du gjøre hvis bare én liten del er ødelagt?
-345 # Hva skal skje med utslitte klær som ingen kan bruke? # De skal i tekstilavfallet # De skal i restavfallet|De skal i papiravfallet|De skal graves ned i hagen # Siden 2025 skal alle kommuner samle inn tekstilavfall for seg. Hele klær bør gis videre. # Klær er laget av tekstil.
+345 # Hva skal skje med rene, utslitte klær som ingen kan bruke? # De skal i tekstilavfallet # De skal i restavfallet|De skal i papiravfallet|De skal graves ned i hagen # Siden 2025 skal alle kommuner samle inn tekstilavfall for seg. Hele klær bør gis videre. Våte og mugne klær skal i restavfallet. # Klær er laget av tekstil.
 45 # Hva er best for miljøet når jakka har et lite hull? # Lappe den og bruke den videre # Levere den til materialgjenvinning|Kjøpe en ny av naturlige fibre|Legge den bakerst i skapet # Jakka er alt laget. Gjenvinning og nye jakker krever mer energi og materialer. # Hva krever minst nytt?
 45 # Hvorfor er «gi videre» bedre enn «materialgjenvinning» for et helt par sko? # Skoene kan brukes som de er # Sko er ulovlig å gjenvinne|Gjenvinning gjør skoene for små|Sko får høyere pris som avfall # Gjenvinning betyr å ta tingen fra hverandre og lage materiale av den. Det krever energi. # Hva må gjøres med skoene i hvert av tilfellene?
 5 # En skjorte koster 200 kr. En ny knapp koster 5 kr. Eieren sier: «Det lønner seg ikke å reparere, for jeg må bruke ti minutter.» Hva er det beste svaret? # Ti minutter og 5 kr sparer en hel skjorte # Riktig, tid er alltid dyrere enn klær|Knappen er billig, så da er skjorta også det|Skjorta blir uansett dårligere med ny knapp # Se på det du slipper: å kjøpe nytt, å lage nytt og å kaste. # Hva må til hvis du ikke syr i knappen?
@@ -743,7 +743,7 @@ const reQ = lesQ(`
 `);
 const reP = lesP(`
 12 # En lapp skal festes i stoff som er helt. # En lapp skal festes midt i hullet.
-12 # Utslitte klær skal i tekstilavfallet. # Utslitte klær skal i matavfallet.
+12 # Rene, utslitte klær skal i tekstilavfallet. # Utslitte klær skal i matavfallet.
 12 # Løse tråder klippes bort før du lapper. # Løse tråder skal dras lenger ut før du lapper.
 123 # Stopping ligner på veving. # Stopping ligner på hekling.
 123 # En reparasjon kan godt være synlig. # En reparasjon er bare god hvis ingen ser den.
@@ -764,12 +764,12 @@ const reRek = rekkene(`
 const reRegn = lista([
   { g: "123", f: (n, r) => { const a = r.hel(3, 9), b = r.hel(3, 9); return regnut(`Hullet er ${a} cm bredt. Lappen skal være **2 cm større på hver side**.\n\nHvor bred må lappen være når den er ferdig brettet?`, a + 4, "cm", "Det er to sider.", `${a} + 2 + 2 = **${a + 4} cm**.`, [[a + 2, "Du la til på bare den ene siden."], [a, "Da er det ikke noe helt stoff å sy i."]], { fig: HULL(a, b) }); } },
   { g: "345", f: (n, r) => { const a = r.hel(3, 9), b = r.hel(3, 9), x = a + 6, y = b + 6; return regnut(`Lappen skal gå **2 cm** utenfor hullet på alle sider, og du skal brette inn **1 cm** hele veien rundt.\n\nHvor mange **cm²** stoff går med når du klipper et rektangel?`, x * y, "cm²", "Finn bredden og høyden på det du klipper først.", `Bredde: ${a} + 2 · 2 + 2 · 1 = ${x} cm. Høyde: ${b} + 6 = ${y} cm. ${x} · ${y} = **${x * y} cm²**.`, [[(a + 4) * (b + 4), "Du glemte bretten på 1 cm."], [a * b, "Det er bare hullet."], [(a + 3) * (b + 3), "Husk begge sidene."]], { fig: HULL(a, b) }); } },
-  { g: "234", f: (n, r) => { const p = r.av([400, 600, 800, 900, 1200]), g = r.av([20, 40, 50, 60]); return regnut(`En jakke kostet ${p} kr og er brukt ${g} ganger.\n\nHva har hver gangs bruk kostet?`, Math.round(p / g * 100) / 100, "kr", "Del prisen på antall ganger.", `${p} : ${g} = **${tall(Math.round(p / g * 100) / 100)} kr** per gang. Bruker du den dobbelt så mange ganger, blir det halvparten.`, [[p * g, "Her skal du dele."]]); } },
+  { g: "234", f: (n, r) => { const p = r.av([400, 600, 800, 900, 1200]), g = r.av([20, 40, 50, 60].filter(x => p % x === 0)); return regnut(`En jakke kostet ${p} kr og er brukt ${g} ganger.\n\nHva har hver gangs bruk kostet?`, Math.round(p / g * 100) / 100, "kr", "Del prisen på antall ganger.", `${p} : ${g} = **${tall(Math.round(p / g * 100) / 100)} kr** per gang. Bruker du den dobbelt så mange ganger, blir det halvparten.`, [[p * g, "Her skal du dele."]]); } },
   { g: "45", f: (n, r) => { const p = r.av([600, 800, 900, 1200]), rep = r.av([60, 90, 120]), G = r.av([50, 100, 200]), t = p + rep; return regnut(`En jakke kostet ${p} kr. Du får byttet glidelåsen for ${rep} kr. Til sammen blir den brukt ${G} ganger.\n\nHva koster hver gangs bruk, med reparasjonen?`, Math.round(t / G * 100) / 100, "kr", "Legg sammen alt jakka har kostet først.", `${p} + ${rep} = ${tall(t)} kr. ${tall(t)} : ${G} = **${tall(Math.round(t / G * 100) / 100)} kr**.`, [[p / G, "Du glemte reparasjonen."]]); } }
 ]);
 const reBilde = (n, r) => { const V = { jakke: ["Hull på albuen på en jakke", "Sy på en lapp", "Lime på en ny hank|Slipe og olje flaten|Sy i en ny knapp"], krus: ["Et krus som har gått i to", "Lime delene sammen", "Sy på en lapp|Stoppe med ullgarn|Slipe med grovt sandpapir"], knapp: ["En skjorte som mangler noe", "Sy i en ny knapp", "Stoppe med ullgarn|Lime på et tynt lag maling|Sy på en stor lapp"], sokk: ["Hull på hælen i en strikket sokk", "Stoppe hullet med garn", "Lime igjen hullet|Sy i en knapp|Slipe og olje hælen"], fjol: ["En skjærefjøl med riper og tørt tre", "Slipe og olje den", "Male den med blank maling|Lime på en lapp|Legge den i vann over natten"] }, k = r.av(Object.keys(V)), [alt, svar, feil] = V[k], S = F.REPARASJON[k]; return { type: "valg", sp: "Hvordan får du denne i orden?", fig: F.reparasjon(k, "for", { alt }), svar, feil: D(feil), hint: "Se først hva tingen er laget av, og hva som er galt.", losning: { t: `${svar}. Slik kan det bli.`, f: F.reparasjon(k, "etter") } }; };
 const reNytt = (n, r) => { const O = F.OPPSIRKULERT, k = r.trekk(Object.keys(O), n < 3 ? 3 : 4); return { type: "par", sp: "Hva kan de gamle tingene bli til?", par: k.map(x => [O[x].fra, stor1(O[x].til)]), hint: "Se på formen og materialet. Hva kan det brukes til nå?", losning: { t: k.map(x => `**${O[x].fra}** kan bli ${O[x].til}.`).join(" ") + " Det kalles **oppsirkulering**: det gamle blir til noe nytt som er verdt mer for deg.", f: F.oppsirkulert(k[0]) } }; };
-const reSting = (n, r) => { const [t, sting, los] = r.av([["Sømmen på siden av en bukse har gått opp og må tåle drag", "attersting", "Attersting ligger tett i tett og er nesten like sterk som maskinsøm."], ["Du skal holde lappen på plass før du syr den ordentlig", "forsting", "Lange forsting er raske å sy og lette å ta ut. Det kalles å tråkle."], ["Du vil sy en tydelig stilk til en brodert blomst over en flekk", "stilkesting", "Stilkesting ser ut som et tvunnet tau og passer til streker."], ["Du vil pynte en lapp med små kryss", "korssting", "To skrå sting blir til et kryss."]].filter((_, i) => n > 2 || i < 3)); const ant = { attersting: r.hel(4, 7), forsting: r.hel(3, 5), stilkesting: r.hel(4, 7), korssting: r.hel(4, 8) }[sting]; return { type: "mask", sting, sydd: ant, sp: `**${t}.**\n\nDa passer **${sting}**. Hvor er neste sting?`, hint: "Se på mønsteret i det som alt er sydd.", losning: los }; };
+const reSting = (n, r) => { const [t, sting, los] = r.av([["Sømmen på siden av en bukse har gått opp og må tåle drag", "attersting", "Attersting ligger tett i tett og er et sterkt håndsting. Derfor passer det til sømmer som må tåle drag."], ["Du skal holde lappen på plass før du syr den ordentlig", "forsting", "Lange forsting er raske å sy og lette å ta ut. Det kalles å tråkle."], ["Du vil sy en tydelig stilk til en brodert blomst over en flekk", "stilkesting", "Stilkesting ser ut som et tvunnet tau og passer til streker."], ["Du vil pynte en lapp med små kryss", "korssting", "To skrå sting blir til et kryss."]].filter((_, i) => n > 2 || i < 3)); const ant = { attersting: r.hel(4, 7), forsting: r.hel(3, 5), stilkesting: r.hel(4, 7), korssting: r.hel(4, 8) }[sting]; return { type: "mask", sting, sydd: ant, sp: `**${t}.**\n\nDa passer **${sting}**. Hvor er neste sting?`, hint: "Se på mønsteret i det som alt er sydd.", losning: los }; };
 femte({
   id: "kh5-reparere", kap: "Materialer og reparasjon", navn: "Lappe, stoppe og lime", ikon: "🧦", om: "Få klær og ting til å vare lenger.",
   forklar: () => [
@@ -791,7 +791,7 @@ Gull i sprekken # kintsugi
 Hvite sting på blått # sashiko
 Tråd surret under knappen # hals
 Holder sokken utspent # stoppesopp
-Utslitte klær # tekstilavfall
+Rene, utslitte klær # tekstilavfall
 Hele klær som er for små # gi videre
 `)
 });
