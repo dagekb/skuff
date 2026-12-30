@@ -74,9 +74,10 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `trykk` | trykk på en del av en tegning: `bilde: "hjerte"`, `svar: "aorta"` eller `["hoyreForkammer", "venstreForkammer"]` (nøklene til delene), `blant: ["aorta", …]` hvis bare noen deler skal kunne trykkes på, `o: { demp: false }` = valg til `F.bilde` |
 | `sim` | still inn en modell: `sim: "kast"`, `start: { v: 15, a: 30 }`, `maal: { rekkevidde: [39, 42] }` (tallene fra `verdi`, minst og størst), `riktige: { v: 20, a: 45 }` (én innstilling som er riktig), `vis: ["v"]` = bare disse gliderne, `avlesning: false` skjuler tallene, `bare: { ting: ["stein", "korkpropp"] }` tar med bare noen av knappene i et valg |
 | `balanser` | reaksjonslikning med pluss og minus: `venstre: ["H2", "O2"]`, `hoyre: ["H2O"]`, `svar: [2, 1, 2]` (minste hele tall), `tell: true` viser atomene på hver side (grad 1–2), `navn: [...]`, `tilstand: ["g", "g", "l"]`, ioner skrives `"Fe^3+"` |
+| `snakk` | uttale og samtale på spansk, se Spansk under |
 | `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
 
-Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk og engelsk kan leses høyt.
+Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk, engelsk og spansk (`"es"`) kan leses høyt.
 
 I uttrykk som eleven skriver (`uttrykk`, `losninger`) brukes `*` eller ingenting for gange, `/`, `^`, `sqrt(…)`, `ln(…)`, `sin(…)`, `e`, `pi`.
 
@@ -145,6 +146,18 @@ Alt som er engelsk i `sp`, `hint`, `losning`, `lyd` og forklaringene, står i `{
 stemme, og eleven kan trykke på det for å høre det. Merket kan ikke inneholde krøllparenteser eller andre merker. Er svarene, valgene, brikkene
 eller teksten som skal fylles ut engelske, settes `sprak: "en"` på oppgaven (og i `passasje`), så siden vet det. `lyd: "{en:The dog is big.}"`
 gir en «Hør»-knapp. Engelske ord inne i en norsk forklaring blir kursive fra 5. trinn når de ikke står i «» eller fet skrift. Noen enheter har ingen stemme: oppgaver med `lyd` må ha `lydtekst` når de ikke kan løses uten å høre, og da vises den.
+
+## Spansk (`tegn/spansk.js`)
+Som engelsk, men med `{es:…}` og `sprak: "es"`. Alt spansk i `sp`, `hint`, `losning`, `lyd`, `hvis` og forklaringene står i `{es:…}`, ellers leses det med norsk stemme. Er svarene, valgene, brikkene eller
+hullteksten spanske, settes `sprak: "es"` på oppgaven, også i `passasje`. Planen må ha `tegn: ["spansk"]`. Øverst i `tegn/spansk.js` står alt som finnes:
+- `F.es.gloser(G, n, r)` og `F.es.raskGlose(G, r, n)` lager glosetrening på alle fem gradene av en liste med minst 20 ord: `[spansk med artikkel, norsk i ubestemt form uten «en/ei/et», "Setning med [ordet].", "Setningen på norsk."]`.
+  Ordet i klammer er formen som passer i setningen, og den norske setningen må bare passe med det ene ordet. Verb står i infinitiv, på norsk med «å». Ord som bommes på, kommer oftere igjen.
+- `F.es.verb(verb, person, tid)`, `F.es.boying(verb, tid, n, r)`, `F.es.skjema(verb, tid)`: skriv aldri bøyningsformer for hånd der de kan regnes ut. `F.es.tall`, `F.es.klokka`, `F.es.flertall`, `F.es.glosebord`.
+- Oppgavetypen `snakk` (`svar` = det som skal sies, `betyr`, `sjekk: [1–4 ting å høre etter]`, `skjul: true` når eleven skal si noe eget først): hør, si det høyt, ta opp og sammenlikn. Ferdigheter med bare `snakk` eller `fri` har `uprovd: true`.
+- Når eleven skriver spansk, kommer tastene á é í ó ú ü ñ (og ¿ ¡) av seg selv. Manglende ¿ og ¡ er aldri feil uten `noye: true`. Mangler bare aksenten, får eleven prøve igjen uten at det teller. Sett `aksent: true` når oppgaven handler om aksentene.
+- `tegn/esbilder.js` har bildene til spansk (huset, byen, familien, kroppen, klærne, land og fester) med deler til `trykk`.
+
+Andre fremmedspråk kan bygges på samme måte: `SPRAAKFAG` og `VALGFAG` i `js/kjerne.js`, `SPRAK` i `/stemme.js`, og en egen fil i `tegn/` med samme funksjoner. `node skolen/spansk-test.js` prøver bøyningen og verktøyene.
 
 ## Planen for et trinn
 Se `js/plan.js` (formatet) og `plan/maal.js` (kompetansemålene fra Udir). `node skolen/plan-test.js matte-5 --mal` sjekker at hvert mål

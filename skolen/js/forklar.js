@@ -8,18 +8,20 @@
    ============================================================ */
 const VALG = { les: "auto", lyd: true };          // settes av app.js fra innstillingene
 
-// Norske og engelske biter leses etter hverandre med hver sin stemme. SI("Hva betyr {en:cat}?"), eller SI(tekst, ferdig, true) når alt er engelsk.
+// Norske, engelske og spanske biter leses etter hverandre med hver sin stemme. SI("Hva betyr {es:gato}?"), eller SI(tekst, ferdig, "es") når alt er på det språket
+// (true = engelsk). fart: 1 er vanlig, 0.7 er sakte. Spansk leses aldri med en norsk stemme: mangler enheten en spansk, blir bitene hoppet over.
 let siNr = 0;
-const SI = (tekst, ferdig, en = false) => {
+const harStemme = s => { try { return s !== "es" || STEMME.har("es") || !speechSynthesis.getVoices().length; } catch (e) { return true; } };
+const SI = (tekst, ferdig, en = false, fart = 1) => {
   const nr = ++siNr; if (!window.LYD || !LYD.kanLese) { if (ferdig) ferdig(); return; }
-  const d = taleDeler(tekst, en).map(x => ({ ...x, t: x.t.replace(/^[\s.,;:!?)»]+/, "") })).filter(x => /[\p{L}\p{N}]/u.test(x.t)); if (!d.length) { if (ferdig) ferdig(); return; }
+  const d = taleDeler(tekst, en).map(x => ({ ...x, t: x.t.replace(/^[\s.,;:!?)»]+/, "") })).filter(x => /[\p{L}\p{N}]/u.test(x.t) && harStemme(x.en)); if (!d.length) { if (ferdig) ferdig(); return; }
   try {
     speechSynthesis.cancel();
-    d.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.t); STEMME.gi(u, x.en ? "en" : "nb"); u.rate = x.en ? .85 : .92; if (i === d.length - 1 && ferdig) u.onend = () => { if (nr === siNr) ferdig(); }; speechSynthesis.speak(u); });
+    d.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.t); STEMME.gi(u, x.en || "nb"); u.rate = (x.en ? .85 : .92) * fart; if (i === d.length - 1 && ferdig) u.onend = () => { if (nr === siNr) ferdig(); }; speechSynthesis.speak(u); });
   } catch (e) { if (ferdig) ferdig(); }
 };
-// Engelske ord i teksten kan trykkes på og høres
-if (typeof document !== "undefined") document.addEventListener("click", e => { const x = e.target.closest && e.target.closest(".en"); if (x && !e.target.closest("button,a,label,summary") && window.LYD && LYD.kanLese) SI(x.textContent, null, true); });
+// Engelske og spanske ord i teksten kan trykkes på og høres
+if (typeof document !== "undefined") document.addEventListener("click", e => { const x = e.target.closest && e.target.closest(".en"); if (x && !e.target.closest("button,a,label,summary") && window.LYD && LYD.kanLese) SI(x.textContent, null, x.lang || "en"); });
 const TI = () => { siNr++; if (window.LYD) LYD.tiStille(); };
 
 const PLING = (() => {

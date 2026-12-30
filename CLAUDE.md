@@ -702,6 +702,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Alle oppgaver med lyd kan løses uten å høre («Jeg kan ikke høre nå» viser `hortekst`, som aldri skal være selve svaret). Lyd spilles bare når noen trykker.
   Bare musikk som er falt i det fri, eller som er laget til Skolen. Nyere låter nevnes med tittel og artist, aldri med tekst eller noter. Ingen oppdiktet joik og ingen noter til joik. Dansetrinn vi har laget selv, skal det stå at vi har laget.
   Ses over én gang i året: tallene om bransjen og kjønn, TONO, reglene for strømming og opphavsrett (en lovendring ble vedtatt 18. desember 2026), og rådene om hørsel.
+- Spansk (eieren ba om det 29. desember 2026: «Begynn på spansk»): nivå I på 8.–10. trinn først, så nivå II på VG1 og VG2. Målene er `spansk-10` og `spansk-12` (FSP01-04). `tegn/spansk.js` (`F.es`) bøyer verb, skriver tall og klokka, lager
+  glosetrening og har oppgavetypen `snakk` (høre, si høyt, ta opp og sammenlikne; opptaket blir bare på siden og lagres aldri). Bøyningen prøves med `node skolen/spansk-test.js`. `tegn/esbilder.js` har bildene.
+  Spansk står i `{es:…}` og leses med spansk stemme (`STEMME.har("es")`); finnes ingen, er det spanske stille og teksten vises. Mangler bare aksenten i et svar, får eleven prøve igjen gratis. Gloser man bommer på, kommer oftere (`S.gloser`, tekst «riktig på rad,dag»).
+  Spansk er et valgfag (`VALGFAG` i `js/kjerne.js`): det er ikke med i «Dagens reise» før eleven har begynt på det. Tysk og fransk kan bygges på samme måte (`SPRAAKFAG`).
 - Bilder leses høyt med teksten under når barnet trykker på dem (1. og 2. trinn). I språkfagene og matte (`LESFAG` i `js/bildeord.js`) skjer det ikke når ordet er det som skal leses.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.

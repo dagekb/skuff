@@ -16,7 +16,7 @@ async function hentBok(B) {
 }
 
 function visHylle() {
-  document.title = "Lærebøkene"; const fag = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk"].filter(f => BOKLISTE.some(b => fagKode(b) === f)), navn = Object.fromEntries(BOKLISTE.map(b => [fagKode(b), fagNavn(b)])), l = BOKLISTE.filter(b => !fagValg || fagKode(b) === fagValg), mitt = mittTrinn ?? elevTrinn(), trinn = [...new Set(l.map(b => b.trinn))].sort((a, b) => (b === mitt) - (a === mitt) || a - b), leses = begynt().slice(0, 4);
+  document.title = "Lærebøkene"; const fag = ["norsk", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk", "spansk"].filter(f => BOKLISTE.some(b => fagKode(b) === f)), navn = Object.fromEntries(BOKLISTE.map(b => [fagKode(b), fagNavn(b)])), l = BOKLISTE.filter(b => !fagValg || fagKode(b) === fagValg), mitt = mittTrinn ?? elevTrinn(), trinn = [...new Set(l.map(b => b.trinn))].sort((a, b) => (b === mitt) - (a === mitt) || a - b), leses = begynt().slice(0, 4);
   H.innerHTML = `<h1>Lærebøkene</h1><p class="h-ing">Én bok for hvert fag og trinn, fra førskolen til VG3. Les her, eller last ned som PDF og skriv ut.${BOKLISTE.length < 112 ? ` ${BOKLISTE.length} bøker er klare, og flere kommer etter hvert.` : ""}</p>
 <div class="hsok"><input type="search" id="hs" placeholder="Søk etter et tema, for eksempel brøk" aria-label="Søk i bøkene" value="${escT(sok)}"></div>
 ${leses.length ? `<section class="hleses"><h2>Fortsett å lese</h2><div>${leses.map(({ B, s }) => `<a href="#${B.id}-videre" style="--f:${bokFarge(B)}">${forside(B)}<span><b>${escT(B.navn)}</b><small>${T(delNavn(B, s.k))}</small>${lestH(B)}</span></a>`).join("")}</div></section>` : ""}

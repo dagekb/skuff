@@ -125,3 +125,5 @@ svg.tegn{overflow:visible;pointer-events:none}svg.tegn path{fill:none;stroke:var
 /* Hvor mye av boka som er lest, øverst i innholdet, og en linje under hvert kapittel */
 .sk-lest{margin:2px 12px 10px;font-size:15px;color:var(--svak)}.sk-lest .lest{margin:4px 0 6px;height:6px;background:linear-gradient(90deg,var(--f) calc(var(--p)*100%),var(--linje) 0)}.sk-innh span{min-width:0}.sk-innh .kapk .lestk{margin-left:0;min-width:0}
 .sk-lagr{margin:0 12px 12px;font-size:14px;line-height:1.4;color:var(--svak)}
+/* Spansk kan trykkes på og høres */
+@media (hover:hover){.leser [lang=es]:hover{text-decoration:underline dotted;text-underline-offset:.2em;cursor:pointer}}

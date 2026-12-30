@@ -117,6 +117,9 @@ function noter(f, ok, g) {   // ett svar på en ferdighet (første forsøk). g: 
   return !!g && !for0 && klart(f, g);   // sant når oppdraget ble ferdig nå
 }
 function repeter(id, ok) { const h = H(id), d = DAG(); if (ok) { if (h.neste <= d) h.b = Math.min(h.b + 1, INTERVALL.length); } else h.b = Math.max(0, h.b - 2); h.sist = d; h.neste = d + INTERVALL[Math.max(0, h.b - 1)]; settH(id, h); }
+// Gloser: ett tall per ord, som ordet «ganger riktig på rad,dagen det skal øves igjen». Ord man bommet på, og ord som er på tide, trekkes oftere (F.es.gloser i tegn/spansk.js)
+function noterGlose(ord, ok) { const g = S.gloser = objekt(S.gloser), [b] = String(g[ord] || "0,0").split(",").map(Number), n = ok ? Math.min(b + 1, INTERVALL.length) : 0; g[ord] = n + "," + (DAG() + (n ? INTERVALL[n - 1] : 0)); }
+globalThis.GLOSEVEKT = ord => { const x = S && S.gloser && S.gloser[ord]; if (!x) return 2; const [b, d] = String(x).split(",").map(Number); return !b ? 5 : d <= DAG() ? 3 : .6; };
 function dagerPaaRad() { let d = DAG(), n = 0; if (!S.dager[d]) d--; while (S.dager[d]) { n++; d--; } return n; }
 const dagsmaal = () => +(S.innst.maal || 10);
 function mynter(n, nokkel) { try { return SKATT.gi(n, "stjernereisen", nokkel); } catch (e) { return 0; } }

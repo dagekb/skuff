@@ -18,12 +18,14 @@ const FAG = {
   kjemi:    { id: "kjemi",    navn: "Kjemi",    farge: "#a24bc9", lys: "#f0dff8", ikon: "⚗️" },
   biologi:  { id: "biologi",  navn: "Biologi",  farge: "#7c9a1e", lys: "#ebf2d2", ikon: "🧬" },
   mathelse: { id: "mathelse", navn: "Mat og helse", farge: "#d8344a", lys: "#fbdde1", ikon: "🥕" },
-  musikk:   { id: "musikk",   navn: "Musikk",   farge: "#53639a", lys: "#e2e6f5", ikon: "🎵" }
+  musikk:   { id: "musikk",   navn: "Musikk",   farge: "#53639a", lys: "#e2e6f5", ikon: "🎵" },
+  spansk:   { id: "spansk",   navn: "Spansk",   farge: "#0f7f9e", lys: "#d3edf4", ikon: "🗣️" }
 };
 // Noen fag heter noe annet på videregående. I en setning skrives navnet med liten forbokstav, men ikke forkortelsen KRLE
 const fagNavn = (fag, t) => fag === "krle" && t > 10 ? "Religion og etikk" : fag === "samfunn" && t > 11 ? "Historie" : FAG[fag].navn;
 const fagLite = (fag, t) => { const n = fagNavn(fag, t); return n === "KRLE" ? n : n.toLowerCase(); };
-const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
+const SPRAAKFAG = { engelsk: "en", spansk: "es" }, VALGFAG = ["spansk"];   // språket faget lærer bort, og fagene man velger selv: de kommer ikke med i dagens økt før man har begynt på dem
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk", "spansk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [
@@ -135,7 +137,7 @@ function T(s) {
   const formler = [], t = arkformel(rettTegn(String(s))).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
-    .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
+    .replace(/\{(en|es):([^{}]*)\}/g, (m, l, t, i, h) => `<span lang="${l}" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
     .replace(/([(«]?)\uE000(\d+)\uE001((?:[.,:;!?)»]|-[a-zæøå]+|\u00a0[^\s<\uE000-\uE003]{1,12})*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
@@ -174,8 +176,9 @@ function tale(s) {
     .replace(/(\d|tom plass|\))\s+:\s+(?=\d|tom plass|\()/g, "$1 delt på ").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
 }
 
-// Deler teksten i norske og engelske biter, så hver bit kan leses med riktig stemme: «{en:cat} betyr katt» -> [{t: "cat", en: true}, {t: "betyr katt"}]
-const taleDeler = (s, en = false) => String(s == null ? "" : s).split(/(\{en:[^{}]*\})/).map(b => /^\{en:/.test(b) ? { t: b.slice(4, -1).replace(/\*+|_{2,}/g, " ").trim(), en: true } : { t: en ? b.replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "").replace(/_{2,}/g, " blank ").trim() : tale(b), en }).filter(x => /[A-Za-zÆØÅæøå0-9]/.test(x.t));
+// Deler teksten i norske, engelske og spanske biter, så hver bit kan leses med riktig stemme: «{es:gato} betyr katt» -> [{t: "gato", en: "es"}, {t: "betyr katt", en: false}].
+// en: false, "en" (eller true) eller "es" når hele teksten er på det språket
+const taleDeler = (s, en = false) => String(s == null ? "" : s).split(/(\{e[ns]:[^{}]*\})/).map(b => /^\{e[ns]:/.test(b) ? { t: b.slice(4, -1).replace(/\*+|_{2,}/g, " ").trim(), en: b.slice(1, 3) } : { t: en ? b.replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "").replace(/_{2,}/g, en === "es" ? " … " : " blank ").trim() : tale(b), en: en === true ? "en" : en }).filter(x => /[A-Za-zÆØÅæøåÀ-ÿ0-9]/.test(x.t));
 
 /* ---------- Formler: MT("\\frac{x^2}{3}") -> MathML ----------
    En liten del av TeX: \frac \sqrt[n]{} ^ _ \cdot \times \pm \leq \geq \neq \approx \infty greske bokstaver \int \sum \lim \to
@@ -394,4 +397,4 @@ function atomer(formel) {
   const les = () => { const ut = {}; while (i < t.length && t[i] !== ")" && t[i] !== "]") { let del; if (t[i] === "(" || t[i] === "[") { i++; del = les(); i++; } else { const m = /^[A-Z][a-z]?/.exec(t.slice(i)); if (!m) throw new Error("ikke en formel: " + formel); i += m[0].length; del = { [m[0]]: 1 }; } const n = /^\d+/.exec(t.slice(i)), k = n ? +n[0] : 1; if (n) i += n[0].length; for (const a in del) ut[a] = (ut[a] || 0) + del[a] * k; } return ut; };
   const ut = les(); if (l) ut["+"] = (+l[1] || 1) * (l[2] === "+" ? 1 : -1); return ut;
 }
-if (typeof window === "undefined") Object.assign(globalThis, { kjem, atomer, FAG, FAGLISTE, fagNavn, fagLite, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
+if (typeof window === "undefined") Object.assign(globalThis, { kjem, atomer, FAG, FAGLISTE, SPRAAKFAG, VALGFAG, fagNavn, fagLite, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });

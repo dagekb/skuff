@@ -923,5 +923,27 @@ const MAALSETT = [
     ["KM13734", "bruke relevante fagbegreper i skapende arbeid og i refleksjon over prosesser og resultater"],
     ["KM13733", "utforske og reflektere over hvordan musikk, sang og dans som estetiske uttrykk er påvirket av og uttrykk for historiske og samfunnsmessige forhold, og skape musikalske uttrykk som tar opp utfordringer i samtiden"],
     ["KM13739", "utforske og drøfte musikkens og dansens betydning i samfunnet og etiske problemstillinger knyttet til musikalske ytringer og musikkulturer"]
+  ] },
+  { id: "spansk-10", fag: "spansk", etter: 10, navn: "Fremmedspråk nivå I (spansk)", kilde: "https://www.udir.no/lk20/fsp01-04/kompetansemaal-og-vurdering/kv965", maal: [
+    ["KM12609", "lytte til og forstå enkel og tydelig tale om personlige og dagligdagse emner"],
+    ["KM12610", "delta i enkle samtaler i dagligdagse situasjoner om aktiviteter og kjente emner"],
+    ["KM12611", "muntlig fortelle om dagligliv og opplevelser og uttrykke meninger, også spontant"],
+    ["KM12612", "lese og forstå tilpassede og enklere autentiske tekster om personlige og dagligdagse emner"],
+    ["KM12613", "skrive enkle tekster om dagligliv og opplevelser som forteller, beskriver og informerer, med og uten hjelpemidler"],
+    ["KM12614", "bruke enkle språklige strukturer, regler for uttale og rettskriving og språkets offisielle alfabet eller tegn for å kommunisere på en situasjonstilpasset måte"],
+    ["KM12615", "bruke relevante lærings- og kommunikasjonsstrategier, digitale ressurser og erfaringer fra tidligere språklæring i læringsprosessen"],
+    ["KM12616", "utforske og beskrive levemåter, tradisjoner og geografi i områder der språket snakkes, og se sammenhenger med egen bakgrunn"],
+    ["KM12617", "utforske og beskrive kunstneriske og kulturelle uttrykk fra områder der språket snakkes, og gi uttrykk for egne opplevelser"]
+  ] },
+  { id: "spansk-12", fag: "spansk", etter: 12, navn: "Fremmedspråk nivå II (spansk)", kilde: "https://www.udir.no/lk20/fsp01-04/kompetansemaal-og-vurdering/kv966", maal: [
+    ["KM12618", "lytte til og forstå tydelig tale om personlige og faglig relevante emner og aktuelle saker"],
+    ["KM12619", "samtale i en rekke dagligdagse situasjoner om kjente og faglig relevante emner"],
+    ["KM12620", "muntlig forklare faglig relevante emner, skildre opplevelser, hendelser og planer, og begrunne meninger, også spontant"],
+    ["KM12621", "lese og forstå ulike typer tekster, også autentiske, om personlige og faglig relevante emner og aktuelle saker"],
+    ["KM12622", "skrive ulike teksttyper om personlige og faglig relevante emner, og uttrykke og begrunne egne meninger, med og uten hjelpemidler"],
+    ["KM12623", "bruke grunnleggende språklige strukturer, regler for uttale og rettskriving og språkets offisielle alfabet eller tegn for å kommunisere på en situasjonstilpasset måte"],
+    ["KM12626", "bruke relevante lærings- og kommunikasjonsstrategier, digitale ressurser og erfaringer fra tidligere språklæring i læringsprosessen"],
+    ["KM12624", "utforske og gjøre rede for mangfold, samfunnsforhold og historiske hendelser i områder der språket snakkes, og se sammenhenger med egen bakgrunn"],
+    ["KM12625", "utforske og presentere kunstneriske og kulturelle uttrykk fra områder der språket snakkes, og gjøre rede for egne opplevelser"]
   ] }
 ];

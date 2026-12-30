@@ -14,7 +14,7 @@ to 2️⃣|tre 3️⃣|fire 4️⃣|fem 5️⃣|seks 6️⃣|sju 7️⃣|åtte 8
 });
 
 // I disse fagene skal barnet lese teksten under bildet selv. I de andre leses den når man trykker, for der er det faget som øves, ikke lesingen.
-const LESFAG = /^(les|skriv|norsk|matte|engelsk)/;
+const LESFAG = /^(les|skriv|norsk|matte|engelsk|spansk)/;
 // Tegninger som ikke er emojier, kan ha ordet med seg: { f, ord: "en brannbil" }. Med stille: true i oppgaven sies ingenting (når ordet er svaret).
 const bildeord = (x, o = {}) => {
   if (!x || !x.f || o.stille) return ""; if (x.ord) return String(x.ord); if (x.t) return LESFAG.test(o.fag || "les") ? "" : String(x.t).replace(/[*_]/g, "");

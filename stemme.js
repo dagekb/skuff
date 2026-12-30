@@ -7,7 +7,7 @@
 // Regel for sidene: alt som leses uten at noen har bedt om det, skal bare leses når STEMME.paa() er sann.
 // Trykk på en lytteknapp leser alltid. Hendelsen «stemme» på document sier fra når valget endres.
 //
-// Hvilken stemme som leser, velges også her, for alle sidene: STEMME.gi(ytring, "nb" eller "en", lokal) setter språk og stemme på en
+// Hvilken stemme som leser, velges også her, for alle sidene: STEMME.gi(ytring, "nb", "en" eller "es", lokal) setter språk og stemme på en
 // SpeechSynthesisUtterance. Den mest naturlige på enheten brukes, til man velger en selv i velgeren (STEMME.velger(), knapp: STEMME.velgknapp()).
 // Valget lagres på enheten i «skuff-stemme-valg» = { nb: <voiceURI>, en: <voiceURI> }, der «standard» er den enheten selv ville brukt.
 // lokal = true der teksten kan ha navn i seg: da brukes en stemme på enheten, aldri en som sender teksten ut på nettet.
@@ -27,7 +27,7 @@
   function tegn() { document.querySelectorAll('[data-stemmebryter]').forEach(sett); document.querySelectorAll('[data-stemmevelger]').forEach(function (k) { k.innerHTML = velgtekst(); }); document.documentElement.classList.toggle('stemme-av', !paa); }
 
   /* ---------- Hvilken stemme ---------- */
-  var V = 'skuff-stemme-valg', SPRAK = { nb: /^(nb|no|nn)([-_]|$)/i, en: /^en([-_]|$)/i }, valg = {};
+  var V = 'skuff-stemme-valg', SPRAK = { nb: /^(nb|no|nn)([-_]|$)/i, en: /^en([-_]|$)/i, es: /^es([-_]|$)/i }, valg = {};
   function lesValg() { try { var o = JSON.parse(localStorage.getItem(V)); valg = o && typeof o === 'object' ? o : {}; } catch (e) { valg = {}; } }
   lesValg();
   // Apple sine effekter og robotstemmer: de skal ikke foreslås
@@ -38,9 +38,12 @@
     return ROBOT.test(t) ? 0 : /natural|neural|naturlig|-x-[a-z]+-(network|local)/i.test(t) ? 5 : /premium/i.test(t) ? 4 : /enhanced|forbedret|siri/i.test(t) ? 3 : /google/i.test(t) && !v.localService ? 2 : 1;
   }
   var KLASSE = ['Robotstemme', 'Enkel', 'Ganske god', 'Forbedret', 'Premium', 'Naturlig'];
+  // Er språket ikke satt på stemmen, brukes dette
+  var STANDARD = { nb: 'nb-NO', en: 'en-GB', es: 'es-ES' }, SPRAKNAVN = { nb: 'norsk', en: 'engelsk', es: 'spansk' };
+  var LAND = { 'en-GB': 'britisk', 'en-US': 'amerikansk', 'en-AU': 'australsk', 'en-IE': 'irsk', 'en-IN': 'indisk', 'en-CA': 'kanadisk', 'en-ZA': 'sørafrikansk', 'es-ES': 'fra Spania', 'es-MX': 'meksikansk', 'es-US': 'fra USA', 'es-AR': 'argentinsk', 'es-CO': 'colombiansk', 'es-CL': 'chilensk', 'es-419': 'fra Latin-Amerika' };
   function poeng(v, sprak) {
     var l = v.lang.replace('_', '-');
-    return klasse(v) * 10 + (sprak === 'nb' ? (/^nn/i.test(l) ? -100 : 0) : /^en-GB/i.test(l) ? 5 : /^en-(US|IE|AU)/i.test(l) ? 3 : 0) + (/super-compact/i.test(v.voiceURI) ? -2 : 0) + (v.localService ? 1 : 0);
+    return klasse(v) * 10 + (sprak === 'nb' ? (/^nn/i.test(l) ? -100 : 0) : /^(en-GB|es-ES)/i.test(l) ? 5 : /^(en-(US|IE|AU)|es-(MX|US|419))/i.test(l) ? 3 : 0) + (/super-compact/i.test(v.voiceURI) ? -2 : 0) + (v.localService ? 1 : 0);
   }
   // Stemmene for et språk, den beste først
   function alle(sprak, lokal) {
@@ -50,7 +53,7 @@
   function standard(sprak, lokal) { return valg[sprak] === 'standard' && !(lokal && alle(sprak).length > alle(sprak, true).length); }
   function finn(sprak, lokal) { var l = alle(sprak, lokal); return l.filter(function (v) { return v.voiceURI === valg[sprak]; })[0] || l[0] || null; }
   function gi(u, sprak, lokal) {
-    var v = standard(sprak, lokal) ? null : finn(sprak, lokal); u.lang = v ? v.lang.replace('_', '-') : sprak === 'en' ? 'en-GB' : 'nb-NO'; if (v) u.voice = v; return u;
+    var v = standard(sprak, lokal) ? null : finn(sprak, lokal); u.lang = v ? v.lang.replace('_', '-') : STANDARD[sprak]; if (v) u.voice = v; return u;
   }
   function kortnavn(v) { return v.name.replace(/^Microsoft\s+/i, '').replace(/\s+-\s+.*$/, '').replace(/\s*\((natural|premium|enhanced|forbedret|naturlig)\)/ig, '').replace(/\s+Online\b/i, '').trim() || v.name; }
   function lagre(sprak, uri) { if (uri) valg[sprak] = uri; else delete valg[sprak]; try { localStorage.setItem(V, JSON.stringify(valg)); } catch (e) {} tegn(); }
@@ -86,10 +89,10 @@
     return '<div class="stv-rad' + (paa_ ? ' stv-paa' : '') + '"><label><input type="radio" name="stv-' + sprak + '" value="' + ren(uri) + '"' + (paa_ ? ' checked' : '') + '><span><b>' + ren(navn) + '</b><small>' + ren(under) + '</small></span></label>' +
       '<button type="button" class="stv-hor" data-sprak="' + sprak + '" data-uri="' + ren(uri) + '" aria-label="Hør ' + ren(navn) + '">Hør</button></div>';
   }
-  function om(v, sprak) { var l = v.lang.replace('_', '-'); return KLASSE[klasse(v)] + (/^nn/i.test(l) ? ' · nynorsk' : sprak === 'en' ? ' · ' + ({ 'en-GB': 'britisk', 'en-US': 'amerikansk', 'en-AU': 'australsk', 'en-IE': 'irsk', 'en-IN': 'indisk', 'en-CA': 'kanadisk', 'en-ZA': 'sørafrikansk' }[l] || l) : '') + (v.localService ? '' : ' · leses på nettet'); }
+  function om(v, sprak) { var l = v.lang.replace('_', '-'); return KLASSE[klasse(v)] + (/^nn/i.test(l) ? ' · nynorsk' : sprak !== 'nb' ? ' · ' + (LAND[l] || l) : '') + (v.localService ? '' : ' · leses på nettet'); }
   function liste(sprak) {
     var l = alle(sprak), best = l[0]; if (valg[sprak] && valg[sprak] !== 'standard' && !l.some(function (v) { return v.voiceURI === valg[sprak]; })) l.savnet = true;
-    if (!best) return '<p>Fant ingen ' + (sprak === 'nb' ? 'norsk' : 'engelsk') + ' stemme i denne nettleseren.</p>';
+    if (!best) return '<p>Fant ingen ' + SPRAKNAVN[sprak] + ' stemme i denne nettleseren.</p>';
     // Robotstemmene er bare med hvis de er alt som finnes, eller en av dem er valgt. Engelsk kan ha over femti stemmer.
     var vis = l.filter(function (v, i) { return v.voiceURI === valg[sprak] || klasse(v) > 0 && i < 14 || i === 0; });
     return (l.savnet ? '<p>Stemmen du valgte, finnes ikke i denne nettleseren nå. Den beste brukes i stedet.</p>' : '') +
@@ -113,6 +116,7 @@
       '<div role="radiogroup" aria-label="Norsk stemme">' + liste('nb') + '</div>' +
       (l.some(function (v) { return !v.localService; }) ? '<p class="stv-liten">Når en stemme «leses på nettet», sendes teksten til den som lager nettleseren. Barnas side og Skriveboka bruker derfor en stemme på enheten, for der kan navn bli lest.</p>' : '') +
       '<details data-d="en"' + apen('en') + '><summary>Engelsk stemme</summary><div role="radiogroup" aria-label="Engelsk stemme">' + liste('en') + '</div></details>' +
+      '<details data-d="es"' + apen('es') + '><summary>Spansk stemme</summary><div role="radiogroup" aria-label="Spansk stemme">' + liste('es') + '</div></details>' +
       '<h3>Slik får du en bedre stemme</h3>' + HJELP.slice().sort(function (a, b) { return (b[0] === her) - (a[0] === her); }).map(function (h) { return '<details data-d="' + h[0] + '"' + (forste && h[0] === her && l.length < 2 ? ' open' : apen(h[0])) + '><summary>' + h[1] + '</summary>' + h[2] + '</details>'; }).join('');
     boks.scrollTop = rull; if (fv) [].forEach.call(boks.querySelectorAll('input'), function (i) { if (i.name === fv[0] && i.value === fv[1]) i.focus(); });
   }
@@ -126,8 +130,8 @@
     boks.addEventListener('change', function (e) { e.stopPropagation(); var i = e.target; if (i.type !== 'radio') return; lagre(i.name.slice(4), i.value); tegnVelger(); });
     boks.addEventListener('click', function (e) {
       e.stopPropagation(); if (e.target === boks || e.target.closest('.stv-lukk')) return lukk(); var k = e.target.closest('.stv-hor'); if (!k) return;
-      var s = k.dataset.sprak, uri = k.dataset.uri; si(s === 'en' ? 'Hello! This is how I sound when I read to you. It is sunny today, and we have plenty of time.' : 'Hei! Slik høres jeg ut når jeg leser for deg. I dag skinner sola, og vi har god tid.', s, function (u) {
-        var v = uri === 'standard' ? null : alle(s).filter(function (x) { return !uri || x.voiceURI === uri; })[0]; u.voice = v || null; u.lang = v ? v.lang.replace('_', '-') : s === 'en' ? 'en-GB' : 'nb-NO';
+      var s = k.dataset.sprak, uri = k.dataset.uri; si(s === 'en' ? 'Hello! This is how I sound when I read to you. It is sunny today, and we have plenty of time.' : s === 'es' ? '¡Hola! Así sueno cuando leo para ti. Hoy hace sol y tenemos mucho tiempo.' : 'Hei! Slik høres jeg ut når jeg leser for deg. I dag skinner sola, og vi har god tid.', s, function (u) {
+        var v = uri === 'standard' ? null : alle(s).filter(function (x) { return !uri || x.voiceURI === uri; })[0]; u.voice = v || null; u.lang = v ? v.lang.replace('_', '-') : STANDARD[s];
         u.onstart = function () { k.classList.add('stv-snakker'); }; u.onend = u.onerror = function () { k.classList.remove('stv-snakker'); };
       });
     });

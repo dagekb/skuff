@@ -366,14 +366,18 @@ const LESER = (() => {
 
   /* ---------- lese høyt, og bla når stemmen kommer til neste side ---------- */
   const LESES = "p,li,h2,h3,h4,h5,figcaption,td,th,dt,dd"; let taler = null;
-  function tekstTale(t, ferdig) { const en = false, u = new SpeechSynthesisUtterance(t.replace(/\u00ad/g, "").replace(/−/g, " minus ").replace(/·/g, " ganger ")); return stemme(u, en, ferdig); }
-  function stemme(u, en, ferdig) { STEMME.gi(u, en ? "en" : "nb"); u.rate = .92; u.onend = ferdig; u.onerror = () => stoppTale(); speechSynthesis.speak(u); }
+  function tekstTale(t, ferdig) { const en = "", u = new SpeechSynthesisUtterance(t.replace(/\u00ad/g, "").replace(/−/g, " minus ").replace(/·/g, " ganger ")); return stemme(u, en, ferdig); }
+  function stemme(u, en, ferdig) { if (en === "es" && !STEMME.har("es")) return void setTimeout(ferdig, 60); STEMME.gi(u, en || "nb"); u.rate = .92; u.onend = ferdig; u.onerror = () => stoppTale(); speechSynthesis.speak(u); }
   function lesHoyt() {
     if (taler) return stoppTale(); const kap = S.naa, s = S.her, d = delMed(kap, s.k), l0 = strom(d).ledd[MERKER.leddVed(strom(d), s.a)], sted = l0 && (l0.n.nodeType === 3 ? l0.n.parentElement : l0.n), iOppg = sted && !!sted.closest(".b-oppgaver");
     const l = [...kap.flyt.querySelectorAll(LESES)].filter(e => !e.closest("svg,.simb,.omer,.slutt") && (iOppg || !e.closest(".b-oppgaver")) && !e.querySelector(LESES) && e.textContent.trim()); let i = l.findIndex(e => e === sted || e.contains(sted) || sted && sted.compareDocumentPosition(e) & 4); if (i < 0) return beskjed("Det er ikke noe mer å lese høyt i dette kapitlet.");
     const min = taler = {}, kn = $("[data-verk=les]", S.rot); kn.setAttribute("aria-pressed", "true"); kn.classList.add("er-paa"); kn.innerHTML = IK.stopp + "<span>Stopp</span>"; speechSynthesis.cancel();
     const neste = () => { if (taler !== min || !S) return; kap.flyt.querySelectorAll(".leses").forEach(e => e.classList.remove("leses")); if (i >= l.length) return stoppTale(); const e = l[i++], side = spalte(kap, (e.getClientRects()[0] || e.getBoundingClientRect()).left + 2); if (side < S.side || side >= S.side + S.m.per) vis(kap, side, undefined, true); e.classList.add("leses");
-      const k = e.cloneNode(true); k.querySelectorAll("button,annotation").forEach(x => x.remove()); const en = $("[lang=en]", e) && $("[lang=en]", e).textContent.length > e.textContent.length * .7; stemme(new SpeechSynthesisUtterance(k.textContent.replace(/\u00ad/g, "").replace(/−/g, " minus ").replace(/·/g, " ganger ")), en, neste); }; neste();
+      const k = e.cloneNode(true); k.querySelectorAll("button,annotation").forEach(x => x.remove()); const en = $("[lang=en]", e) && $("[lang=en]", e).textContent.length > e.textContent.length * .7 ? "en" : "", tale = t => new SpeechSynthesisUtterance(t.replace(/\u00ad/g, "").replace(/−/g, " minus ").replace(/·/g, " ganger "));
+      if (!k.querySelector("[lang=es]")) return stemme(tale(k.textContent), en, neste);
+      // Spanske ord midt i en norsk tekst: bitene leses etter hverandre med hver sin stemme
+      const biter = [], gaa = (n, l) => { for (const x of n.childNodes) if (x.nodeType === 3) { const s = biter[biter.length - 1]; if (s && s[1] === l) s[0] += x.data; else biter.push([x.data, l]); } else gaa(x, x.lang || l); }; gaa(k, ""); const l = biter.filter(b => /[\p{L}\p{N}]/u.test(b[0])); let j = 0;
+      const bit = () => { if (taler !== min || !S) return; if (j >= l.length) return neste(); const b = l[j++]; stemme(tale(b[0]), b[1], bit); }; bit(); }; neste();
   }
   function stoppTale() { if (!taler) return; taler = null; try { speechSynthesis.cancel(); } catch (e) { } if (!S) return; const kn = $("[data-verk=les]", S.rot); if (kn) { kn.setAttribute("aria-pressed", "false"); kn.classList.remove("er-paa"); kn.innerHTML = IK.les + "<span>Les høyt</span>"; } S.rot.querySelectorAll(".leses").forEach(e => e.classList.remove("leses")); }
 
@@ -452,7 +456,9 @@ const LESER = (() => {
     if (k || !S.scene.contains(e.target) || S.tusj) return; if (S.svarb && S.svarb.contains(e.target)) return;
     const s = getSelection(); if (s && !s.isCollapsed) return; const hadde = S.haddeLinje; lukkSmaa(); if (hadde) return;
     const tr = [...S.naa.lag.querySelectorAll(".strok[data-id]")].reverse().find(x => { const r = x.getBoundingClientRect(); return e.clientX >= r.left - 2 && e.clientX <= r.right + 2 && e.clientY >= r.top - 3 && e.clientY <= r.bottom + 3; }); if (tr) return visLinje({ id: tr.dataset.id }, tr.getBoundingClientRect());
-    if (!S.finger || e.target.closest(".utf,.simb,[lang=en]") || zoomet()) return; const r = S.bokb.getBoundingClientRect(), x = (e.clientX - r.left) / r.width; if (x > .8) bla(1); else if (x < .2) bla(-1);
+    // Et trykk på spansk leser det høyt. Ytterst på siden blar fingeren likevel, for i språkbøkene er det spansk nesten overalt
+    const r = S.bokb.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, es = e.target.closest("[lang=es]"); if (es && !e.target.closest("button,a,label,summary") && (!S.finger || x > .2 && x < .8) && window.STEMME && STEMME.har("es")) { stoppTale(); speechSynthesis.cancel(); return stemme(new SpeechSynthesisUtterance(es.textContent), "es", null); }
+    if (!S.finger || e.target.closest(".utf,.simb,[lang=en]") || zoomet()) return; if (x > .8) bla(1); else if (x < .2) bla(-1);
   }
   const visStr = () => { $("output", S.str_).textContent = Math.round(STR[S.str] * 100) + " %"; const [a, , b] = S.str_.children; a.disabled = !S.str; b.disabled = S.str === STR.length - 1; };
   let vv = 0; document.addEventListener("selectionchange", () => { if (!S || S.tusj) return; clearTimeout(vv); vv = setTimeout(() => { if (!S || S.ark.open || S.nede && !S.finger) return; const v = utvalg(); if (v) { const r = getSelection().getRangeAt(0).getBoundingClientRect(); visLinje(v, r); } else if (velger && !velger.id) lukkSmaa(); }, S.finger ? 350 : 60); });

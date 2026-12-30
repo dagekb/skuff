@@ -154,7 +154,7 @@ function verksted() {
 function tekster() {
   toppen(); const l = Object.entries(S.tekster).filter(([, x]) => x && x.t && !x.slettet).sort((a, b) => b[1].d - a[1].d || (a[0] < b[0] ? 1 : -1)), dato = d => new Date(d * 864e5).toLocaleDateString("nb-NO", { day: "numeric", month: "long", timeZone: "UTC" });
   app.innerHTML = `<h1 class="paa">Tekstene ${navn() ? "til " + escT(navn()) : "mine"}</h1>${l.length ? l.map(([id, x]) => `<article class="kort tekstk"><p class="liten">${dato(x.d)} · ${escT(x.sp)}</p><p class="egentekst">${escT(x.t).replace(/\n/g, "<br>")}</p><div class="fbkn"><button class="knapp lys" data-les="${id}">🔊 Les høyt</button><button class="knapp lys" data-slett="${id}">Slett</button></div></article>`).join("") : `<p class="kort">Når du skriver egne tekster i skriveoppgavene, blir de tatt vare på her.</p>`}`;
-  app.onclick = e => { const a = e.target.closest("[data-les]"), b = e.target.closest("[data-slett]"); if (a) { const x = S.tekster[a.dataset.les]; SI(x.t, null, !!(FERD[x.f] && FERD[x.f].fag === "engelsk")); } if (b) { if (b.dataset.sikker) { S.tekster[b.dataset.slett] = { t: "", slettet: true, d: DAG() }; lagre(); tekster(); } else { b.dataset.sikker = 1; b.textContent = "Trykk igjen for å slette"; } } };
+  app.onclick = e => { const a = e.target.closest("[data-les]"), b = e.target.closest("[data-slett]"); if (a) { const x = S.tekster[a.dataset.les]; SI(x.t, null, FERD[x.f] && SPRAAKFAG[FERD[x.f].fag] || false); } if (b) { if (b.dataset.sikker) { S.tekster[b.dataset.slett] = { t: "", slettet: true, d: DAG() }; lagre(); tekster(); } else { b.dataset.sikker = 1; b.textContent = "Trykk igjen for å slette"; } } };
 }
 
 /* ---------- Diplom ---------- */

@@ -26,8 +26,13 @@ const nk = x => typeof x === "object" && x ? JSON.stringify(x) : typeof x === "n
 const ulike = l => new Set(l.map(nk)).size === l.length;
 const erTekst = x => typeof x === "string" && x.trim() !== "" || typeof x === "number" && isFinite(x) || x && typeof x === "object" && (x.f || x.t);
 const stokk = l => tilfeldig().bland(l);
-const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/−/g, "-").replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/–/g, "-").replace(/,(?!\d)/g, noye === "" ? "," : "").replace(/[.!?]+$/, "").trim(); };
+const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/−/g, "-").replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/[¿¡]/g, "").replace(/–/g, "-").replace(/,(?!\d)/g, noye === "" ? "," : "").replace(/[.!?]+$/, "").trim(); };
 // Hvor nøye svaret sjekkes: true (alt teller), "" (bare ord og komma) eller false (bare ordene). Komma teller når oppgaven handler om det, eller når en tekst skal rettes.
+// Spansk: tastene for bokstavene som ikke står på et norsk tastatur, og ord som er riktige bortsett fra aksentene. Da får man prøve igjen uten at det teller som feil,
+// med mindre oppgaven handler om aksentene (aksent: true)
+const ESTEGN = l => ["á", "é", "í", "ó", "ú", "ü", "ñ", ...(l.some(x => /[ ¿¡]/.test(String(x).trim())) ? ["¿", "¡"] : [])];
+const utenAksent = s => ordne(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const aksenthjelp = (o, g, s) => { if (o.sprak !== "es" || o.aksent || utenAksent(g) !== utenAksent(s) || ordne(g) === ordne(s)) return ""; const n = x => (ordne(x).match(/ñ/g) || []).length; return n(g) !== n(s) ? "Nesten! Husk at ñ og n er to ulike bokstaver." : "Nesten! Bokstavene er riktige, men se på aksentene: á, é, í, ó, ú."; };
 const krav = o => o.noye ? true : o.start || /komma|comma/i.test(o.sp || "") ? "" : false;
 
 /* ---------- Velg ett svar ----------  svar + feil (stokkes), eller valg (fast rekkefølge) + svar */
@@ -135,15 +140,15 @@ TYPER.tekst = {
   // Korte svar med flere godkjente former (kasta/kastet): vis høyst to av de andre også, fra 5. trinn.
   fasit: o => { const l = [].concat(o.svar), a = (o.trinn || 0) >= 3 && l[0].length <= 24 ? l.slice(1).filter((x, i, m) => { const b = y => ordne(y).toLowerCase().replace(/^(an?|the|en|ei|et) /, "").replace(/[^a-zæøåéèôóò]/g, ""), q = b(x), f = b(l[0]), forst = /(?:begynner|starter|begins|starts) (?:på|med|with) \**([a-zæøå])\b/i.exec(o.sp || ""); if (forst && q[0] !== forst[1].toLowerCase() || /lange? form|long form|kortform|short form/i.test(o.sp || "")) return false; return x.length <= 24 && !/\d/.test(x) && !q.includes(f) && !f.includes(q) && m.findIndex(y => b(y) === q) === i; }).slice(0, 2) : []; return T(l[0]) + (a.length ? ` <small class="ogsaa">(også riktig: ${a.map(x => T((/^[A-ZÆØÅ]/.test(l[0]) ? x[0].toUpperCase() + x.slice(1) : x).replace(/\.$/, ""))).join(" eller ")})</small>` : ""); },
   bygg(el, o, api) {
-    const l = [].concat(o.svar), boks = E("div", "tekstboks"); el.append(boks); let modus = VALG.haand && harHand() && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]) ? "haand" : "tast", inp, hf, lest = "";
-    const kan = harHand() && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]);
+    const l = [].concat(o.svar), es = o.sprak === "es", boks = E("div", "tekstboks"); el.append(boks); let modus = VALG.haand && harHand() && !es && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]) ? "haand" : "tast", inp, hf, lest = "";
+    const kan = harHand() && !es && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]);
     function tegn() {
       boks.innerHTML = ""; hf = null; inp = null;
       if (modus === "haand") { const d = E("div", "haandboks"); boks.append(d); lest = ""; hf = haandfelt(d, l[0], true, api); }
-      else { inp = E(o.start || l[0].length > 40 ? "textarea" : "input", "skrivefelt"); Object.assign(inp, { value: o.start || "", spellcheck: false, autocomplete: "off" }); for (const [k, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["aria-label", "Svaret ditt"], ["lang", "nb"], ["enterkeyhint", "done"]]) inp.setAttribute(k, v); if (inp.tagName === "TEXTAREA") inp.rows = Math.max(2, Math.min(7, Math.ceil((o.start || "").length / 34) + 1)); else inp.placeholder = o.plass || HJ(o, "Skriv her", "Write here"); inp.oninput = api.endret; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; boks.append(inp); if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true }); }
+      else { inp = E(o.start || l[0].length > 40 ? "textarea" : "input", "skrivefelt"); Object.assign(inp, { value: o.start || "", spellcheck: false, autocomplete: "off" }); for (const [k, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["aria-label", "Svaret ditt"], ["lang", o.sprak || "nb"], ["enterkeyhint", "done"]]) inp.setAttribute(k, v); if (inp.tagName === "TEXTAREA") inp.rows = Math.max(2, Math.min(7, Math.ceil((o.start || "").length / 34) + 1)); else inp.placeholder = o.plass || HJ(o, "Skriv her", "Write here"); inp.oninput = api.endret; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; boks.append(inp); if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true }); }
       if (kan) { const b = E("button", "bytt", modus === "haand" ? "⌨️ Bruk tastaturet" : "✍️ Skriv for hånd"); b.onclick = () => { modus = modus === "haand" ? "tast" : "haand"; tegn(); api.endret(); }; boks.append(b); }
-      if (!inp || o.tegn === undefined) return;
-      tastatur(boks, o.tegn, k => { inp.setRangeText(k, inp.selectionStart, inp.selectionEnd, "end"); inp.focus(); api.endret(); }, "ekstra");
+      if (!inp || o.tegn === undefined && !es) return;
+      tastatur(boks, o.tegn || ESTEGN([...l, o.start || ""]), k => { inp.setRangeText(k, inp.selectionStart, inp.selectionEnd, "end"); inp.focus(); api.endret(); }, "ekstra");
     }
     tegn();
     const naa = () => inp ? inp.value : lest;
@@ -153,6 +158,7 @@ TYPER.tekst = {
       sjekk() {
         if (hf) return hf.sjekk();
         const g = ordne(naa(), krav(o)), ok = l.some(x => ordne(x, krav(o)) === g); if (ok) return { ok, gitt: g };
+        const ak = l.map(x => aksenthjelp(o, naa(), x)).find(Boolean); if (ak) return { ok: false, nesten: true, gitt: g, melding: ak };
         const s = l.map(x => ordne(x, krav(o))).sort((a, b) => avstand(a, g) - avstand(b, g))[0]; let m;
         if (o.noye && ordne(s) === ordne(g)) m = s.toLowerCase() === g.toLowerCase() ? "Nesten! Se på store og små bokstaver." : "Ordene er riktige. Se på tegnene.";
         else if ((m = ordhjelp(naa(), g, s))) ;
@@ -261,17 +267,18 @@ TYPER.fyll = {
   fasit: o => fyllDeler(o.tekst).map(d => d.valg ? `<b class="gr">${T(d.valg[0])}</b>` : T(d.t)).join(""),
   bygg(el, o, api) {
     const deler = fyllDeler(o.tekst), hull = deler.filter(d => d.valg), svar = hull.map(() => ""), p = E("div", "fylltekst"), bank = E("div", "bank"); el.append(p, bank); hull.forEach(h => { h.l = stokk(h.valg); }); let a = 0, k = 0; const kn = [];
-    deler.forEach(d => { if (!d.valg) { p.append(E("span", "", T(d.t))); return; } const i = k++; let b; if (d.valg.length === 1) { b = E("input", "hull skriv"); b.style.width = Math.max(3, d.valg[0].length + 1) + "ch"; for (const [q, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["spellcheck", "false"], ["autocomplete", "off"], ["aria-label", "Tomt felt " + (i + 1)]]) b.setAttribute(q, v); b.oninput = () => { svar[i] = b.value; api.endret(); }; b.onfocus = () => { a = i; tegn(); }; b.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; } else { b = E("button", "hull"); b.setAttribute("aria-label", "Tomt felt " + (i + 1)); b.onclick = () => { a = i; tegn(); }; } kn.push(b); p.append(b); });
+    deler.forEach(d => { if (!d.valg) { p.append(E("span", "", T(d.t))); return; } const i = k++; let b; if (d.valg.length === 1) { b = E("input", "hull skriv"); b.style.width = Math.max(3, d.valg[0].length + 1) + "ch"; for (const [q, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["spellcheck", "false"], ["autocomplete", "off"], ["lang", o.sprak || "nb"], ["aria-label", "Tomt felt " + (i + 1)]]) b.setAttribute(q, v); b.oninput = () => { svar[i] = b.value; api.endret(); }; b.onfocus = () => { a = i; tegn(); }; b.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; } else { b = E("button", "hull"); b.setAttribute("aria-label", "Tomt felt " + (i + 1)); b.onclick = () => { a = i; tegn(); }; } kn.push(b); p.append(b); });
     // Tegn og orddeler som står inntil feltet, følger med det til neste linje: «beine▢», «▢.»
     kn.forEach(b => { const n = b.nextSibling, q = b.previousSibling, t = n && n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild : null, u = q && q.tagName === "SPAN" && q.className !== "fast" && q.lastChild && q.lastChild.nodeType === 3 ? q.lastChild : null, m = t && (t.data.match(/^[^\s]{1,10}(?=\s|$)/) || t.data.match(/^[.,;:!?»)]+/)), f = u && u.data.match(/(?:^|\s)([^\s]{1,10})$/); if (!m && !f) return;
       const s = E("span", "fast"); p.insertBefore(s, b); if (f) { s.append(f[1]); u.data = u.data.slice(0, -f[1].length); } s.append(b); if (m) { s.append(m[0]); t.data = t.data.slice(m[0].length); } });
     const tegn = () => { kn.forEach((b, i) => { b.classList.toggle("aktiv", i === a && !b.disabled); if (b.tagName === "BUTTON") b.innerHTML = svar[i] ? T(svar[i]) : "&nbsp;"; }); bank.innerHTML = ""; const h = hull[a]; if (h && h.l.length > 1) h.l.forEach(x => { const b = E("button", "brikke", T(x)); b.setAttribute("aria-pressed", svar[a] === x); b.onclick = () => { svar[a] = x; PLING.trykk(); const n = svar.findIndex((s, j) => !s && hull[j].l.length > 1); if (n >= 0) a = n; tegn(); }; bank.append(b); }); api.endret(); }; tegn();
+    if (o.sprak === "es" && hull.some(h => h.valg.length === 1)) tastatur(el, ESTEGN(hull.map(h => h.valg[0])), q => { const b = kn[a]; if (!b || b.tagName !== "INPUT" || b.disabled) return; b.setRangeText(q, b.selectionStart, b.selectionEnd, "end"); svar[a] = b.value; b.focus(); api.endret(); }, "ekstra");
     const ok1 = i => hull[i].valg.length === 1 ? [hull[i].valg[0], ...((o.godta || [])[i] || [])].some(x => ordne(svar[i], o.noye) === ordne(x, o.noye)) : svar[i] === hull[i].valg[0];
     return {
       klar: () => svar.every(s => s.trim()),
-      sjekk() { const g = hull.filter((_, i) => !ok1(i)).length; return { ok: !g, gitt: svar.join("|"), melding: g && hull.length > 1 ? `${g === 1 ? "Ett felt er" : g + " felt er"} feil.` : undefined }; },
+      sjekk() { const gale = hull.map((_, i) => i).filter(i => !ok1(i)), g = gale.length, ak = g && gale.map(i => hull[i].valg.length > 1 ? "" : [hull[i].valg[0], ...((o.godta || [])[i] || [])].map(x => aksenthjelp(o, svar[i], x)).find(Boolean) || ""); if (g && ak.every(Boolean)) return { ok: false, nesten: true, gitt: svar.join("|"), melding: ak[0] }; return { ok: !g, gitt: svar.join("|"), melding: g && hull.length > 1 ? `${g === 1 ? "Ett felt er" : g + " felt er"} feil.` : undefined }; },
       feil() { hull.forEach((_, i) => { kn[i].classList.toggle("riktig", ok1(i)); if (!ok1(i) && kn[i].tagName === "BUTTON") svar[i] = ""; }); a = Math.max(0, hull.findIndex((_, i) => !ok1(i))); tegn(); },
-      laas() { bank.hidden = true; hull.forEach((h, i) => { svar[i] = h.valg[0]; kn[i].disabled = true; if (kn[i].tagName === "INPUT") kn[i].value = h.valg[0]; kn[i].classList.add("riktig"); }); tegn(); }
+      laas() { bank.hidden = true; const ta = el.querySelector(".taster"); if (ta) ta.hidden = true; hull.forEach((h, i) => { svar[i] = h.valg[0]; kn[i].disabled = true; if (kn[i].tagName === "INPUT") kn[i].value = h.valg[0]; kn[i].classList.add("riktig"); }); tegn(); }
     };
   }
 };
@@ -437,10 +444,10 @@ TYPER.fri = {
   gyldig: o => { const f = []; if (!Array.isArray(o.sjekk) || o.sjekk.length < 2 || !o.sjekk.every(x => typeof x === "string")) f.push("sjekk må ha minst to punkter"); if (typeof o.eksempel !== "string" || o.eksempel.length < 10) f.push("eksempel mangler"); return f; },
   fasit: o => T(o.eksempel), fri: true,
   bygg(el, o, api) {
-    const min = o.min || 5, ta = E("textarea", "skrivefelt stor"); Object.assign(ta, { rows: min > 40 ? 9 : 5, value: o.start || "", placeholder: HJ(o, "Skriv her …", "Write here …"), lang: o.sprak === "en" ? "en" : "nb" }); ta.setAttribute("aria-label", "Teksten din"); const tel = E("p", "liten"), sj = E("div", "sjekkliste"); el.append(ta, tel, sj); ta.onkeydown = e => e.stopPropagation();
+    const min = o.min || 5, ta = E("textarea", "skrivefelt stor"); Object.assign(ta, { rows: min > 40 ? 9 : 5, value: o.start || "", placeholder: HJ(o, "Skriv her …", "Write here …"), lang: o.sprak || "nb" }); ta.setAttribute("aria-label", "Teksten din"); const tel = E("p", "liten"), sj = E("div", "sjekkliste"); el.append(ta); if (o.sprak === "es") tastatur(el, ESTEGN(["¿"]), k => { ta.setRangeText(k, ta.selectionStart, ta.selectionEnd, "end"); ta.focus(); ta.oninput(); }, "ekstra"); el.append(tel, sj); ta.onkeydown = e => e.stopPropagation();
     const ord = () => (ta.value.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; sj.innerHTML = `<b>Sjekk teksten din før du er ferdig:</b>` + o.sjekk.map(x => `<label><input type="checkbox"><span>${T(x)}</span></label>`).join("");
     const tegn = () => { tel.textContent = ord() < min ? `${ord()} av minst ${min} ord` : `${ord()} ord`; api.endret(); }; ta.oninput = tegn; sj.onchange = tegn; tegn();
-    return { klar: () => ord() >= min && [...sj.querySelectorAll("input")].every(i => i.checked), sjekk: () => ({ ok: true, tekst: ta.value.trim() }), laas() { ta.disabled = true; sj.hidden = true; } };
+    return { klar: () => ord() >= min && [...sj.querySelectorAll("input")].every(i => i.checked), sjekk: () => ({ ok: true, tekst: ta.value.trim() }), laas() { ta.disabled = true; sj.hidden = true; const t = el.querySelector(".taster"); if (t) t.hidden = true; } };
   }
 };
 
