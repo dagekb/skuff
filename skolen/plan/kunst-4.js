@@ -26,7 +26,7 @@ plan("kunst", 4, {
   ],
   ikke: [
     ["Sy på symaskin", 5],
-    ["Bruke elektrisk verktøy", 5],
+    ["Lære mer om elektrisk verktøy", 5],
     ["Tegne skygge og hele kropper", 5],
     ["Tegne perspektiv med forsvinningspunkt", 6],
     ["Skjære linosnitt", 8]
