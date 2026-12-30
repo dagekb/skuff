@@ -34,7 +34,7 @@ const bok = (id, m, kap) => { if (BOKER[id]) throw new Error("Boka finnes fra f�
 const bokStil = b => b.stil || (b.trinn <= 4 ? "lek" : b.trinn <= 7 ? "toff" : "ren");
 // Kapitlene lages først når boka åpnes. Store bøker er delt: <id>b.js legger til flere med BOKER["<id>"].mer = [...(BOKER["<id>"].mer || []), () => [ … ]]
 const bokKap = b => (globalThis.SIMTRINN = b.trinn, typeof b.kap === "function" ? (b.kap = [b.kap, ...(b.mer || [])].flatMap(f => f())) : b.kap);
-const bokFarge = b => ({ norsk: "#c23f1c", lesing: "#c23f1c", matte: "#4c3fc4", engelsk: "#b0245f", samfunn: "#94620a", natur: "#25702d", krle: "#83492a", fysikk: "#1a5f9f", kjemi: "#7c2f9f", biologi: "#566b10", mathelse: "#a81d31", musikk: "#3f4e80", spansk: "#0a6a84" })[b.fag.length > 1 ? "norsk" : b.fag[0]];
+const bokFarge = b => ({ norsk: "#c23f1c", lesing: "#c23f1c", matte: "#4c3fc4", engelsk: "#b0245f", samfunn: "#94620a", natur: "#25702d", krle: "#83492a", fysikk: "#1a5f9f", kjemi: "#7c2f9f", biologi: "#566b10", mathelse: "#a81d31", musikk: "#3f4e80", spansk: "#0a6a84", kunst: "#7d3277" })[b.fag.length > 1 ? "norsk" : b.fag[0]];
 const bokFagnavn = b => b.fag.length > 1 ? "Norsk" : FAG[b.fag[0]].navn;
 const GRADNAVN = { lek: ["Start", "Øv", "Trygg", "Sterk", "Ekspert"], toff: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"], ren: ["Start", "Øve", "Trygg", "Sterk", "Ekspert"] };
 

@@ -19,13 +19,14 @@ const FAG = {
   biologi:  { id: "biologi",  navn: "Biologi",  farge: "#7c9a1e", lys: "#ebf2d2", ikon: "🧬" },
   mathelse: { id: "mathelse", navn: "Mat og helse", farge: "#d8344a", lys: "#fbdde1", ikon: "🥕" },
   musikk:   { id: "musikk",   navn: "Musikk",   farge: "#53639a", lys: "#e2e6f5", ikon: "🎵" },
-  spansk:   { id: "spansk",   navn: "Spansk",   farge: "#0f7f9e", lys: "#d3edf4", ikon: "🗣️" }
+  spansk:   { id: "spansk",   navn: "Spansk",   farge: "#0f7f9e", lys: "#d3edf4", ikon: "🗣️" },
+  kunst:    { id: "kunst",    navn: "Kunst og håndverk", farge: "#b04fa6", lys: "#f5dff1", ikon: "🎨" }
 };
 // Noen fag heter noe annet på videregående. I en setning skrives navnet med liten forbokstav, men ikke forkortelsen KRLE
 const fagNavn = (fag, t) => fag === "krle" && t > 10 ? "Religion og etikk" : fag === "samfunn" && t > 11 ? "Historie" : FAG[fag].navn;
 const fagLite = (fag, t) => { const n = fagNavn(fag, t); return n === "KRLE" ? n : n.toLowerCase(); };
 const SPRAAKFAG = { engelsk: "en", spansk: "es" }, VALGFAG = ["spansk"];   // språket faget lærer bort, og fagene man velger selv: de kommer ikke med i dagens økt før man har begynt på dem
-const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk", "spansk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi", "mathelse", "musikk", "spansk", "kunst"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [

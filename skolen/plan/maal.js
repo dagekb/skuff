@@ -945,5 +945,54 @@ const MAALSETT = [
     ["KM12626", "bruke relevante lærings- og kommunikasjonsstrategier, digitale ressurser og erfaringer fra tidligere språklæring i læringsprosessen"],
     ["KM12624", "utforske og gjøre rede for mangfold, samfunnsforhold og historiske hendelser i områder der språket snakkes, og se sammenhenger med egen bakgrunn"],
     ["KM12625", "utforske og presentere kunstneriske og kulturelle uttrykk fra områder der språket snakkes, og gjøre rede for egne opplevelser"]
+  ] },
+  { id: "kunst-2", fag: "kunst", etter: 2, navn: "Kunst og håndverk etter 2. trinn", kilde: "https://www.udir.no/lk20/khv01-02/kompetansemaal-og-vurdering/kv156", maal: [
+    ["KM1787", "bruke håndverksteknikker og håndverktøy i utforming av tre, leire og tekstil på en miljøbevisst og trygg måte"],
+    ["KM1809", "undersøke egenskaper ved materialer og dele sanseerfaringer"],
+    ["KM1810", "utforske ulike visuelle uttrykk og bygge videre på andres ideer i eget skapende arbeid"],
+    ["KM1811", "eksperimentere med form, farge, rytme og kontrast"],
+    ["KM1812", "studere form gjennom å tegne, male og fotografere"],
+    ["KM1815", "skape fortellinger ved hjelp av digitale verktøy etter inspirasjon fra lokale og nasjonale kunstverk"],
+    ["KM1816", "forestille seg og beskrive framtiden gjennom tegning og modeller"],
+    ["KM1813", "planlegge og konstruere i naturmaterialer etter inspirasjon fra samisk og lokal byggeskikk"],
+    ["KM1814", "vise fram og presentere objekter gjennom utstilling eller samling"]
+  ] },
+  { id: "kunst-4", fag: "kunst", etter: 4, navn: "Kunst og håndverk etter 4. trinn", kilde: "https://www.udir.no/lk20/khv01-02/kompetansemaal-og-vurdering/kv157", maal: [
+    ["KM1818", "bruke håndverktøy og sammenføyningsteknikker i tre, leire og tekstil på en miljøbevisst og trygg måte"],
+    ["KM1820", "prøve ut ulike ideer og muligheter i gjenbruksmaterialer og formidle til andre hvordan man i egen hverdag kan bidra til å ivareta natur og miljø"],
+    ["KM1827", "gjennomføre kunst- og designprosesser ved å søke inspirasjon, utforske muligheter, gjøre valg og lage egne produkter"],
+    ["KM1819", "undersøke hvordan tradisjonshåndverk, inkludert samisk håndverk, utnytter naturmaterialers egenskaper, og bruke erfaringer til å lage enkle bruksgjenstander"],
+    ["KM1821", "samtale om bruk, funksjon og materialvalg i ulike bygninger og lage skisser med forslag til ny arkitektur"],
+    ["KM1822", "tolke former og symboler fra ulike kulturer og bruke disse i visuelle uttrykk"],
+    ["KM1823", "tegne form og dybde ved bruk av virkemidler som overlapping og forminskning"],
+    ["KM1824", "bruke enkle komposisjonsprinsipper i fotografi og digitale verktøy"],
+    ["KM1825", "utforske mangfold i motiver og visuelle uttrykk i kunst fra ulike verdensdeler og lage en digital presentasjon"],
+    ["KM1826", "formidle og vise fram eget arbeid gjennom utstilling"]
+  ] },
+  { id: "kunst-7", fag: "kunst", etter: 7, navn: "Kunst og håndverk etter 7. trinn", kilde: "https://www.udir.no/lk20/khv01-02/kompetansemaal-og-vurdering/kv158", maal: [
+    ["KM1808", "bruke ulike håndverktøy og elektriske verktøy for å bearbeide og sammenføye harde, plastiske og myke materialer på en trygg og miljøbevisst måte"],
+    ["KM1807", "undersøke materialene i ulike gjenstander og vurdere funksjon, holdbarhet og muligheter for reparasjon og gjenbruk"],
+    ["KM1806", "bygge og eksperimentere med stabile konstruksjoner"],
+    ["KM1788", "bruke ulike strategier for idéutvikling og problemløsing"],
+    ["KM1805", "bruke digitale verktøy til å planlegge og presentere prosesser og produkter"],
+    ["KM1789", "tegne form, flate og rom ved hjelp av virkemidler som kontraster, skygge, proporsjoner og perspektiv"],
+    ["KM1790", "utforske og reflektere over hvordan følelser og meninger vises i kunst, og bruke symbolikk og farge til å uttrykke følelser og meninger i egne arbeider"],
+    ["KM1791", "analysere visuelle virkemidler i ulike medier og belyse et aktuelt tema gjennom foto eller infografikk"],
+    ["KM1792", "beskrive mangfoldet i klestradisjoner eller gjenstander, inkludert samiske, og lage et produkt med inspirasjon fra kulturarv"],
+    ["KM1793", "undersøke hvordan kjønnsroller vises i kulturelle uttrykk før og nå, og lage visuelle uttrykk som utfordrer stereotypier"],
+    ["KM1794", "bruke programmering til å skape interaktivitet og visuelle uttrykk"],
+    ["KM1795", "designe og lage en utstilling som viser fram prosess og produkt"]
+  ] },
+  { id: "kunst-10", fag: "kunst", etter: 10, navn: "Kunst og håndverk etter 10. trinn", kilde: "https://www.udir.no/lk20/khv01-02/kompetansemaal-og-vurdering/kv159", maal: [
+    ["KM1796", "utforske muligheter innenfor håndverksteknikker og egnet teknologi ved å bearbeide og sammenføye harde, plastiske og myke materialer"],
+    ["KM1797", "vurdere materialers holdbarhet og muligheter for reparasjon og gjenbruk, og bruke ulike verktøy og materialer på en hensiktsmessig og miljøbevisst måte"],
+    ["KM1798", "utvikle løsninger gjennom en stegvis designprosess og vurdere holdbarhet, funksjon og estetisk uttrykk"],
+    ["KM1799", "utforske hvordan digitale verktøy og ny teknologi kan gi muligheter for kommunikasjonsformer og opplevelser i skapende prosesser og produkter"],
+    ["KM1800", "visualisere form ved hjelp av frihåndstegninger, arbeidstegninger, modeller og digitale verktøy"],
+    ["KM1802", "analysere hvordan identitet og stedstilhørighet kommuniseres i arkitektur, klestradisjoner, kunst eller gjenstander, og integrere kulturelle referanser i eget skapende arbeid"],
+    ["KM1803", "undersøke hvordan kunst, inkludert samisk kunst, kan bidra i samfunnskritikk, og skape kunstuttrykk som belyser utfordringer i egen samtid"],
+    ["KM1804", "reflektere kritisk over visuelle virkemidler og eksperimentere med ulike visuelle uttrykk i en skapende prosess"],
+    ["KM1817", "lage skisser til fornyelse av lokale omgivelser og modellere arkitektoniske løsninger som ivaretar ulike behov og interesser"],
+    ["KM1801", "fordype seg i en visuell uttrykksform og/eller en håndverksteknikk, utforske muligheter gjennom praktisk skapende arbeid og presentere valg fra idé til ferdig resultat"]
   ] }
 ];
