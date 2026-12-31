@@ -140,4 +140,6 @@ function ko_ny_bruker(array $inn): array {
 // Alt den felles kontoen vet om en bruker, slettes sammen med brukeren (konto.php under app/sider).
 function ko_slett(int $id): void {
     foreach (['ko_tilgang', 'ko_resultater', 'ko_kopi'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$id]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
+    require_once __DIR__ . '/tegninger.php';
+    tg_slett_bruker($id); // tegningene fra Tegnebrettet
 }

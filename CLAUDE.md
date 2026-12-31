@@ -176,7 +176,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Områdene (`KO_OMRAADER` i `app/konto.php` og `NAVN` i `konto.js`) er mappene, og `voksenspill` er `/spill/18-pluss/`. Ny side: legg mappen til begge steder,
   ellers ser bare de med «Alt» den.
 - Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading og private planer
-  skal ikke med. Bildene i IndexedDB (Tegnebrettet, egne puslespillbilder) ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
+  skal ikke med. Tegningene fra Tegnebrettet lagres for seg (`tegninger.php`, se Tegnebrettet). Egne puslespillbilder ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
   Lærebøkene (`LEVENDE`) hentes og flettes også mens noen leser: hvert merke og hver bok for seg, der det som er endret sist, vinner. Siden får beskjed med hendelsen `konto-hentet`.
   Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
 - Resultater: et spill sier fra selv når det er slutt: `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`,
@@ -809,9 +809,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - «Innenfor» i toppen av et fargeleggingsbilde (eieren ba om den 22. desember 2026; `INNST.inne`, av fra start): alt unntatt Fyll og Ord holdes
   i feltet der streken begynner (for former: under midten). `feltkart()`, `holdInne()` og `klipp()` i `motor.js` fjerner det som havner
   utenfor for hvert bilde som tegnes, også for viskelæret. Punktet lagres som `inne` i loggen, så avspillingen blir lik.
-- Lagring: bare på enheten, i IndexedDB `skuff-tegnebrettet` (`meta`, `lag`, `logg`). «Lagre alle» gir en zip med PNG/GIF/PDF og
+- Lagring på enheten: IndexedDB `skuff-tegnebrettet` (`meta`, `lag`, `logg`). «Lagre alle» gir en zip med PNG/GIF/PDF og
   mappen «For Tegnebrettet» (`.tegn`), som «Hent tilbake» leser. localStorage: `tegnebrett-innst`, `-apen`, `-leksjoner`, `-nivaa`,
-  `-emne`, `-dagens`. Tegninger sendes aldri noe sted.
+  `-emne`, `-dagens`.
+- **På kontoen** (eieren ba om det 31. desember 2026, fordi tegningene fra iPaden ikke var på iPhonen): er noen logget inn, lagres alle tegningene på kontoen også og kommer fram på de andre
+  enhetene av seg selv. De sendes ingen andre steder. `js/synk.js` (`TSYNK`) sender og henter, og regnestykket står forklart øverst i filen. Siden tegner fortsatt fra lageret på enheten, så alt virker uten nett.
+  - Tjenesten er `webhotell/onskeliste/tegninger.php` og `app/tegninger.php` (tabell `tg_tegninger`, skjemanummer `tg_skjema`). Innholdet ligger som filer med tilfeldige navn i `tegninger/` på webhotellet, som er
+    stengt med `.htaccess`. Mappen er ikke i git og røres ikke ved publisering. Bare den som er logget inn og har tilgang til Tegnebrettet, slipper til. Høyst 60 MB per tegning og 1 GB per konto. Slettes brukeren, slettes filene.
+  - En annen enhet får først bare navnet og miniatyren (`meta.bare` = utgaven på kontoen). Resten hentes når tegningen åpnes (`LAGER.klar(id)`), så alt som endrer eller kopierer en tegning, må gå gjennom den. `meta.eier` er kontoens
+    nummer: to kontoers tegninger på samme enhet blandes aldri, og `LAGER.alle()` viser bare dem som hører til den som er logget inn.
+  - Ingenting overskrives når begge er endret: den som var på enheten, blir en kopi. Det som er slettet ett sted og tegnet videre et annet, kommer tilbake. Tegningen som er åpen, byttes bare ut når ingenting er gjort med den.
+    «Alt er lagret på kontoen» skal aldri stå der når noe gjenstår.
+  - Endres `LAGER` eller `TSYNK`: puslespillet laster de samme filene i en skjult ramme (`spill/puslespill/js/egne.js`). Kjør `node tegnebrettet/synk-test.js` (se toppen av filen), som prøver tjenesten og to nettlesere mot hverandre.
 - PDF, GIF og zip skrives av egen kode i `js/eksport.js`, uten bibliotek. Deling må kalles rett fra et trykk (Safari), så filen lages først.
 - Mynter: `SKATT.gi` med nøklene `leksjon-<id>` (5, 8 eller 12 etter nivå) og `oppdrag-<dato>` (5).
 - Safari på iPad har lite lerretminne: hold arket på høyst 2360 x 1640, og ikke øk antall lag (`maksLag()`) uten å prøve på en iPad.

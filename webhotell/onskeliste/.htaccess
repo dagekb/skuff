@@ -4,7 +4,7 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
     # Oppsett og programfiler skal aldri kunne hentes direkte.
-    RewriteRule ^(app/|_config\.php) - [F,L]
+    RewriteRule ^(app/|tegninger/|_config\.php) - [F,L]
     # Alt som ikke er en ekte fil (bilder, stilark, skript), sendes til index.php.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]

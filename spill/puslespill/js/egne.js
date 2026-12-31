@@ -13,7 +13,7 @@ const EGNE = (() => {
 
   // Tegnebrettets egne skript lastes i en skjult ramme, så navnene derfra ikke kolliderer med navnene her
   let ramme = null;
-  function tegnebrett() { return ramme = ramme || new Promise((ja, nei) => { const f = document.createElement("iframe"); f.hidden = true; f.title = "Tegnebrettet"; f.srcdoc = "<!doctype html><meta charset=utf-8>" + ["hjelp", "pensler", "stempler", "fyll", "motor", "lager", "leksjoner", "fargelegg"].map(n => `<script src="/tegnebrettet/js/${n}.js"><\/script>`).join(""); f.onload = () => { try { const L = f.contentWindow.eval("LAGER"); L ? ja(L) : nei(new Error("ingen")); } catch (e) { ramme = null; nei(e); } }; document.body.appendChild(f); }); }
+  function tegnebrett() { return ramme = ramme || new Promise((ja, nei) => { const f = document.createElement("iframe"); f.hidden = true; f.title = "Tegnebrettet"; f.srcdoc = "<!doctype html><meta charset=utf-8>" + ["hjelp", "pensler", "stempler", "fyll", "motor", "lager", "synk", "leksjoner", "fargelegg"].map(n => `<script src="/tegnebrettet/js/${n}.js"><\/script>`).join(""); f.onload = () => { try { const L = f.contentWindow.eval("LAGER"); L ? ja(L) : nei(new Error("ingen")); } catch (e) { ramme = null; nei(e); } }; document.body.appendChild(f); }); }
   const tegninger = async () => (await (await tegnebrett()).alle()).filter(m => m.mini && m.slag !== "bok" && m.slag !== "film" && !m.bok);
   async function fraTegning(m) { const c = await (await tegnebrett()).bilde(m, 2000); if (!c) throw new Error("Tegningen kan ikke åpnes."); return leggTil(c, m.navn || "Tegningen min", "tegning"); }
   const url = b => URL.createObjectURL(new Blob([b], { type: "image/jpeg" }));

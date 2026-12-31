@@ -132,7 +132,16 @@ jobs:
           k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/brukerkonto.php?gjor=brukere")
           [ "$k" = "401" ] || { echo "::error::Brukerlisten er ikke stengt for andre (HTTP $k)."; exit 1; }
           echo "Den felles kontoen svarer"
-          for sti in _config.php app/lib.php app/konto.php; do
+          k=$(curl -s -o tegn.json -w '%{http_code}' --max-time 30 "$ADRESSE/tegninger.php?gjor=status")
+          grep -q '"tjeneste":"tegninger","mappe":true' tegn.json && [ "$k" = "200" ] || { echo "::error::tegninger.php svarer ikke som ventet, eller får ikke lagret filer (HTTP $k)."; head -c 400 tegn.json; exit 1; }
+          k=$(curl -s -o tegn.json -w '%{http_code}' --max-time 30 "$ADRESSE/tegninger.php?gjor=liste")
+          grep -q '"innlogget":false' tegn.json && ! grep -q '"tegninger"' tegn.json || { echo "::error::Listen over tegninger er ikke stengt for andre (HTTP $k)."; exit 1; }
+          for sti in tegninger/ tegninger/.htaccess; do
+            k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
+            [ "$k" = "403" ] || { echo "::error::Mappen med tegningene er ikke stengt: $sti ga HTTP $k."; exit 1; }
+          done
+          echo "Tegningene på kontoen svarer, og mappen er stengt"
+          for sti in _config.php app/lib.php app/konto.php app/tegninger.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi
             echo "$sti er ikke lesbar utenfra (HTTP $k)"
