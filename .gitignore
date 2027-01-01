@@ -2,6 +2,8 @@ webhotell/onskeliste/_config.php
 webhotell/onskeliste/bilder/*
 !webhotell/onskeliste/bilder/.htaccess
 !webhotell/onskeliste/bilder/.gitkeep
+webhotell/onskeliste/tegninger/*
+!webhotell/onskeliste/tegninger/.htaccess
 node_modules/
 package-lock.json
 trading/data/

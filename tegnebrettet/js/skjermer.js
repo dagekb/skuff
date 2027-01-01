@@ -10,6 +10,9 @@ const SIDER = (() => {
     document.querySelectorAll("[data-temabryter]").forEach(b => { b.hidden = false; b.setAttribute("aria-pressed", mork); b.setAttribute("aria-label", mork ? "Bytt til lyst tema" : "Bytt til mørkt tema"); });
   };
 
+  // Den lille linjen som sier om tegningene er lagret på kontoen. synk.js holder teksten ved like.
+  const synklinje = () => `<p class="synk" role="status" data-synk="${esc(TSYNK.naa.s)}">${esc(TSYNK.tekst().replace(/ {2,}/g, " "))}</p>`;
+
   // ---------- Hjem ----------
   async function hjem() {
     const alle = (await LAGER.alle()).filter(m => m.mini && !m.bok), siste = alle[0], ide = dagensIde(), gjort = les("tegnebrett-dagens", null) === dagNokkel();
@@ -18,7 +21,7 @@ const SIDER = (() => {
       <div class="helt"><div class="h-art" aria-hidden="true">${heltebilde()}</div><div class="h-tekst"><h1 class="stor">Tegnebrettet</h1><p class="lead">Tegn, mal og lag historier.</p><button type="button" class="knapp svaer" id="h-ny">${IKONER.svg("blyant")}<span>Tegn!</span></button></div></div>
       <div class="to">${siste ? `<a class="stort fortsett" href="${siste.slag === "bok" ? "#bok/" : "#tegn/"}${esc(siste.id)}"><span class="mini" style="background-image:url(${mini(siste)})"></span><span class="t"><small>Fortsett</small><b>${esc(siste.navn || siste.oppdrag || "Tegningen din")}</b></span>${IKONER.svg("hoyre")}</a>` : ""}
       <div class="stort dagens">${IKONER.svg("ide")}<span class="t"><small>Dagens oppdrag</small><b>${esc(ide)}</b></span><button type="button" class="rund" id="h-les" aria-label="Les oppdraget høyt">${IKONER.svg("les")}</button><button type="button" class="knapp ${gjort ? "gronn" : ""}" id="h-dagens">${gjort ? "Gjort!" : "Tegn det"}</button></div></div>
-      <div class="kortliste">${kort("#laer", "laer", "Lær å tegne", `${LEKSJONER.length} tegninger, steg for steg`, "#a8e6cf")}${kort("#farge", "farger", "Fargelegg", `${FARGELEGG.liste.length} bilder du kan fargelegge`, "#ffd23f")}${kort("#oppdrag", "ide", "Oppdrag", `${IDELISTE.length} ideer og rare streker`, "#ff9ec7")}${kort("#bok", "bok", "Bildebok", "Lag din egen bok med tekst", "#6cc6ff")}${kort("#film", "film", "Tegnefilm", "Få tegningen til å leve", "#c9b6ff")}${kort("#galleri", "galleri", "Mine tegninger", alle.length ? `${alle.length} lagret på denne enheten` : "Alt du lager, kommer hit", "#ffb37a")}</div>
+      <div class="kortliste">${kort("#laer", "laer", "Lær å tegne", `${LEKSJONER.length} tegninger, steg for steg`, "#a8e6cf")}${kort("#farge", "farger", "Fargelegg", `${FARGELEGG.liste.length} bilder du kan fargelegge`, "#ffd23f")}${kort("#oppdrag", "ide", "Oppdrag", `${IDELISTE.length} ideer og rare streker`, "#ff9ec7")}${kort("#bok", "bok", "Bildebok", "Lag din egen bok med tekst", "#6cc6ff")}${kort("#film", "film", "Tegnefilm", "Få tegningen til å leve", "#c9b6ff")}${kort("#galleri", "galleri", "Mine tegninger", alle.length ? `${alle.length} ${alle.length === 1 ? "tegning" : "tegninger"}` : "Alt du lager, kommer hit", "#ffb37a")}</div>
       ${LAGER.bareMinne ? `<p class="boks midt">Nettleseren vil ikke lagre noe her. Det skjer ofte i private faner. Du kan tegne, men tegningene blir borte når siden lukkes.</p>` : ""}
       <p class="midt"><a class="tilbake svak" href="#voksen">For voksne</a></p>`;
     $("h-ny").onclick = () => nyTegning({}); $("h-les").onclick = () => TALE.si(ide); $("h-dagens").onclick = () => nyTegning({ meta: { oppdrag: ide, dagens: dagNokkel() } });
@@ -75,8 +78,8 @@ const SIDER = (() => {
   async function galleri() {
     const alle = (await LAGER.alle()).filter(m => !m.bok && (m.mini || m.slag === "bok"));
     for (const b of alle) if (b.slag === "bok") { const s = b.sider[0] && await LAGER.hentMeta(b.sider[0].id); b.omslag = s && s.mini ? s : null; }
-    $("s-galleri").innerHTML = topp("Mine tegninger", "galleri") + (alle.length ? `<div class="rad"><button type="button" class="knapp" id="g-ny">${IKONER.svg("pluss")}<span>Ny tegning</span></button><button type="button" class="knapp alt" id="g-zip">${IKONER.svg("last")}<span>Lagre alle</span></button></div>
-      <div class="rutenett galleri">${alle.map(m => { const h = m.slag === "bok" ? m.omslag : m; return `<div class="rute bilde" data-id="${esc(m.id)}"><a href="${m.slag === "bok" ? "#bok/" : "#tegn/"}${esc(m.id)}" aria-label="Åpne ${esc(m.navn || "tegningen")}"><span class="mini" ${h ? `style="background-image:url(${mini(h)})"` : ""}>${m.slag === "film" ? IKONER.svg("spill") : m.slag === "bok" ? IKONER.svg("bok") : ""}</span></a><div class="g-rad"><span class="g-t"><b>${esc(m.navn || m.oppdrag || SLAG[m.slag] || "Tegning")}</b><small>${dato(m.endret)}</small></span><button type="button" class="rund liten" data-g aria-label="Mer om ${esc(m.navn || "tegningen")}">${IKONER.svg("mer")}</button></div></div>`; }).join("")}</div>` : `<div class="tomt">${STEMPLER.svg("spokelse")}<p>Her er det tomt ennå. Alt du tegner, kommer hit helt av seg selv.</p><button type="button" class="knapp" id="g-ny">${IKONER.svg("blyant")}<span>Tegn noe</span></button></div>`);
+    $("s-galleri").innerHTML = topp("Mine tegninger", "galleri") + (alle.length ? `<div class="rad"><button type="button" class="knapp" id="g-ny">${IKONER.svg("pluss")}<span>Ny tegning</span></button><button type="button" class="knapp alt" id="g-zip">${IKONER.svg("last")}<span>Lagre alle</span></button></div>${synklinje()}
+      <div class="rutenett galleri">${alle.map(m => { const h = m.slag === "bok" ? m.omslag : m; return `<div class="rute bilde" data-id="${esc(m.id)}"><a href="${m.slag === "bok" ? "#bok/" : "#tegn/"}${esc(m.id)}" aria-label="Åpne ${esc(m.navn || "tegningen")}"><span class="mini" ${h ? `style="background-image:url(${mini(h)})"` : ""}>${m.slag === "film" ? IKONER.svg("spill") : m.slag === "bok" ? IKONER.svg("bok") : ""}</span></a><div class="g-rad"><span class="g-t"><b>${esc(m.navn || m.oppdrag || SLAG[m.slag] || "Tegning")}</b><small>${dato(m.endret)}</small></span><button type="button" class="rund liten" data-g aria-label="Mer om ${esc(m.navn || "tegningen")}">${IKONER.svg("mer")}</button></div></div>`; }).join("")}</div>` : `<div class="tomt">${STEMPLER.svg("spokelse")}<p>Her er det tomt ennå. Alt du tegner, kommer hit helt av seg selv.</p><button type="button" class="knapp" id="g-ny">${IKONER.svg("blyant")}<span>Tegn noe</span></button></div>${synklinje()}`);
     $("s-galleri").onclick = async e => {
       if (e.target.closest("#g-ny")) nyTegning({}); if (e.target.closest("#g-zip")) alleZip();
       const g = e.target.closest("[data-g]"); if (g) meny(alle.find(m => m.id === g.closest("[data-id]").dataset.id));
@@ -89,12 +92,14 @@ const SIDER = (() => {
     d.addEventListener("click", async e => {
       const b = e.target.closest("[data-m]"); if (!b) return; d.lukk(); const v = b.dataset.m;
       if (v === "apne") location.hash = (m.slag === "bok" ? "#bok/" : "#tegn/") + m.id;
-      if (v === "navn") { const n = await spoerNavn("Hva heter den?", m.navn); if (n != null) { const x = await LAGER.hentMeta(m.id); x.navn = n; await LAGER.lagreMeta(x); galleri(); } }
-      if (v === "kopi") { await LAGER.kopier(m.id, (navn + " (kopi)").slice(0, 60)); brod("Kopien er laget", "kopi"); galleri(); }
+      if (v === "navn") { const n = await spoerNavn("Hva heter den?", m.navn); if (n != null) { const x = await hentHel(m); if (x) { x.navn = n; await LAGER.lagreMeta(x); galleri(); } } }
+      if (v === "kopi" && await hentHel(m)) { await LAGER.kopier(m.id, (navn + " (kopi)").slice(0, 60)); brod("Kopien er laget", "kopi"); galleri(); }
       if (v === "del") EKSPORT.delDialog("Lagre", navn, fr => filAv(m, fr));
-      if (v === "slett" && await sporsmaal("Slette «" + navn + "»?", "Den blir borte for alltid.", "Slett", "Behold", true)) { await LAGER.slett(m.id); LYD.bla(); galleri(); }
+      if (v === "slett" && await sporsmaal("Slette «" + navn + "»?", TSYNK.paaKonto ? "Den blir borte for alltid, på alle enhetene." : "Den blir borte for alltid.", "Slett", "Behold", true)) { await LAGER.slett(m.id); LYD.bla(); galleri(); }
     });
   }
+  // Navnet kan bare endres når hele tegningen er her, ellers har ikke denne enheten noe å sende til kontoen
+  async function hentHel(m) { if (m.bare) brod("Henter tegningen …", "last"); try { return await LAGER.klar(m.id); } catch (e) { brod("Får ikke hentet tegningen. Sjekk nettet.", "galleri"); return null; } }
   // Filen som passer til det som er laget: bilde, film (GIF) eller bok (PDF)
   async function filAv(m, fr) {
     if (m.slag === "bok") return BOK.lagPdf(await LAGER.hentMeta(m.id), fr);
@@ -121,17 +126,21 @@ const SIDER = (() => {
 
   // ---------- For voksne ----------
   async function voksen() {
-    const p = await LAGER.plass(), trygt = await LAGER.trygg(), alle = await LAGER.alle();
+    const p = await LAGER.plass(), trygt = await LAGER.trygg(), alt = await LAGER.metaer(), alle = alt.filter(LAGER.min), andre = alt.filter(m => !LAGER.min(m) && !m.bok).length, k = TSYNK.paaKonto, meg = window.KONTO ? KONTO.hvem() : les("skuff-konto", {}), hvem = meg.id ? meg.navn || "deg" : "";
+    const antall = `${alle.filter(m => m.mini).length} tegninger og sider er lagret`, stort = n => (n / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: n < 1e7 ? 1 : 0 });
     const mb = p && p.usage ? (p.usage / 1e6).toLocaleString("nb-NO", { maximumFractionDigits: p.usage < 1e7 ? 1 : 0 }) : null;
     $("s-voksen").innerHTML = topp("For voksne", "innst") + `
-      <section class="boks"><h2>Hvor er tegningene?</h2><p>Alt ligger bare på denne enheten, i nettleserens eget lager. Ingenting sendes til noen, og tegningene følger ikke med til en annen iPad.</p>
-      <p>${alle.filter(m => m.mini).length} tegninger og sider er lagret${mb ? `, og de bruker ${mb} MB` : ""}. ${trygt ? "Nettleseren har lovet å ikke rydde dem bort av seg selv." : "Nettleseren kan i sjeldne tilfeller rydde dem bort hvis det blir veldig lite plass, eller hvis siden ikke brukes på lenge. Legg Tegnebrettet på hjemskjermen, da er de tryggere."}</p>
-      <p><b>Ta en sikkerhetskopi av og til.</b> Sletter noen nettleserdataene, er tegningene borte. «Lagre alle» gir én zip-fil med bilder du kan åpne hvor som helst, og «Hent tilbake» legger alt fra en slik fil inn igjen, også på en annen iPad.</p><div class="rad"><button type="button" class="knapp" id="v-zip">${IKONER.svg("last")}<span>Lagre alle</span></button><button type="button" class="knapp alt" id="v-inn">${IKONER.svg("opp")}<span>Hent tilbake</span></button><input type="file" id="v-fil" accept=".zip,application/zip" class="skjult-felt" tabindex="-1" aria-hidden="true"></div></section>
-      <section class="boks"><h2>Legg den på hjemskjermen</h2><p>På iPad: trykk på del-knappen i Safari, og velg «Legg til på Hjem-skjerm». Da åpnes Tegnebrettet i hele skjermen, uten adressefelt og faner i veien. Appen på hjemskjermen har sitt eget lager. Har dere alt tegnet noe i Safari, trykker du «Lagre alle» der og «Hent tilbake» i appen.</p></section>
+      <section class="boks"><h2>Hvor er tegningene?</h2>${k ? `<p><b>Tegningene er lagret på kontoen til ${esc(hvem)}.</b> De kommer fram på alle enheter der den samme kontoen er logget inn, og det som tegnes på én, kommer til de andre av seg selv. De ligger på serveren til skuff.no og vises bare for den som er logget inn på kontoen.</p>
+      <p>${antall}, og de bruker ${stort(TSYNK.naa.brukt)} av ${stort(TSYNK.naa.maks)} MB på kontoen. Alt kan også brukes uten nett. Da lagres det på kontoen neste gang det er nett.</p>${synklinje()}<div class="rad"><button type="button" class="knapp alt" id="v-synk">${IKONER.svg("igjen")}<span>Lagre på kontoen nå</span></button></div>`
+      : `<p>Alt ligger bare på denne enheten, i nettleserens eget lager. ${hvem ? "" : "Logger du inn, lagres tegningene på kontoen også. Da kommer de fram på alle enheter der den samme kontoen er logget inn, og du har dem hvis noe skjer med denne."}</p>${hvem ? synklinje() : `<div class="rad"><a class="knapp" href="/konto/">Logg inn</a></div>`}
+      <p>${antall}${mb ? `, og de bruker ${mb} MB` : ""}. ${trygt ? "Nettleseren har lovet å ikke rydde dem bort av seg selv." : "Nettleseren kan i sjeldne tilfeller rydde dem bort hvis det blir veldig lite plass, eller hvis siden ikke brukes på lenge. Legg Tegnebrettet på hjemskjermen, da er de tryggere."}</p>`}${andre ? `<p>${andre === 1 ? "Én tegning på denne enheten hører" : andre + " tegninger på denne enheten hører"} til en annen konto. ${andre === 1 ? "Den" : "De"} vises når den kontoen er logget inn.</p>` : ""}
+      <p><b>${k ? "Vil du ha en egen kopi?" : "Ta en sikkerhetskopi av og til.</b> Sletter noen nettleserdataene, er tegningene borte.<b>"}</b> «Lagre alle» gir én zip-fil med bilder du kan åpne hvor som helst, og «Hent tilbake» legger alt fra en slik fil inn igjen, også på en annen iPad.</p><div class="rad"><button type="button" class="knapp" id="v-zip">${IKONER.svg("last")}<span>Lagre alle</span></button><button type="button" class="knapp alt" id="v-inn">${IKONER.svg("opp")}<span>Hent tilbake</span></button><input type="file" id="v-fil" accept=".zip,application/zip" class="skjult-felt" tabindex="-1" aria-hidden="true"></div></section>
+      <section class="boks"><h2>Legg den på hjemskjermen</h2><p>På iPad: trykk på del-knappen i Safari, og velg «Legg til på Hjem-skjerm». Da åpnes Tegnebrettet i hele skjermen, uten adressefelt og faner i veien. Appen på hjemskjermen har sitt eget lager. ${k ? "Logg inn på den samme kontoen der, så kommer tegningene av seg selv." : "Har dere alt tegnet noe i Safari, trykker du «Lagre alle» der og «Hent tilbake» i appen."}</p></section>
       <section class="boks"><h2>Finger og Apple Pencil</h2><ul class="triks"><li>Når en penn er brukt én gang, tegner bare pennen. Hånda kan hvile på skjermen, og fingrene flytter arket. Dette kan endres under «Valg».</li><li>To fingre zoomer og dreier arket. Trykk med to fingre for å angre, med tre for å gjøre om.</li><li>Trykk hardere med pennen for tykkere strek, og hold den på skrå for å skyggelegge med blyant og stift.</li><li>Barnet kan skrive ord med pennen rett i tekstfeltene når «Skriv» er slått på under Innstillinger, Apple Pencil.</li><li>Vil du låse iPaden til Tegnebrettet, bruk «Veiledet tilgang» under Innstillinger, Tilgjengelighet.</li></ul></section>
       <section class="boks"><h2>Enkel og Alt</h2><p>«Enkel» viser de viktigste verktøyene. «Alt» legger til flere pensler, former, ord, pipette og lag, og passer når barnet vil mer, eller når du vil tegne selv.</p><button type="button" class="knapp alt" id="v-valg">${IKONER.svg("innst")}<span>Åpne valgene</span></button></section>
       <section class="boks"><h2>Stemmen som leser høyt</h2>${STEMME.velgknapp()}</section>
       <section class="boks"><h2>Mynter</h2><p>Barnet får mynter i skattkista første gang en tegning i «Lær å tegne» er ferdig, og for dagens oppdrag.</p></section>`;
+    if ($("v-synk")) $("v-synk").onclick = async () => { LYD.trykk(); await TSYNK.kjor(); if (TSYNK.naa.s === "ok") { LYD.fin(); brod("Alt er lagret på kontoen", "stjerne"); } };
     $("v-zip").onclick = alleZip; $("v-inn").onclick = () => $("v-fil").click(); $("v-fil").onchange = e => { const f = e.target.files[0]; if (f) hentTilbake(f); }; $("v-valg").onclick = VINDU.valg; temaNaa();
   }
 
@@ -156,6 +165,16 @@ const SIDER = (() => {
     else if (s === "bok") { if (id) await BOK.rediger(id); else await BOK.hylle(); visSkjerm("s-bok"); temaNaa(); } else { await hjem(); visSkjerm("s-hjem"); }
   }
   const gaa = () => { ko = ko.then(rute).catch(e => { console.error(e); }); return ko; };
+  const iKo = f => { const p = ko.then(f); ko = p.catch(e => { console.error(e); }); return p; }; // etter tur, så noe ikke byttes ut midt i et sideskift
+  // Kom det noe nytt fra kontoen, tegnes siden man ser på, på nytt. Er en boks åpen, venter det til den er lukket.
+  let friskTid = 0;
+  function oppfrisk() {
+    clearTimeout(friskTid); if (document.querySelector("dialog[open]")) { friskTid = setTimeout(oppfrisk, 2500); return; }
+    iKo(async () => {
+      const [s, id] = location.hash.replace(/^#/, "").split("/"), y = scrollY, f = { "": hjem, galleri, film, voksen, bok: id ? null : BOK.hylle }[s]; if (!f || TEGN.T) return;
+      await f(); temaNaa(); scrollTo(0, y);
+    });
+  }
 
   function start() {
     $("midt").innerHTML = IKONER.svg("midt"); VINDU.side(); VINDU.kortHendelser(); LEKSJON.hendelser(); FILM.hendelser(); TEKST.start();
@@ -180,7 +199,7 @@ const SIDER = (() => {
       if (e.target.closest("#na")) { $("penselkort").hidden ? TEGN.visKort() : TEGN.lukkKort(); } if (e.target.closest("#bland")) VINDU.bland(); if (e.target.closest("#flere")) VINDU.hjul();
     });
     document.addEventListener("keydown", tast);
-    addEventListener("hashchange", gaa); gaa();
+    addEventListener("hashchange", gaa); gaa(); TSYNK.start();
   }
   function tast(e) {
     if (!TEGN.T || !$("s-tegn").classList.contains("on") || document.querySelector("dialog[open]") || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -191,7 +210,7 @@ const SIDER = (() => {
     else if (k === "[" || k === "]") { const [a, b] = TEGN.STRUTVALG(INNST.verktoy); TEGN.settStr(klem(TEGN.str() * (k === "]" ? 1.15 : .87), a, b)); TEGN.tegnFarger(); }
     else if (k === "escape") { TEKST.avbryt(); TEGN.lukkKort(); } else { const v = { b: "tusj", p: "penn", y: "blyant", c: "stift", m: "maling", e: "visk", f: "fyll", s: "stempel", i: "hent", t: "tekst", u: "form" }[k]; if (v) TEGN.velgVerktoy(v, true); }
   }
-  return { topp, mini, start, gaa, nyTegning, filAv, alleZip, hentTilbake, temaNaa };
+  return { topp, mini, start, gaa, iKo, oppfrisk, nyTegning, filAv, alleZip, hentTilbake, temaNaa };
 })();
 function visSkjerm(id) { document.querySelectorAll(".skjerm").forEach(s => s.classList.toggle("on", s.id === id)); if (id !== "s-tegn") scrollTo(0, 0); }
 SIDER.start();

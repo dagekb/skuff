@@ -1,0 +1,3 @@
+# Tegningene fra Tegnebrettet. De hentes bare gjennom tegninger.php, som sjekker hvem som er logget inn.
+Options -Indexes -ExecCGI
+Require all denied

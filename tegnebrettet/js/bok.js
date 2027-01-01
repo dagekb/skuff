@@ -2,16 +2,17 @@
 const BOK = (() => {
   let B = null, side = 0, tid = 0;
   const el = () => $("s-bok");
-  const bilder = new Map(); // side-id -> adresse til bildet
-  async function bildeAv(id, paaNytt) {
-    if (paaNytt && bilder.has(id)) { URL.revokeObjectURL(bilder.get(id)); bilder.delete(id); }
-    if (bilder.has(id)) return bilder.get(id);
-    const m = await LAGER.hentMeta(id); if (!m || !m.lag || !m.steg) return null;
-    const c = await LAGER.bilde(m, 1100); if (!c) return null;
-    const u = URL.createObjectURL(await EKSPORT.blobAv(c, "image/jpeg", .9)); c.width = 0; bilder.set(id, u); return u;
+  const bilder = new Map(); // side-id -> { u: adresse til bildet, e: når siden sist ble endret }
+  async function bildeAv(id) {
+    const m = await LAGER.hentMeta(id), har = bilder.get(id); if (!m || !m.lag || !m.steg) return null;
+    if (har && har.e === m.endret) return har.u;
+    // Ligger siden bare på kontoen, og nettet er borte, vises miniatyren
+    let c; try { c = await LAGER.bilde(m, 1100); } catch (e) { return m.mini ? SIDER.mini(m) : null; } if (!c) return null;
+    const u = URL.createObjectURL(await EKSPORT.blobAv(c, "image/jpeg", .9)); c.width = 0; if (har) URL.revokeObjectURL(har.u); bilder.set(id, { u, e: m.endret }); return u;
   }
-  const lagre = () => { B.endret = Date.now(); return LAGER.lagreMeta(B); };
+  const lagre = () => { clearTimeout(tid); tid = 0; B.endret = Date.now(); return LAGER.lagreMeta(B); };
   const snart = () => { clearTimeout(tid); tid = setTimeout(lagre, 500); };
+  const skriver = () => !!tid || !!document.querySelector("dialog[open]") || el().contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName); // da skal ikke boka byttes ut (synk.js)
 
   // ---------- Bokhylla ----------
   async function hylle() {
@@ -25,7 +26,7 @@ const BOK = (() => {
 
   // ---------- Lage boka ----------
   async function rediger(id, n) {
-    const m = await LAGER.hentMeta(id); if (!m || m.slag !== "bok") { location.hash = "#bok"; return; }
+    const m = await LAGER.hentMeta(id); if (!m || m.slag !== "bok" || !LAGER.min(m)) { location.hash = "#bok"; return; }
     if (!B || B.id !== id) side = 0; B = m; if (n != null) side = n; side = klem(side, 0, B.sider.length - 1);
     el().innerHTML = SIDER.topp("", "bok", "#bok", "Bøkene") + `<div class="bok-topp"><input class="felt tittel" id="b-navn" maxlength="50" value="${esc(B.navn)}" aria-label="Tittelen på boka" autocomplete="off"><button type="button" class="knapp gronn" id="b-les">${IKONER.svg("bok")}<span>Les boka</span></button><button type="button" class="knapp alt" id="b-pdf">${IKONER.svg("last")}<span>Lagre som PDF</span></button></div>
       <div class="bokflate"><button type="button" class="rund pil" id="b-bak" aria-label="Forrige side">${IKONER.svg("venstre")}</button><div class="bokside" id="b-side"></div><button type="button" class="rund pil" id="b-fram" aria-label="Neste side">${IKONER.svg("hoyre")}</button></div><div class="b-stripe" id="b-stripe"></div>`;
@@ -52,7 +53,7 @@ const BOK = (() => {
     location.hash = "#tegn/" + s.id;
   }
   // «Boka» og «Ferdig» i tegningen kommer hit
-  async function tilbake(meta) { const b = meta.bok; await TEGN.lukk(); await bildeAv(meta.id, true); const m = await LAGER.hentMeta(b); if (m) { side = Math.max(0, m.sider.findIndex(s => s.id === meta.id)); B = m; } location.hash = "#bok/" + b; }
+  async function tilbake(meta) { const b = meta.bok; await TEGN.lukk(); await bildeAv(meta.id); const m = await LAGER.hentMeta(b); if (m) { side = Math.max(0, m.sider.findIndex(s => s.id === meta.id)); B = m; } location.hash = "#bok/" + b; }
   async function bla(v) {
     if (side + v < 0) return;
     if (side + v >= B.sider.length) { if (B.sider.length >= 40) { brod("Boka er full. Lag en ny!", "bok"); return; } B.sider.push(nySide()); await lagre(); }
@@ -82,7 +83,8 @@ const BOK = (() => {
 
   // ---------- Lese boka ----------
   async function lese(start) {
-    await lagre(); const b = B, ark = [{ forside: true }, ...b.sider, { slutt: true }], adr = [null];
+    await lagre(); const b = B; for (const s of b.sider) { const m = await LAGER.hentMeta(s.id); if (m && m.bare) { brod("Henter boka …", "last"); break; } }
+    const ark = [{ forside: true }, ...b.sider, { slutt: true }], adr = [null];
     for (const s of b.sider) adr.push(await bildeAv(s.id)); adr[0] = adr[1]; adr.push(null);
     let i = start, les1 = false, opptatt = false;
     const d = document.createElement("dialog"); d.className = "lesebok"; document.body.append(d);
@@ -133,5 +135,5 @@ const BOK = (() => {
   }
   async function pdf() { await lagre(); const b = B; EKSPORT.delDialog("Lagre boka", b.navn || "Boka mi", fr => lagPdf(b, fr), { tekst: "Boka blir en PDF som kan skrives ut eller sendes. Hver side får sitt eget ark." }); }
 
-  return { hylle, rediger, tilbake, lagPdf, lese, get B() { return B; } };
+  return { hylle, rediger, tilbake, lagPdf, lese, get B() { return B; }, get skriver() { return skriver(); } };
 })();

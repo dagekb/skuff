@@ -95,6 +95,7 @@ button.rute:active{transform:translateY(4px);box-shadow:0 1px 0 var(--skygge)}
 @keyframes sprett{0%{transform:scale(.85);opacity:.3}60%{transform:scale(1.05)}100%{transform:none;opacity:1}}
 .krusrad{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .krus{padding:6px;border:3px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--skygge)}.krus svg{display:block;width:100%;height:auto}
+.synk{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--soft);font-weight:600}.synk::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:#a5a5b0}.synk[data-synk=ok]::before{background:#2fa84f}.synk[data-synk=lagrer]::before,.synk[data-synk=snart]::before,.synk[data-synk=henter]::before{background:#2b6be8}.synk[data-synk=nett]::before,.synk[data-synk=server]::before,.synk[data-synk=full]::before,.synk[data-synk=stor]::before,.synk[data-synk=ute]::before{background:#ff8a1f}.tomt+.synk{justify-content:center}
 .boks{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px 18px;margin-bottom:14px;box-shadow:0 5px 0 var(--skygge)}.boks p{margin:6px 0 10px;max-width:70ch}
 .triks{margin:6px 0;padding-left:20px}.triks li{margin:5px 0}
 
@@ -353,4 +354,4 @@ button.b-bilde{position:relative;display:block;width:100%;aspect-ratio:4/3;borde
 .blad.fram{animation:bladF .72s ease-in-out forwards}.blad.bak{animation:bladF .72s ease-in-out reverse both}@keyframes bladF{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
 .blad.smal{width:100%}.blad.smal .f{display:grid;grid-template-rows:1.2fr 1fr}.blad.smal .lb-side{box-shadow:none;border-radius:0}.blad.smal.fram,.blad.smal.bak{animation-name:bladS}@keyframes bladS{to{transform:rotateY(-105deg);opacity:.3}}
 @media (max-aspect-ratio:1/1){.lb{grid-template-columns:1fr;grid-template-rows:1.2fr 1fr;max-height:none}.lb>.v{border-radius:18px 18px 0 0;box-shadow:none}.lb>.h{border-radius:0 0 18px 18px;box-shadow:none}}
-@media (max-width:640px){.bok-topp .knapp{flex:1 1 0;padding-left:8px;padding-right:8px;font-size:16px;white-space:nowrap;justify-content:center}.bokflate{flex-wrap:wrap;justify-content:center}.bokside{flex:1 1 100%;order:-1}.b-ark{padding:10px}.felt.stor{font-size:22px}}
+@media (max-width:640px){.bok-topp .tittel{flex:1 1 100%}.bok-topp .knapp{flex:1 1 auto;padding-left:8px;padding-right:8px;font-size:16px;white-space:nowrap;justify-content:center}.bokflate{flex-wrap:wrap;justify-content:center}.bokside{flex:1 1 100%;order:-1}.b-ark{padding:10px}.felt.stor{font-size:22px}}

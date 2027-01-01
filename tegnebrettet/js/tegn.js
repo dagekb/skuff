@@ -66,11 +66,23 @@ const TEGN = (() => {
   }
   async function apne(id) {
     if (T && T.meta.id === id) { visSkjerm("s-tegn"); return true; }
-    const meta = await LAGER.hentMeta(id); if (!meta) return false;
-    const r = await LAGER.hent(id, { maksLag: meta.slag === "film" ? 24 : maksLag(meta.b, meta.h), minne: erTelefon() ? 45e6 : 90e6 });
+    const meta = await LAGER.hentMeta(id); if (!meta || !LAGER.min(meta)) return false;
+    // Ligger tegningen bare på kontoen, hentes den først
+    const henter = meta.bare && (() => { const si = () => brod("Henter tegningen …", "last"); si(); return setInterval(si, 1500); })(); let r;
+    try { r = await LAGER.hent(id, { maksLag: meta.slag === "film" ? 24 : maksLag(meta.b, meta.h), minne: erTelefon() ? 45e6 : 90e6 }); }
+    catch (e) { console.error(e); setTimeout(() => brod(henter ? "Får ikke hentet tegningen. Sjekk nettet." : "Tegningen kan ikke åpnes her.", "galleri"), 500); return false; }
+    finally { clearInterval(henter); if (henter && $("brod")) $("brod").classList.remove("vis"); }
     if (!r) return false;
+    if (location.hash !== "#tegn/" + id) { r.motor.slipp(); return true; }     // barnet har gått videre mens den ble hentet
     await vis(r); return true;
   }
+  // Tegnet videre på en annen enhet: bytter ut den som er åpen. Kalles bare når «urort» er sann (synk.js).
+  async function byttUt(id, legg) {
+    if (!T || T.meta.id !== id || !urort()) return false;
+    await lukk(); const ok = await legg(); if (location.hash === "#tegn/" + id) await apne(id);
+    if (ok) brod("Tegnet videre på en annen enhet", "igjen"); return ok;
+  }
+  const urort = () => !!T && !handling && !lagrer && !TEKST.aktiv && !T.motor.lag.some(l => l.endret) && T.motor.loggFra === Infinity && !document.querySelector("dialog[open]");
   async function vis(ny) {
     await lukk();
     T = ny; sym = T.meta.sym || 0;
@@ -96,7 +108,7 @@ const TEGN = (() => {
     // Et ord som ennå ligger løst, festes, så det ikke blir borte
     SYN.slipp(); lukkKort(); TEKST.ferdig();
     await lagreNaa();
-    const m = T.motor; T = null; m.slipp();
+    const m = T.motor, { id } = T.meta, rort = T.motor.logg.length > 0; T = null; m.slipp(); if (rort) TSYNK.endret(id);
     $("lagene").replaceChildren(); $("linjer").replaceChildren(); $("mal").replaceChildren(); spiss = null;
     LEKSJON.lukk(); FILM.lukk(); TALE.stopp();
     document.body.classList.remove("i-tegning");
@@ -467,7 +479,7 @@ const TEGN = (() => {
   const tilPensel = () => { if (INNST.verktoy === "fyll" || INNST.verktoy === "visk") INNST.verktoy = "tusj"; };
   return {
     ny, apne, lukk, vis, lagreNaa, planlegg, angre, begynn, flytt, slutt, avbryt, velgVerktoy, byttInne, tilPensel, velgFarge, tegnVerktoy, tegnFarger, tegnTopp, visLag, visPapir, visSpeil, settSpeil, settStr, str, STRUTVALG, pensel, visKort, lukkKort, svev, oppdaterRing, kjenn, kanTegne,
-    get T() { return T; }, get m() { return motor(); }, get sym() { return sym; }, get tegner() { return !!handling; }, maksLag
+    get T() { return T; }, get m() { return motor(); }, get sym() { return sym; }, get tegner() { return !!handling; }, get urort() { return urort(); }, byttUt, maksLag
   };
 })();
 
