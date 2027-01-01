@@ -162,3 +162,11 @@ Andre fremmedspråk kan bygges på samme måte: `SPRAAKFAG` og `VALGFAG` i `js/k
 ## Planen for et trinn
 Se `js/plan.js` (formatet) og `plan/maal.js` (kompetansemålene fra Udir). `node skolen/plan-test.js matte-5 --mal` sjekker at hvert mål
 øves i minst to ferdigheter, at det er nok ulike oppgaver på hver grad, og at ferdigheten spør på flere måter.
+
+## Kunst og håndverk (`tegn/kunst.js`, `handverk.js`, `design.js`, `kunstverk.js`)
+Bruken står øverst i hver fil. Ta bare med de filene kapitlet bruker i `tegn: [...]`.
+- `kunst`: farger og blanding, streker (`F.strekslag`), lys og skygge, perspektiv, ansikter og kropp, tegn steg for steg (`F.tegnesteg`), mønstre, skrift, plakater, foto og koding. Oppgavetypene `fargebland`, `monsterrute`, `tegnfelt` (eleven tegner og krysser av selv, må ha `losning`) og `kodebilde`.
+- `handverk`: `F.VERKTOY`, `F.STOFF`, `F.teknikk(id, steg)`, `F.trygg(id, true/false)`, treskjøter, og oppgavetypen `mask` (neste sting).
+- `design`: bygninger, plantegning og arbeidstegning, `F.projeksjon`, drakter, gjenstander, ornamenter, møbler, reparasjon og modeller av bruer og tårn. `alt` nevner navnet på tingen: skriv egen når navnet er svaret.
+- `kunstverk`: ekte verk i `skolen/kunst/` (`F.kunstverk(id)`, `F.KUNST`, `bilde`-ene `verk_*` med deler). Bare verk som er falt i det fri i Norge og USA, med fritt foto. Nytt verk: legg det i `F.KUNST` og `kunst/KILDER.md`, og kjør `node skolen/kunst/lag-kilder.js`, som lager siden med kreditering. Med `liten: true` vises ikke krediteringen under bildet.
+- Vernede verk (Picasso, Kahlo, nålevende kunstnere …) nevnes med ord, men vises og etterlignes ikke. Ingen nakenhet. Samisk duodji omtales i nåtid, og elevene kopierer ikke gákti eller hellige tegn.

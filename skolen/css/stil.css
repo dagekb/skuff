@@ -209,7 +209,7 @@ dialog::backdrop{background:#0b0820b3}
 /* Forklaringen */
 .fork-tittel{font-weight:var(--fet);font-size:21px;margin:0 50px 6px 0}
 .fork-fig{display:block;width:100%;border:0;background:none;padding:6px 0;min-height:0;text-align:center;color:inherit;font-weight:inherit}
-.fork-t{font-size:20px;line-height:1.5;min-height:3em;text-align:center;margin:6px 0 12px;overflow-wrap:anywhere}.fork-t.inn{animation:opp .3s}
+.fork-t{font-size:20px;line-height:1.5;min-height:3em;text-align:center;margin:6px 0 12px;overflow-wrap:anywhere}.fork-l{display:table;margin:10px auto;text-align:left}.fork-l>span{display:block;position:relative;padding-left:1.1em;margin:6px 0}.fork-l>span::before{content:"";position:absolute;left:.2em;top:.62em;width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.6}.fork-t.inn{animation:opp .3s}
 .fork-bunn{display:flex;align-items:center;gap:8px}.fork-prikker{flex:1;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.fork-prikker i{width:9px;height:9px;border-radius:50%;background:var(--svak);opacity:.35}.fork-prikker i.pa{opacity:1;background:var(--f)}
 .fork-bunn .knapp{min-width:104px}
 dialog .fork-bunn{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:8px 18px 18px;background:var(--kort)}

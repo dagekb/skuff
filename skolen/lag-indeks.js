@@ -6,7 +6,7 @@
    --uten "natur-10 krle-13" holder fag som ikke er ferdig kontrollert, utenfor (brukes når resten skal publiseres). */
 const fs = require("fs"), path = require("path"), vm = require("vm"), crypto = require("crypto"), her = f => path.join(__dirname, f), last = f => vm.runInThisContext(fs.readFileSync(her(f), "utf8"), { filename: f });
 ["js/kjerne.js", "js/figurer.js", "js/kart.js", "js/tegninger.js", "js/bilde.js", "js/sim.js", "js/typer.js", "plan/maal.js", "js/plan.js"].forEach(last);
-const utenfor = process.argv.includes("--uten") ? process.argv[process.argv.indexOf("--uten") + 1].split(/[ ,]+/) : [], ute = f => utenfor.some(u => new RegExp(`^${u}[b-e]?\\.js$`).test(f));
+const utenfor = process.argv.includes("--uten") ? process.argv[process.argv.indexOf("--uten") + 1].split(/[ ,]+/) : [], ute = f => utenfor.some(u => new RegExp(`^${u}[b-z]?\\.js$`).test(f));
 const filer = {}, tegn = {}, fra = {}, hash = f => crypto.createHash("sha1").update(fs.readFileSync(her(f))).digest("hex").slice(0, 8);
 // En fagfil kan bruke tegninger med en gang den lastes. Da må de tegnefilene hentes sammen med alle ferdighetene i filen, også når planen bare nevner dem for et annet kapittel
 const BRUKT = new Set(), vedLasting = {}, folg = (o, for0, f) => { for (const k of Object.keys(o)) if (!for0.has(k)) { const v = o[k]; if (typeof v === "function") o[k] = Object.assign((...x) => { BRUKT.add(f); return v(...x); }, v); else Object.defineProperty(o, k, { get() { BRUKT.add(f); return v; }, enumerable: true, configurable: true }); } };

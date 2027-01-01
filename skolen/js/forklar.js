@@ -47,6 +47,8 @@ const roBevegelse = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 // Starter animasjonene i en figur på nytt
 function spillFigur(boks) { const inn = boks.innerHTML; boks.innerHTML = ""; void boks.offsetWidth; boks.innerHTML = inn; }
 
+// Linjer som begynner med «- », blir en punktliste som er stilt til venstre (resten av teksten er midtstilt)
+const punkter = h => h.replace(/(?:^|<br>)[-\u2060]\u2060? [^]*?(?=<br>(?![-\u2060]\u2060? )|$)/g, m => `<span class="fork-l">${m.replace(/^<br>/, "").split("<br>").map(x => `<span>${x.replace(/^[-\u2060]\u2060? /, "")}</span>`).join("")}</span>`).replace(/(<\/span>)(?:<br>)+/g, "$1");
 function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, tittel = "" } = {}) {
   steg = (Array.isArray(steg) ? steg : [steg]).map(s => typeof s === "string" ? { t: s } : s).filter(Boolean);
   let i = 0; const lytter = () => les && LYD.kanLese && STEMME.paa();
@@ -69,7 +71,7 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
     // «Slik ser det ut:» skal stå over figuren
     // En tegning man kan trykke på, eller en modell man kan stille på, kan ikke ligge i en knapp
     const lev = /^<div class="(utf|simb)"|<mus-spill/.test(s.f || ""), fg = lev ? lf : fig; fig.hidden = !s.f || lev; lf.hidden = !lev; (lev ? fig : lf).innerHTML = ""; if (/:\s*$/.test(s.t || "")) tekst.after(fg); else tekst.before(fg); fg.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || lev || roBevegelse();
-    tekst.innerHTML = T(s.t); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
+    tekst.innerHTML = punkter(T(s.t)); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
     bak.disabled = !i; bak.hidden = steg.length < 2; fram.textContent = i < steg.length - 1 ? "Neste" : knapp; fram.hidden = i === steg.length - 1 && !ferdig;
     el.querySelectorAll(".fork-prikker i").forEach((p, j) => p.classList.toggle("pa", j <= i));
     TI(); snakk();

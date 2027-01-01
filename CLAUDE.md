@@ -722,6 +722,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   glosetrening og har oppgavetypen `snakk` (høre, si høyt, ta opp og sammenlikne; opptaket blir bare på siden og lagres aldri). Bøyningen prøves med `node skolen/spansk-test.js`. `tegn/esbilder.js` har bildene.
   Spansk står i `{es:…}` og leses med spansk stemme (`STEMME.har("es")`); finnes ingen, er det spanske stille og teksten vises. Mangler bare aksenten i et svar, får eleven prøve igjen gratis. Gloser man bommer på, kommer oftere (`S.gloser`, tekst «riktig på rad,dag»).
   Spansk er et valgfag (`VALGFAG` i `js/kjerne.js`): det er ikke med i «Dagens reise» før eleven har begynt på det. Tysk og fransk kan bygges på samme måte (`SPRAAKFAG`). Øvingen og de tre lærebøkene for 8.–10. trinn ble lagt ut 30. desember 2026.
+- Kunst og håndverk 1.–10. trinn (eieren ba om det 29. desember 2026: «Og etterpå kan du begynne med Kunst og Håndverk»), fag-id `kunst`, målene er KHV01-03. Tegningene ligger i `tegn/kunst.js` (`F.fargebland`, fargesirkel, tegnesteg, perspektiv, skrift, plakat, film og kode),
+  `tegn/handverk.js` (`F.teknikk` og `F.teknikkark` steg for steg, verktøy, sting, `F.trygg`), `tegn/design.js` (hus, stoler, drakter, utstilling, bruer, reparasjon og modeller) og `tegn/kunstverk.js` (`F.KUNST`: ekte kunstverk som WebP i `skolen/kunst/`, kildene i `KILDER.md` der, med tittel, kunstner, år,
+  teknikk og kreditering; `F.kunstkilder([id …])` lager listen «Bildene i boka»). Bare verk som er falt i det fri, med bilder som er frie eller har CC BY / CC BY-SA. Vernede verk og nålevende kunstnere omtales med ord og vises aldri. Krediteringen skal stå.
+  Aldri talent, «flink til å tegne», pent og stygt eller smak som fasit. På tegningene holdes hendene unna egg og varme, og emnet er spent fast. Maskiner: «der du har fått opplæring og læreren sier ja», for det finnes ingen nasjonal liste med aldre.
+  Samisk: duodji i nåtid (gákti på nordsamisk, gáppte på lulesamisk, gapta eller gaeptie på sørsamisk), og aldri oppgaver som ber elevene kopiere drakt, slektsbånd eller hellige tegn. Nakenhet i kunsten vises ikke.
+  Ses over én gang i året: klær og tekstilavfall, Benin-verkene, KI og opphavsrett, «Retusjert person», TEK17-målene, verdens lengste hengebru og klimakravene til bygg fra 2027.
 - Bilder leses høyt med teksten under når barnet trykker på dem (1. og 2. trinn). I språkfagene og matte (`LESFAG` i `js/bildeord.js`) skjer det ikke når ordet er det som skal leses.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
@@ -799,7 +805,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   «alle bøkene for 1. klasse», altså VG1 (norsk, matte 1T og 1P, engelsk, geografi, samfunnskunnskap og naturfag for studieforberedende og yrkesfag), og senere
   samme dag om «resten av bøkene til videregående»: VG2 og VG3. Dermed var de 92 bøkene i de første fagene ferdige, kontrollert og lagt ut.
   26. desember kom mat og helse for 1.–10. trinn i tillegg, og bøkene legges ut etter hvert som de er kontrollert. `bok/pdf.json` viser alltid hvilke bøker som er ferdige.
-  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De ble lagt ut samme kveld, og dermed er alle de 112 bøkene ferdige. 30. desember kom spansk for 8.–10. trinn i tillegg.
+  Musikkbøkene for 1.–3. trinn kom samme dag, og 28. desember ba eieren om resten (4.–10. trinn). De ble lagt ut samme kveld, og dermed er alle de 112 bøkene ferdige. 30. desember kom spansk for 8.–10. trinn i tillegg. 1. januar 2027 ble kunst og håndverk for 1.–10. trinn lagt ut, både øvingen og de ti bøkene.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider), `prov-side.js` (bokhylla på mobil og iPad)
   og `se-over.js` (kuttede tabeller på papir og uleselig tekst i mørkt tema).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
