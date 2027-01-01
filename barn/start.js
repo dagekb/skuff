@@ -10,7 +10,8 @@ document.querySelectorAll("#nav a").forEach(a => a.insertAdjacentHTML("afterbegi
 $("les").onclick = () => { ac(); si(LESE[fane] ? LESE[fane](under) : "", true); };
 
 // Er barnet midt i noe (tidtaker, dialog, drar et kort) eller en voksen skriver, venter ny tegning.
-const opptatt = () => !!lag || $("boks").open || !!drar || !!romGrep || !!document.querySelector(".flyr") || (document.activeElement && $("vis").contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
+const laast = () => document.documentElement.classList.contains("pinmur"); // bak innloggingen: ikke spør om noe, og ikke snakk
+const opptatt = () => laast() || !!lag || $("boks").open || !!drar || !!romGrep || !!document.querySelector(".flyr") || (document.activeElement && $("vis").contains(document.activeElement) && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName));
 let maaTegnes = false;
 function tegnNaarDetPasser() { if (opptatt()) { maaTegnes = true; return; } maaTegnes = false; nyTegn(); }
 
@@ -44,7 +45,20 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 addEventListener("storage", e => { if (e.key === NOKKEL || e.key === SKATT.NOKKEL || e.key === LIVSPLAN.NOKKEL) { STED.nullstill(); STED.kopier(); tegnNaarDetPasser(); } });
 window.SYNK_NYTT = noekler => { if (noekler.includes(NOKKEL) || noekler.includes(SKATT.NOKKEL)) { STED.nullstill(); if ($("boks").open && $("navneskjema") && navnet()) lukkBoks(); tegnNaarDetPasser(); } };
 
+// Profilen: dyret øverst bytter profil. Har den som er her, en profil, trenger vi ikke å spørre hva de heter.
+const kontoNaa = () => { if (window.KONTO) return KONTO.hvem(); try { return JSON.parse(localStorage.getItem("skuff-konto")) || {}; } catch (e) { return {}; } };
+let sistFaar = "";
+function visHvem() {
+  const k = kontoNaa(), b = $("hvem"), fam = k.id && (k.profil || (k.kontoer || []).some(x => x.familie)), s = STEDER.map(x => +faar(x.href)).join("");
+  b.hidden = !fam || !window.KONTO; if (fam && window.KONTO) { b.textContent = KONTO.FIGURER[k.figur] || (k.navn || "?").trim()[0].toUpperCase(); b.setAttribute("aria-label", `Bytt profil. Nå: ${k.navn}`); }
+  if (s !== sistFaar) { if (sistFaar) tegnNaarDetPasser(); sistFaar = s; }
+}
+// Navnet settes først når vi vet hva som alt er lagret på profilen
+function navnFraProfil() { const k = kontoNaa(); if (!k.profil || !k.navn || navnet() || !window.SYNK || !/^(ok|feil)$/.test(SYNK.status())) return; SKATT.settProfil({ navn: k.navn.slice(0, 20) }); if ($("boks").open && $("navneskjema")) lukkBoks(); tegnNaarDetPasser(); }
+$("hvem").onclick = () => KONTO.velger();
+document.addEventListener("konto", visHvem); document.addEventListener("synk-status", navnFraProfil); visHvem();
+
 STED.kopier();
 lesAdresse();
 tegn();
-if (!navnet() && fane !== "voksne") setTimeout(() => { if (!navnet() && !$("boks").open && fane !== "voksne") spoerNavn(); }, 500);
+if (!laast() && !navnet() && !kontoNaa().profil && fane !== "voksne") setTimeout(() => { if (!navnet() && !kontoNaa().profil && !$("boks").open && fane !== "voksne") spoerNavn(); }, 500);

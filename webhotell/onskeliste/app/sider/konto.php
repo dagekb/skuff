@@ -1,6 +1,7 @@
 <?php
 defined('OL') or exit;
 $b = krev_innlogging();
+if (!empty($b['forelder'])) redirect(ko_side()); // en profil har ikke e-post og passord
 $side['tittel'] = 'Kontoinnstillinger';
 $side['noindex'] = true;
 
@@ -26,6 +27,7 @@ if (er_post()) {
             q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [$ny, $b['id']]);
             $husket = isset(enhet_kontoer()[(int)$b['id']]);
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
+            ko_glem_profiler((int)$b['id']);
             logg_inn((int)$b['id'], $husket); // denne enheten fortsetter, de andre logges ut
             flash('Passordet er endret.');
         }
@@ -33,17 +35,8 @@ if (er_post()) {
         if (!password_verify((string)($_POST['passord'] ?? ''), $b['pass_hash'])) {
             flash('Passordet stemmer ikke. Brukeren ble ikke slettet.', 'error');
         } else {
-            require_once __DIR__ . '/../hent.php';
-            foreach (q('SELECT id FROM ol_lister WHERE bruker_id = ?', [$b['id']])->fetchAll(PDO::FETCH_COLUMN) as $lid) slett_liste((int)$lid);
-            q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
-            // Matplanen (matplan.php) hører til brukeren og slettes sammen med den.
-            try { q('DELETE FROM mp_planer WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
-            try { q('DELETE FROM sk_lager WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
-            // Kalenderabonnementet og morgenbrevet (kalender.php).
-            foreach (['kv_feed', 'kv_brukere'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
-            q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
-            ko_slett((int)$b['id']); // tilgangen, resultatene og kopiene i den felles kontoen
+            ko_slett_bruker((int)$b['id']); // app/konto.php: listene, planene, spillene, tegningene og profilene
             flash('Brukeren din og alle listene er slettet.', 'info');
             redirect('');
         }
@@ -75,7 +68,7 @@ if (er_post()) {
 </form>
 
 <details class="fold mt" id="slett">
-<summary><h2>Slett brukeren</h2><span class="muted small">Sletter brukeren og alle listene dine for godt.</span></summary>
+<summary><h2>Slett brukeren</h2><span class="muted small">Sletter brukeren, profilene og alle listene dine for godt.</span></summary>
 <form method="post" action="<?= e(url('konto/')) ?>" class="form narrow" data-confirm="Vil du virkelig slette brukeren og alle listene dine? Dette kan ikke angres.">
 <?= csrf_felt() ?><input type="hidden" name="do" value="slett">
 <div class="field"><label for="k-s">Skriv passordet ditt for å bekrefte</label><input type="password" id="k-s" name="passord" autocomplete="current-password" required></div>

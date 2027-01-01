@@ -9,6 +9,8 @@
       fletting (barn/synk.js). Bytter man bruker på en enhet, legges den forriges spill til side.
    3. Resultatene fra ferdige spill huskes på brukeren: window.KONTO?.resultat("sjakk", "Vant …", {…}).
    4. Flere kontoer kan være pålogget på samme enhet, og KONTO.velger() bytter mellom dem. Under 18 år: se «skjult» i svaret fra tjenesten.
+   5. Profiler: en voksen kan lage konto selv på barnas sider, og profiler til seg selv og barna på /konto/#profiler. En profil er en egen
+      bruker for alt som lagres, men har ikke eget passord. «av» er sidene den voksne har slått av.
    Besøk, tid og trykk registreres IKKE. Alt her er til for at folk skal finne igjen det de gjorde sist.
    ============================================================ */
 window.KONTO = (() => {
@@ -22,6 +24,9 @@ window.KONTO = (() => {
   const MUR = window.PINMUR || null, OMR = MUR ? MUR.omraade : location.pathname.split("/")[1] || "";
   const NAVN = { spill: "Spill", voksenspill: "Spill 18+", barn: "Barnas side", skolen: "Skolen", skriveboka: "Skriveboka", tegnebrettet: "Tegnebrettet", oppskrifter: "Barnas kokebok", pianoboka: "Pianoboka", gitarboka: "Gitarboka", floyteboka: "Fløyteboka",
     bokstaver: "Bokstaver", tilbud: "Tilbud", kino: "Kino og teater", livsplanleggeren: "Livsplanleggeren", matplan: "Matplan", pengeplan: "Pengeplan", huset: "Huset", slektstre: "Slektstre", trading: "Trading" };
+  // Barnas sider er åpne for alle voksne med konto, og profilene deres. Må være lik KO_BARNA og KO_FIGURER i app/konto.php.
+  const BARNA = ["spill", "barn", "skolen", "skriveboka", "tegnebrettet", "oppskrifter", "pianoboka", "gitarboka", "floyteboka", "bokstaver"];
+  const FIGURER = { rev: "🦊", bamse: "🐻", kanin: "🐰", katt: "🐱", hund: "🐶", love: "🦁", ape: "🐵", panda: "🐼", gris: "🐷", pingvin: "🐧", enhjorning: "🦄", dino: "🦖", drage: "🐲", blekksprut: "🐙", robot: "🤖", hjerte: "❤️" };
   const el = (tagg, klasse, tekst) => { const e = document.createElement(tagg); if (klasse) e.className = klasse; if (tekst != null) e.textContent = tekst; return e; };
 
   // Rydder etter den første utgaven, som førte logg.
@@ -41,12 +46,13 @@ window.KONTO = (() => {
   let ko = hentKo(meg.id);
   function husk(d) {
     const id = d.innlogget ? d.id : 0; if (id !== (meg.id || 0)) { gjemKo(); ko = hentKo(id); if (meg.under18) sett("skuff_pin"); try { ["skuff-spill-lastet", "skuff-synk-lastet"].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } } // etter en på under 18 må pinkoden tastes på nytt
-    meg = { id, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], mangler: !!d.mangler, under18: !!d.under18, skjult: d.skjult || [], kontoer: d.kontoer || [], pin: d.pin !== undefined ? d.pin : meg.pin };
+    meg = { id, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], mangler: !!d.mangler, under18: !!d.under18, voksen: !!d.voksen, skjult: d.skjult || [], av: d.av || [], profil: !!d.profil, figur: d.figur || "", bedt: !!d.bedt, kontoer: d.kontoer || [], pin: d.pin !== undefined ? d.pin : meg.pin };
     sett("skuff-konto", JSON.stringify(meg)); if (id) byttBruker(id); document.dispatchEvent(new Event("konto"));
   }
   // Har noen byttet konto i en annen fane, starter denne på nytt. Det siden har i minnet, hører til den forrige og skal ikke lagres.
   // Ikke på Trading: der kan det gå ekte handel, og ingenting av det lagres på kontoen.
   function paaNytt() { try { Storage.prototype.setItem = () => { }; } catch (e) { } location.reload(); }
+  function gaaTil(sti) { try { Storage.prototype.setItem = () => { }; } catch (e) { } location.href = sti; }
   function sjekkByttet() { const d = lesJ("skuff-konto"); if (PAA && d && OMR !== "trading" && (d.id || 0) !== (meg.id || 0)) paaNytt(); }
   // Slapp vi inn på feil grunnlag, eller har tilgangen endret seg, lastes siden på nytt. Høyst fire ganger på 15 sekunder, så det aldri går i ring.
   function vurder() {
@@ -67,21 +73,26 @@ window.KONTO = (() => {
 .ko .ko-konto{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;border:1px solid var(--pm-linje,var(--line));border-radius:12px;background:var(--pm-kort,var(--card));color:var(--pm-fg,var(--fg));font:inherit;text-align:left;cursor:pointer}
 .ko .ko-konto:hover{border-color:var(--pm-dempet,var(--muted))}.ko .ko-konto[aria-current]{border-color:var(--pm-aksent,var(--accent));box-shadow:inset 0 0 0 1px var(--pm-aksent,var(--accent));cursor:default}
 .ko-konto i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pm-linje,var(--line));font-style:normal;font-weight:700}.ko-konto b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ko-konto small{flex:none;font-size:14px;color:var(--pm-dempet,var(--muted))}
+.ko-konto small{flex:none;font-size:14px;color:var(--pm-dempet,var(--muted))}.ko-konto i.fig{font-size:24px;line-height:1}
+.ko-fam{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.ko-fam li{min-width:0}.ko-famform:empty{display:none}.ko-famform{margin:0 0 14px}
+.ko .ko-hode{width:100%;height:100%;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border:1px solid var(--pm-linje,var(--line));border-radius:16px;background:var(--pm-kort,var(--card));color:var(--pm-fg,var(--fg));font:inherit;cursor:pointer}.ko .ko-hode:hover{border-color:var(--pm-dempet,var(--muted))}
+.ko-hode i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--pm-linje,var(--line));font-style:normal;font-weight:700;font-size:26px;line-height:1}.ko-hode i.fig{font-size:38px}.ko-hode b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.ko-hode small{font-size:13px;color:var(--pm-dempet,var(--muted))}
+.ko .ko-hode[aria-current]{border-color:var(--pm-aksent,var(--accent));box-shadow:inset 0 0 0 1px var(--pm-aksent,var(--accent));cursor:default}.ko .ko-ny{margin-top:12px}.ko .ko-liten a{color:inherit}
 .ko-ark{box-sizing:border-box;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;margin:auto;padding:20px;border:1px solid var(--pm-linje,var(--line));border-radius:16px;background:var(--pm-bg,var(--bg));color:var(--pm-fg,var(--fg));box-shadow:0 12px 40px rgba(0,0,0,.25);animation:none;transform:none;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}.ko-ark::backdrop{backdrop-filter:none;background:rgba(20,15,10,.55)}
 .ko-ark h2{margin:0;padding:0;font:700 20px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-transform:none;color:inherit}.ko-ark header{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px;padding:0}.ko-ark .ko-kontoer,.ko-ark li{margin:0;padding:0}.ko-ark .ko-lukk{width:44px;height:44px;margin:-6px -8px -6px 0;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;line-height:1;cursor:pointer}`;
   let harStil = false; const stil = () => { if (harStil) return; harStil = true; const s = el("style"); s.textContent = STIL; document.head.append(s); };
   const knapp = (tekst, klasse, gjor) => { const b = el("button", klasse, tekst); b.type = "button"; b.onclick = gjor; return b; };
-  // tegner «Logg inn» i sted, og bytter til «Lag konto» og tilbake. valg: { ny: true begynner med ny konto, ord: «bruker» i stedet for «konto», tekst: linja under, vist: f(ny) når skjemaet er tegnet }
+  // tegner «Logg inn» i sted, og bytter til «Lag konto» og tilbake. ferdig(svaret, ny). valg: { ny: true begynner med ny konto, ord: «bruker» i stedet for «konto», tekst: linja under,
+  // vist: f(ny) når skjemaet er tegnet, topp: f(ny) gir teksten over, stor: «Lag konto» som en stor knapp }
   function skjema(sted, ferdig, mer = [], valg = {}) {
     stil(); let ny = !!valg.ny; const ord = valg.ord || "konto"; const felt = (navn, tekst, type, auto) => { const l = el("label", "", tekst), i = el("input"); i.name = navn; i.type = type; i.autocomplete = auto; i.required = true; i.maxLength = 190; if (type === "text" && navn === "epost") { i.autocapitalize = "none"; i.spellcheck = false; i.inputMode = "email"; } l.append(i); return l; };
     const tegn = fokus => {
       const f = el("form"), feil = el("p", "ko-feil"), kn = el("button", "ko-kn", ny ? "Lag " + ord : "Logg inn"); feil.setAttribute("role", "alert");
       if (ny) { const to = el("div", "ko-to"); to.append(felt("fornavn", "Fornavn", "text", "given-name"), felt("etternavn", "Etternavn", "text", "family-name")); f.append(to, felt("epost", "E-post", "email", "email"), datofelt(), felt("passord", "Passord, minst 8 tegn", "password", "new-password")); f.passord.minLength = 8; }
       else f.append(felt("epost", "E-post eller brukernavn", "text", "username"), felt("passord", "Passord", "password", "current-password"));
-      f.append(feil, kn); f.onsubmit = async e => { e.preventDefault(); feil.textContent = ""; kn.disabled = true; kn.textContent = "Et øyeblikk …"; try { await lever(); const d = await kall(ny ? "ny" : "inn", { ...Object.fromEntries(new FormData(f)), omraade: OMR }); runde++; husk(d); ferdig(d); } catch (x) { feil.textContent = x.message; kn.disabled = false; kn.textContent = ny ? "Lag " + ord : "Logg inn"; } };
-      const l = el("div", "ko-lenker"); l.append(knapp(ny ? "Jeg har en " + ord : "Lag " + ord, "ko-l", () => { ny = !ny; tegn(true); })); if (!ny) { const g = el("a", "ko-l", "Glemt passord?"); g.href = ROT + "/glemtpassord/?til=konto"; l.append(g); } for (const m of mer) l.append(m());
-      sted.classList.add("ko"); sted.replaceChildren(f, l, el("p", "ko-liten", valg.tekst || "Kontoen gjelder hele skuff.no og ønskelisten, og husker spillene dine til neste gang.")); if (valg.vist) valg.vist(ny); if (fokus) f.querySelector("input").focus();
+      f.append(feil, kn); f.onsubmit = async e => { e.preventDefault(); feil.textContent = ""; kn.disabled = true; kn.textContent = "Et øyeblikk …"; try { await lever(); const d = await kall(ny ? "ny" : "inn", { ...Object.fromEntries(new FormData(f)), omraade: OMR }); runde++; husk(d); ferdig(d, ny); } catch (x) { feil.textContent = x.message; kn.disabled = false; kn.textContent = ny ? "Lag " + ord : "Logg inn"; } };
+      const l = el("div", "ko-lenker"), bytte = knapp(ny ? "Jeg har en " + ord : "Lag " + ord, valg.stor && !ny ? "ko-kn lys ko-ny" : "ko-l", () => { ny = !ny; tegn(true); }); if (!valg.stor || ny) l.append(bytte); if (!ny) { const g = el("a", "ko-l", "Glemt passord?"); g.href = ROT + "/glemtpassord/?til=konto"; l.append(g); } for (const m of mer) l.append(m());
+      sted.classList.add("ko"); const under = el("p", "ko-liten", valg.tekst || "Kontoen gjelder hele skuff.no og ønskelisten, og husker spillene dine til neste gang."); if (ny) { const p = el("a", "", "Hva vi lagrer"); p.href = ROT + "/personvern/"; under.append(" ", p); } sted.replaceChildren(...(valg.topp ? [el("p", "ko-t", valg.topp(ny))] : []), f, ...(valg.stor && !ny ? [bytte] : []), l, under); if (valg.vist) valg.vist(ny); if (fokus) f.querySelector("input").focus();
     }; tegn(false);
   }
 
@@ -93,25 +104,42 @@ window.KONTO = (() => {
   }
 
   /* ---------- flere kontoer på samme enhet ---------- */
-  const lever = () => Promise.all([sendSpill(true), tomKo(true)]).catch(() => { }); // det siste til den som er inne, før noen andre tar over
-  async function bytt(id, passord) { await lever(); const d = await kall("bytt", passord ? { id, passord } : { id }); runde++; husk(d); paaNytt(); }
+  const lever = () => Promise.all([sendSpill(true), tomKo(true), window.SYNK && /^(ok|feil)$/.test(SYNK.status()) ? Promise.race([SYNK.oppdater(), new Promise(r => setTimeout(r, 2500))]) : 0]).catch(() => { }); // det siste til den som er inne, før noen andre tar over
+  async function bytt(id, passord) { await lever(); const d = await kall("bytt", passord ? { id, passord } : { id }); runde++; husk(d); OMR === "konto" && d.profil && d.under18 ? gaaTil(d.av.includes("barn") ? "/" : "/barn/") : paaNytt(); }
+  const hode = k => { const i = el("i", FIGURER[k.figur] ? "fig" : "", FIGURER[k.figur] || (k.navn || "?").trim()[0].toUpperCase()); i.setAttribute("aria-hidden", "true"); return i; };
+  // Passordet til den voksne, når noen under 18 vil bytte til en voksen
+  function passordskjema(k) {
+    const f = el("form"), lb = el("label", "", "Passordet til " + (k.passord || k.navn)), i = el("input"), fe = el("p", "ko-feil"), kn = el("button", "ko-kn", "Bytt til " + k.navn); i.type = "password"; i.name = "passord"; i.autocomplete = "current-password"; i.required = true; fe.setAttribute("role", "alert"); lb.append(i); f.append(lb, fe, kn);
+    f.onsubmit = async e => { e.preventDefault(); fe.textContent = ""; kn.disabled = true; try { await bytt(k.id, i.value); } catch (x) { fe.textContent = x.message; kn.disabled = false; i.select(); } }; return f;
+  }
+  // Kontoen og profilene som store knapper med dyr. velg: den som er i bruk, kan også trykkes («Hvem er det?» rett etter innlogging)
+  function familie(velg) {
+    const alle = (meg.kontoer || []).filter(k => k.familie); if (!alle.length) return null; const ul = el("ul", "ko-fam"), fo = el("div", "ko-famform"), feil = el("p", "ko-feil"); feil.setAttribute("role", "alert");
+    for (const k of [meg, ...alle].sort((a, b) => a.profil - b.profil || a.id - b.id)) {
+      const li = el("li"), b = knapp("", "ko-hode", null), naa = k.id === meg.id, sm = el("small", "", naa && !velg ? "I bruk nå" : k.laast ? "Passord" : ""); b.append(hode(k), el("b", "", k.navn), ...(sm.textContent ? [sm] : [])); li.append(b); ul.append(li); if (naa) { if (velg) b.onclick = paaNytt; else b.setAttribute("aria-current", "true"); continue; }
+      const spor = () => { const f = passordskjema(k); fo.replaceChildren(f); f.querySelector("input").focus(); };
+      b.onclick = async () => { feil.textContent = ""; fo.replaceChildren(); if (k.laast) return spor(); b.disabled = true; try { await bytt(k.id); } catch (x) { b.disabled = false; if (x.passord) spor(); else feil.textContent = x.message; } };
+    } return [ul, feil, fo];
+  }
+  // Rett etter innlogging på en låst side: hvem i familien er det som sitter her?
+  function etterInn(sted) { return (d, ny) => { if (ny && BARNA.includes(OMR) && d.voksen) return gaaTil("/konto/#profiler"); const f = familie(true); if (!f) return paaNytt(); sted.replaceChildren(el("p", "ko-t", "Hvem er det som skal bruke siden?"), ...f); }; }
   function kontoliste(sted, mer = []) { // hvem som er pålogget her. mer: flere lenker under listen
     stil(); const ul = el("ul", "ko-kontoer"), feil = el("p", "ko-feil"), l = el("div", "ko-lenker"); feil.setAttribute("role", "alert");
     const rad = (k, naa) => {
-      const li = el("li"), b = knapp("", "ko-konto", null); b.append(el("i", "", (k.navn || "?").trim()[0].toUpperCase()), el("b", "", k.navn), el("small", "", naa ? "I bruk nå" : k.laast ? "Passord" : "")); b.firstChild.setAttribute("aria-hidden", "true"); li.append(b); if (naa) { b.setAttribute("aria-current", "true"); return li; }
+      const li = el("li"), b = knapp("", "ko-konto", null); b.append(hode(k), el("b", "", k.navn), el("small", "", naa ? "I bruk nå" : k.laast ? "Passord" : "")); li.append(b); if (naa) { b.setAttribute("aria-current", "true"); return li; }
       const spor = () => { // en voksen konto, åpnet fra en på under 18
-        if (li.children[1]) return li.children[1].remove(); ul.querySelectorAll("form").forEach(x => x.remove()); const f = el("form"), lb = el("label", "", "Passordet til " + k.navn), i = el("input"), fe = el("p", "ko-feil"), kn = el("button", "ko-kn", "Bytt til " + k.navn); i.type = "password"; i.name = "passord"; i.autocomplete = "current-password"; i.required = true; fe.setAttribute("role", "alert"); lb.append(i); f.append(lb, fe, kn);
-        f.onsubmit = async e => { e.preventDefault(); fe.textContent = ""; kn.disabled = true; try { await bytt(k.id, i.value); } catch (x) { fe.textContent = x.message; kn.disabled = false; i.select(); } }; li.append(f); i.focus();
+        if (li.children[1]) return li.children[1].remove(); ul.querySelectorAll("form").forEach(x => x.remove()); const f = passordskjema(k); li.append(f); f.querySelector("input").focus();
       };
       b.onclick = async () => { feil.textContent = ""; if (k.laast) return spor(); b.disabled = true; b.lastChild.textContent = "Bytter …"; try { await bytt(k.id); } catch (x) { b.disabled = false; b.lastChild.textContent = ""; if (x.passord) spor(); else feil.textContent = x.message; } }; return li;
     };
-    if (meg.id) ul.append(rad(meg, true)); ul.append(...(meg.kontoer || []).map(k => rad(k)));
-    l.append(knapp(meg.id ? "Legg til konto" : "Bruk en annen konto", "ko-l", () => { skjema(sted, paaNytt, [() => knapp("Avbryt", "ko-l", () => kontoliste(sted, mer))]); sted.querySelector("input").focus(); })); for (const m of mer) l.append(m());
-    sted.classList.add("ko"); sted.replaceChildren(ul, feil, l);
+    const fam = meg.id ? familie() : null, barn = meg.profil && meg.under18; if (meg.id && !fam) ul.append(rad(meg, true)); ul.append(...(meg.kontoer || []).filter(k => !fam || !k.familie).map(k => rad(k)));
+    if (!barn) l.append(knapp(meg.id ? "Legg til konto" : "Bruk en annen konto", "ko-l", () => { skjema(sted, paaNytt, [() => knapp("Avbryt", "ko-l", () => kontoliste(sted, mer))]); sted.querySelector("input").focus(); })); for (const m of mer) l.append(m());
+    sted.classList.add("ko"); sted.replaceChildren(...(fam || []), ...(ul.firstChild ? [ul] : []), feil, l);
   }
   function velger() { // åpnes fra navnet på forsiden og kontosiden, og fra låsen
-    stil(); const d = el("dialog", "ko-ark"), h = el("header"), lukk = knapp("×", "ko-lukk", () => d.close()), inni = el("div"), ut = alle => async () => { try { if (await loggUt(alle)) paaNytt(); } catch (e) { inni.querySelector(".ko-feil").textContent = e.message; } }; lukk.setAttribute("aria-label", "Lukk"); d.setAttribute("aria-label", "Bytt konto"); h.append(el("h2", "", "Bytt konto"), lukk);
-    kontoliste(inni, [...(OMR === "konto" || MUR && MUR.boks ? [] : [() => { const a = el("a", "ko-l", "Min konto"); a.href = "/konto/"; return a; }]), () => knapp("Logg ut", "ko-l", ut(false)), ...((meg.kontoer || []).length ? [() => knapp("Logg ut alle", "ko-l", ut(true))] : [])]);
+    stil(); const d = el("dialog", "ko-ark"), h = el("header"), lukk = knapp("×", "ko-lukk", () => d.close()), inni = el("div"), ut = alle => async () => { try { if (await loggUt(alle)) paaNytt(); } catch (e) { inni.querySelector(".ko-feil").textContent = e.message; } }; const fam = (meg.kontoer || []).some(k => k.familie), barn = meg.profil && meg.under18, tittel = fam ? "Hvem er det?" : "Bytt konto", lenke = (t, sti) => () => { const a = el("a", "ko-l", t); a.href = sti; return a; }; lukk.setAttribute("aria-label", "Lukk"); d.setAttribute("aria-label", tittel); h.append(el("h2", "", tittel), lukk);
+    // Et barn kan bytte profil, men ikke logge ut: da måtte den voksne ha logget inn på nytt
+    kontoliste(inni, [...(OMR === "konto" || MUR && MUR.boks ? [] : [lenke("Min konto", "/konto/")]), ...(meg.voksen && !meg.profil && OMR !== "konto" ? [lenke(fam ? "Profiler" : "Lag profiler til barna", "/konto/#profiler")] : []), ...(barn ? [] : [() => knapp("Logg ut", "ko-l", ut(false)), ...((meg.kontoer || []).some(k => !k.familie) ? [() => knapp("Logg ut alle", "ko-l", ut(true))] : [])])]);
     d.append(h, inni); d.onclick = e => { if (e.target === d) d.close(); }; d.onclose = () => d.remove(); (document.getElementById("pinmur") || document.body).append(d); d.showModal();
   }
 
@@ -121,12 +149,17 @@ window.KONTO = (() => {
     const d = await kall("ut", alle ? { alle: true } : {}); runde++; ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil", "lpl_varsling", "lpl_inn"].forEach(k => sett(k)); husk({ innlogget: false, kontoer: d.kontoer }); return true;
   }
   function visMur() {
-    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp("Bytt konto", "ko-l", velger), hjem = () => { const f = el("a", "ko-l", "Til forsiden"); f.href = "/"; return f; };
+    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp(meg.profil ? "Bytt profil" : "Bytt konto", "ko-l", velger), hjem = () => { const f = el("a", "ko-l", "Til forsiden"); f.href = "/"; return f; };
     MUR.visKonto(); b.className = "pm-konto ko";
-    if (s === "inn") return (meg.kontoer || []).length ? kontoliste(b, p ? [pinl] : []) : skjema(b, paaNytt, p ? [pinl] : []);
+    const barna = BARNA.includes(OMR);
+    if (s === "inn") return (meg.kontoer || []).length ? kontoliste(b, p ? [pinl] : []) : skjema(b, etterInn(b), p ? [pinl] : [], !barna ? {} : { stor: true, tekst: "Kontoen er gratis og uten reklame.",
+      topp: ny => ny ? "En voksen lager kontoen. Etterpå lager du en profil til hvert barn, og bestemmer hva hver av dem skal ha tilgang til." : "Her kan barna leke, lære, tegne og spille. En voksen lager en gratis konto, og en profil til hvert barn." });
     const t = el("p", "ko-t"), l = el("div", "ko-lenker"), kn = [];
     if (s === "fodt") { t.textContent = `Hei, ${meg.navn}! Når er du født?`; const f = fodtskjema(paaNytt); f.insertBefore(el("p", "ko-liten", "Noen sider er bare for dem over 18 år. Du kan ikke endre datoen selv etterpå."), f.lastChild); l.append(byttk()); return b.replaceChildren(t, f, l); }
     if (s === "ung") { t.textContent = `${NAVN[OMR] || "Denne siden"} er bare for dem over 18 år.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
+    if (s === "av") { t.textContent = `${NAVN[OMR] || "Denne siden"} er slått av for ${meg.navn}. Den voksne kan slå det på igjen på kontosiden.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
+    if (s === "venter" && barna && meg.under18) { t.textContent = `Hei, ${meg.navn}! Be en voksen lage en konto her. Da kan de lage en profil til deg.`; l.append(...(p ? [pinl()] : []), byttk()); return b.replaceChildren(t, l); }
+    if (s === "nekt" && meg.profil) { t.textContent = `${NAVN[OMR] || "Denne siden"} er ikke med i kontoen deres.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
     if (s === "nekt") { t.textContent = `Hei, ${meg.navn}! Du har ikke tilgang til ${NAVN[OMR] || "denne siden"}.`; const be = knapp("Be om tilgang", "ko-kn", async () => { be.disabled = true; try { await kall("be", { omraade: OMR }); be.textContent = "Eieren har fått beskjed"; } catch (e) { be.disabled = false; be.textContent = e.message; } }); kn.push(be); l.append(hjem()); }
     else if (s === "sperret") t.textContent = "Kontoen din er stengt for skuff.no. Snakk med eieren hvis det er feil.";
     else { t.textContent = meg.eier ? `Hei, ${meg.navn}! Bekreft at adressen er din, så får du adminrettigheter.` : `Hei, ${meg.navn}! Eieren må slippe deg inn først. Vi har sagt fra.`; if (meg.eier) kn.push(knapp("Gå til kontoen min", "ko-kn", () => { location.href = "/konto/"; })); else { if (meg.status === "ny") kall("be", {}).catch(() => { }); kn.push(knapp("Sjekk igjen", "ko-kn", () => location.reload())); } if (p) l.append(pinl()); }
@@ -149,7 +182,7 @@ window.KONTO = (() => {
 
   /* ---------- spillene lagres på brukeren ---------- */
   const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|oppskrifter-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|kino-(alder|barn|sted|visning)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+|skuff-bok-[a-z0-9-]+)$/;
-  const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"]; // flettes av barn/synk.js
+  const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1", "skuff-reven-v1", "skuff-vende-v1", "skuff-is-v1", "skuff-let-v1"]; // flettes av barn/synk.js. Må være lik NOKLER der, ellers følger tallene med til den neste på enheten
   // Lærebøkene leser lageret på nytt for hver endring, så det andre enheter har skrevet, kan legges inn også mens noen leser
   const LEVENDE = /^skuff-(bok-[a-z0-9-]+|boker-v1)$/, meld = l => l.length && document.dispatchEvent(new CustomEvent("konto-hentet", { detail: l }));
   const META = "skuff-spill-synk", sum = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h + "." + s.length; };
@@ -212,8 +245,8 @@ window.KONTO = (() => {
   /* ---------- forsiden viser bare det man har tilgang til ---------- */
   function forside() {
     document.querySelectorAll("[data-konto-navn]").forEach(e => { e.textContent = meg.id ? meg.navn || "Konto" : "Logg inn"; const a = e.closest("a"); if (a) { a.toggleAttribute("data-inne", !!meg.id); a.onclick = meg.id && PAA ? v => { v.preventDefault(); velger(); } : null; meg.id ? a.setAttribute("aria-haspopup", "dialog") : a.removeAttribute("aria-haspopup"); } });
-    if (OMR !== "" || !meg.id || !MUR) return; const alt = meg.status !== "aktiv" || meg.admin || meg.omraader.includes("alt"), skjult = meg.skjult || [];
-    document.querySelectorAll('main li a[href^="/"]').forEach(a => { const o = MUR.omraadeFor(a.getAttribute("href")); a.parentElement.hidden = !!o && o !== "konto" && !MUR.aapne.includes(o) && (skjult.includes(o) || !alt && !meg.omraader.includes(o)); });
+    if (OMR !== "" || !meg.id || !MUR) return; const alt = meg.status !== "aktiv" || meg.admin || meg.omraader.includes("alt"), skjult = meg.skjult || [], av = meg.av || [];
+    document.querySelectorAll('main li a[href^="/"]').forEach(a => { const o = MUR.omraadeFor(a.getAttribute("href")); a.parentElement.hidden = !!o && o !== "konto" && (av.includes(o) || !MUR.aapne.includes(o) && (skjult.includes(o) || !alt && !meg.omraader.includes(o))); });
   }
   async function start() {
     if (MUR && PAA) MUR.vedVis = visMur; const klar = () => { forside(); if (PAA && MUR && MUR.boks) visMur(); }; if (document.readyState === "loading") addEventListener("DOMContentLoaded", klar); else klar(); if (!PAA) return;
@@ -224,5 +257,5 @@ window.KONTO = (() => {
     try { const r = runde, for_ = JSON.stringify(meg.kontoer || []), d = await kall("hvem"); if (r !== runde) return; husk(d); if (vurder()) return; forside(); if (MUR && MUR.boks && MUR.svar === "inn" && for_ !== JSON.stringify(meg.kontoer) && !MUR.boks.contains(document.activeElement)) visMur(); if (meg.id && (!MUR || MUR.inne(MUR.svar))) hentNytt(d.spill); tomKo(); } catch (e) { }
   }
   start();
-  return { API, NAVN, kall, skjema, kontoliste, velger, datofelt, fodtskjema, paaNytt, loggUt, hvem: () => meg, husk, el, knapp, stil, AAPNE: MUR ? MUR.aapne : ["skolen"], lagreNaa: () => sendSpill(true), resultat };
+  return { API, NAVN, BARNA, FIGURER, hode, bytt, kall, skjema, kontoliste, velger, datofelt, fodtskjema, paaNytt, loggUt, hvem: () => meg, husk, el, knapp, stil, AAPNE: MUR ? MUR.aapne : ["skolen"], lagreNaa: () => sendSpill(true), resultat };
 })();

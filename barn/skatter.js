@@ -212,7 +212,7 @@ HANDLING.klse = k => { const [, ord, kilde] = finnKl(k.dataset.id); PLING.plopp(
 
 /* ---------------- Medaljene ---------------- */
 // Navnene på kildene bestemmes av de andre spillene, så de kjennes igjen på et ord i navnet.
-const KILDER = [["reise", /reise|stjerne/i, "Stjernereisen", "stjerne"], ["skrive", /skriv/i, "Skriveboka", "skrive"], ["tegne", /tegn/i, "Tegnebrettet", "tegne"], ["piano", /piano/i, "Pianoboka", "musikk"], ["gitar", /gitar/i, "Gitarboka", "musikk"], ["floyte", /fl(ø|oe?)yte/i, "Fløyteboka", "musikk"], ["pusle", /pusle/i, "Puslespill", "pusle"], ["flagg", /flagg/i, "Flagg", "flaggspill"], ["matte", /matte/i, "Mattestykker", "matte"], ["mindag", /mindag/i, "Min dag", "staaopp"], ["voksen", /voksen/i, "Fra en voksen", "familie"]];
+const KILDER = [["reise", /reise|stjerne/i, "Stjernereisen", "stjerne"], ["skrive", /skriv/i, "Skriveboka", "skrive"], ["tegne", /tegn/i, "Tegnebrettet", "tegne"], ["piano", /piano/i, "Pianoboka", "musikk"], ["gitar", /gitar/i, "Gitarboka", "musikk"], ["floyte", /fl(ø|oe?)yte/i, "Fløyteboka", "musikk"], ["pusle", /pusle/i, "Puslespill", "pusle"], ["flagg", /flagg/i, "Flagg", "flaggspill"], ["matte", /matte/i, "Mattestykker", "matte"], ["reven", /^reven/i, "Hjelp reven hjem", "rev"], ["vende", /^vende/i, "Vendespill", "vende"], ["isbutikk", /^isbutikk/i, "Isbutikken", "is"], ["let", /^let/i, "Let i bildet", "oye"], ["mindag", /mindag/i, "Min dag", "staaopp"], ["voksen", /voksen/i, "Fra en voksen", "familie"]];
 function tjentFra(id) { const re = KILDER.find(k => k[0] === id)[1]; return Object.entries(SKATT.kilder()).reduce((s, [k, n]) => s + (re.test(k) ? n : 0), 0); }
 const MEDALJER = [
   ["reise", "Stjernereisen", "i:stjerne", [20, 100, 300], () => tjentFra("reise"), "mynter fra Stjernereisen"],
@@ -224,6 +224,10 @@ const MEDALJER = [
   ["pusle", "Puslespill", "i:pusle", [20, 100, 300], () => tjentFra("pusle"), "mynter fra Puslespill"],
   ["flagg", "Flagg", "i:flaggspill", [15, 60, 140], () => tjentFra("flagg"), "mynter fra Flagg"],
   ["matte", "Matte", "i:matte", [15, 60, 140], () => tjentFra("matte"), "mynter fra Mattestykker"],
+  ["reven", "Reven", "i:rev", [20, 80, 200], () => tjentFra("reven"), "mynter fra Hjelp reven hjem"],
+  ["vende", "Vendespill", "i:vende", [15, 60, 150], () => tjentFra("vende"), "mynter fra Vendespill"],
+  ["isbutikk", "Isbutikken", "i:is", [10, 40, 100], () => tjentFra("isbutikk"), "mynter fra Isbutikken"],
+  ["let", "Skarpe øyne", "i:oye", [10, 40, 100], () => tjentFra("let"), "mynter fra Let i bildet"],
   ["rekke", "Dager på rad", "e:sol", [3, 7, 30], () => Math.max(tall("rekke"), SKATT.dager()), "dager på rad"],
   ["hele", "Raketten fram", "t:romrakett", [1, 10, 50], () => antallI(data().hele), "hele dager med kort"],
   ["tann", "Tannpuss", "i:tenner", [5, 30, 100], () => tall("tann"), "ganger med tannpuss-klokka"],

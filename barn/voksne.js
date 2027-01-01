@@ -195,9 +195,16 @@ HANDLING.kjopangre = k => { SKATT.angre(k.dataset.id); melding("Kjøpet er angre
 /* ---------------- Oppsett ---------------- */
 const SYNKTEKST = { av: ["Ikke slått på", "Siden er åpnet et sted uten synk."], henter: ["Kobler til …", ""], ute: ["Ikke logget inn", "Alt ligger bare på denne enheten."], ok: ["På", "Alt lagres i databasen og følger med til de andre enhetene som er logget inn."], feil: ["Får ikke kontakt akkurat nå", "Alt er lagret på enheten, og siden prøver igjen av seg selv."] };
 const synkHtml = () => { const s = SYNKTEKST[SYNK.status()] || SYNKTEKST.av, inne = SYNK.status() === "ok" || (SYNK.status() === "feil" && SYNK.navn()); return `<p class="vstatus ${SYNK.status()}"><b>${s[0]}${SYNK.status() === "ok" && SYNK.navn() ? ` (${esc(SYNK.navn())})` : ""}</b><br>${s[1]}</p>${inne ? "" : SYNK.status() === "ute" ? `<a class="knapp gronn" href="${esc(SYNK.innlogging())}">Logg inn</a>` : ""}`; };
-VOKSENVIS.oppsett = () => `${kortV("Navnet til barnet", `<div class="vskjema"><label class="bredt">Navn<input class="felt" data-c="navn" value="${esc(navnet())}" maxlength="20" autocomplete="off"></label></div>`)}
+// Én profil per barn lages på kontosiden. Er det barnets profil som er i bruk, må den voksne bytte til sin egen først.
+function profilKort() {
+  const k = window.KONTO ? KONTO.hvem() : {}, fam = k.profil || (k.kontoer || []).some(x => x.familie);
+  return kortV("Profiler", `<div class="rad venstre">${k.profil ? `<button type="button" class="pille" data-a="hvem">Bytt profil</button>` : `<a class="pille" href="/konto/#profiler">${fam ? "Profiler og tilgang" : "Lag profiler"}</a>`}</div>`,
+    k.profil ? `Nå brukes profilen til ${esc(k.navn)}. Bytt til din egen for å endre profilene, eller hva hver av dem har tilgang til.` : "Har du flere barn, eller bruker du siden selv også? Lag en profil til hver, så har alle sine egne mynter, stjerner, planer og tegninger. Du bestemmer hva hver profil har tilgang til.");
+}
+HANDLING.hvem = () => { if (window.KONTO) KONTO.velger(); };
+VOKSENVIS.oppsett = () => `${profilKort()}${kortV("Navnet til barnet", `<div class="vskjema"><label class="bredt">Navn<input class="felt" data-c="navn" value="${esc(navnet())}" maxlength="20" autocomplete="off"></label></div>`)}
     ${kortV("Lyd på denne enheten", `<div class="hbrad">${STEMME.knapp()}${hakeboks("lyd", ENHET.lyd, "Lyder og musikk")}</div>${STEMME.velgknapp("pille")}`, `${"speechSynthesis" in window && STEMME.har("nb") ? "" : "Fant ingen norsk stemme på enheten. "}Når stemmen er av, leser den bare når noen trykker på en høyttaler. Valget gjelder alle sidene på denne enheten. Under «Velg stemme» kan du høre stemmene og se hvordan man får en bedre.`)}
-    ${kortV("Samme fremgang på alle enheter", `<div id="synk">${synkHtml()}</div>`, "Logg inn med samme bruker som i Livsplanleggeren, én gang på hver enhet. Da følger mynter, stjerner, planer og premier med, og du kan endre alt fra din egen telefon.")}
+    ${kortV("Samme fremgang på alle enheter", `<div id="synk">${synkHtml()}</div>`, "Logg inn med den samme kontoen, én gang på hver enhet. Da følger mynter, stjerner, planer og premier med, og du kan endre alt fra din egen telefon.")}
     ${kortV("Legg siden på hjemskjermen", `<ol><li>Åpne skuff.no/barn/ i Safari på iPaden.</li><li>Trykk på Del (firkanten med pil opp).</li><li>Velg «Legg til på Hjem-skjerm».</li><li>Åpne siden fra det nye ikonet, og logg inn her inne.</li></ol>`, "Da åpnes siden uten adressefelt, som en app. Appen har sin egen lagring på iPaden, så gjør dette før barnet begynner å samle mynter, eller logg inn begge steder.")}
     ${kortV("Lås iPaden til denne siden", `<ol><li>Innstillinger → Tilgjengelighet → Veiledet tilgang: slå på, og velg en kode.</li><li>Åpne Barnas side.</li><li>Trykk tre ganger på sideknappen (eller Hjem-knappen), og velg «Start».</li><li>For å avslutte: tre trykk igjen, og koden.</li></ol>`, "Veiledet tilgang gjør at barnet ikke kommer ut av appen ved et uhell. Du kan også sette en tidsgrense der.")}
     ${kortV("Sikkerhetskopi", `<div class="rad venstre"><button type="button" class="pille" data-a="kopiut">Last ned kopi</button><label class="pille filknapp">Hent inn kopi<input type="file" id="kopiinn" accept="application/json,.json" data-c="kopiinn"></label></div>`, "Filen har fremgangen fra alle lærespillene. Når du er logget inn, tas det vare på alt i databasen i tillegg.")}
@@ -206,7 +213,7 @@ VOKSENVIS.oppsett = () => `${kortV("Navnet til barnet", `<div class="vskjema"><l
 document.addEventListener("synk-status", () => { if ($("synk")) $("synk").innerHTML = synkHtml(); });
 ENDRING.navn = k => { const n = k.value.trim().slice(0, 20); if (n) SKATT.settProfil({ navn: n }); else k.value = navnet(); };
 ENDRING.lyd = k => ENHET.sett("lyd", k.checked);
-const KOPINOKLER = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-skrivebok-mine-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"];
+const KOPINOKLER = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-skrivebok-mine-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1", "skuff-reven-v1", "skuff-vende-v1", "skuff-is-v1", "skuff-let-v1"];
 HANDLING.kopiut = async () => {
   const deler = {};
   for (const k of KOPINOKLER) { try { const o = JSON.parse(localStorage.getItem(k)); if (o) deler[k] = o; } catch (e) {} }

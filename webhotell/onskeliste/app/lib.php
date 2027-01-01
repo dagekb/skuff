@@ -184,8 +184,10 @@ function logg_inn(int $id, bool $husk): void {
 // Logger ut den som er i bruk. De andre kontoene på enheten står igjen, men ingen av dem tas i bruk av seg selv.
 function logg_ut(bool $alle = false): void {
     $k = enhet_kontoer();
+    $meg = (int)($_SESSION['uid'] ?? 0) ?: (int)array_search($_COOKIE['ol_husk'] ?? '', $k, true);
+    $familie = $meg ? ko_familie($meg) : []; // kontoen og profilene logges ut sammen
     foreach ($k as $id => $t) {
-        if (!$alle && $id !== (int)($_SESSION['uid'] ?? 0) && $t !== ($_COOKIE['ol_husk'] ?? '')) continue;
+        if (!$alle && !in_array($id, $familie, true)) continue;
         q('DELETE FROM ol_nokler WHERE type = "husk" AND hash = ?', [hash('sha256', $t)]);
         unset($k[$id]);
     }
@@ -196,7 +198,7 @@ function logg_ut(bool $alle = false): void {
 
 // Man kan være pålogget med flere kontoer på samme enhet. Hver har sin egen «husk meg»-nøkkel. ol_husk er den som er i bruk,
 // ol_kontoer er alle, med punktum mellom. Byttes passordet, slettes nøklene i basen, og kontoen forsvinner fra enheten.
-const MAKS_KONTOER = 8;
+const MAKS_KONTOER = 16;
 function enhet_kontoer(): array { // [bruker-id => nøkkel], eldste først
     $tekst = fn(string $k) => is_string($_COOKIE[$k] ?? null) ? $_COOKIE[$k] : '';
     $n = [];

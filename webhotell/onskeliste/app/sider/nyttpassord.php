@@ -15,6 +15,7 @@ if (er_post()) {
     elseif ($id = bruk_nokkel($t, 'passord')) {
         q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [password_hash($p, PASSWORD_DEFAULT), $id]);
         q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$id]); // logger ut alle andre enheter
+        ko_glem_profiler($id);
         $eier = ko_eier_bekreftet($id); // lenken kom fra e-posten, så adressen er bekreftet
         $til = $eier || ($_POST['til'] ?? '') === 'konto';
         logg_inn($id, $til);

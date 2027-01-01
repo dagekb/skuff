@@ -157,6 +157,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Konto (skuff.no/konto/)
 - Én konto for hele skuff.no og ønskelisten (eieren ba om «et felles system» 25. desember 2026). Eieren er admin og bestemmer hvem som får tilgang og
   til hva, og det folk gjør, lagres på brukeren så det er der neste gang de kommer.
+- **Barnas sider er åpne for alle voksne med konto, og de lager profiler til barna** (eieren ba om det 1. januar 2027: «hvem som helst kan opprette en konto på barnas sider», «det er en voksen som må opprette konto», «alder må tastes inn på
+  hver av profilene», og den voksne «kan bestemme hva de enkelte profilene skal ha tilgang til. Som standard skal alt være slått på»).
+  - Sidene er `KO_BARNA` i `app/konto.php` og `BARNA` i `konto.js` (må være like). Alle over 18 med fødselsdato slipper inn der uten å vente, og eieren får ikke e-post før noen selv trykker «Be om tilgang» eller «Be om mer». Resten av skuff.no er som før.
+    Den som oppgir å være under 18, får ikke laget konto der (bare på Skolen). Alderen er det folk selv skriver; den kontrolleres ikke.
+  - En profil er en egen rad i `ol_brukere` med `forelder` og `figur`, uten e-post og passord. Derfor er alt som lagres per bruker, adskilt av seg selv. Den arver tilgangen til kontoen (`ko_tilgang()`), minus `ko_tilgang.av`, som er sidene den voksne har slått av.
+    `av` går foran alt, også pinkoden og at Skolen er åpen (`laast()` i `pinmur.js`). Nye sider er på av seg selv. Alderen er måned og år (siste dag i måneden lagres). Høyst ti profiler.
+  - Bare kontoen styrer profilene, på `/konto/#profiler`. Et barn bytter fritt til søsken, men må ha passordet til kontoen for å komme til en voksen, og kan ikke logge ut. Logges kontoen ut eller får nytt passord, gjelder det profilene også (`ko_familie()`, `ko_glem_profiler()`).
+  - «Ta med det som alt er lagret på kontoen din» kopierer lærespillene, spillene og tegningene til en ny profil (`ko_kopier()`, `tg_kopier()`: tegningene får nye id-er, også inne i filene). Kontoen beholder sitt.
+  - Familier eieren ikke har sluppet inn selv (`godkjent` er usann), har mindre plass: 150 MB tegninger til sammen, høyst 4 GB for alle slike, og to sikkerhetskopier i stedet for 14.
+  - Profiler skal aldri kunne søkes opp på ønskelisten, og admin ser bare hvor mange de er. Hva som lagres, står i `app/sider/personvern.php`: endres det, må teksten endres.
 - **Ingen overvåking.** Med «logges» mente eieren «huskes til neste gang». Besøk, tid, trykk og enheter skal ikke registreres, og brukerne skal ikke få
   opp beskjeder om logging.
 - Tjenesten: `webhotell/onskeliste/brukerkonto.php` (adressene) og `app/konto.php` (funksjonene, også brukt av `lager.php`). Brukerne er `ol_brukere`.
@@ -175,18 +185,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Spill 18+ alltid, og det eieren har valgt under Innstillinger (Trading fra starten). Det går foran både tilgang og en tastet pinkode. Selve datoen sendes bare til brukeren og admin.
 - Områdene (`KO_OMRAADER` i `app/konto.php` og `NAVN` i `konto.js`) er mappene, og `voksenspill` er `/spill/18-pluss/`. Ny side: legg mappen til begge steder,
   ellers ser bare de med «Alt» den.
-- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading og private planer
+- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der (lærespill i `BARN`, som må være lik `NOKLER` i `barn/synk.js`, ellers følger tallene med til den neste på enheten). Trading og private planer
   skal ikke med. Tegningene fra Tegnebrettet lagres for seg (`tegninger.php`, se Tegnebrettet). Egne puslespillbilder ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
   Lærebøkene (`LEVENDE`) hentes og flettes også mens noen leser: hvert merke og hver bok for seg, der det som er endret sist, vinner. Siden får beskjed med hendelsen `konto-hentet`.
   Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
 - Resultater: et spill sier fra selv når det er slutt: `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`,
   der `id` hindrer at samme parti lagres to ganger. Bare for innloggede.
-- `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
+- `node konto/test.js [api|profiler|side]` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
 
 ## Pinkode-mur (hele skuff.no)
 - **Skolen er åpen for alle** (eieren ba om det 28. desember 2026: «100% åpen», men «det må komme tydelig fram at fremdriften som skjer der forblir kun i nettleseren»).
   Åpne områder står i `AAPNE` i `pinmur.js` og `KO_AAPNE` i `app/konto.php`, som må være like. `PINMUR.kan(omraade)` sier om noen slipper inn på et område.
-- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
+- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». En dialog siden åpner bak muren, blir ikke vist (`showModal` er stoppet), ellers kunne ingen trykke på innloggingen. Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
 - `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
@@ -484,6 +494,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil (Flagg, Mattestykker, Sjakk og Minesveiper også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
+- Spillene for de minste står først i portalen og under «Små spill» på Barnas side, se «Spill for de minste».
 - Spillene: `sjakk/`, `minesveiper/`, `fjellposten/`, `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
   `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
   Legges et spill til, må det også inn i portalen.
@@ -514,6 +525,40 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Timer når man spiller alene (eieren ba om den 23. desember 2026): `spill/timer.js` (`TIMER`) med Av, 10, 20, 30 eller 60 sekunder på hver oppgave, av fra start og husket
   per spill på enheten (`flagg-timer`, `matte-timer`). Går tiden ut, vises svaret, og oppgaven teller som bom. Rommene har sin egen klokke.
 - Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
+
+### Spill for de minste (fra 4 år)
+- Eieren spurte 30. desember 2026 om spill som passer for 4-åringer, og ba 1. januar 2027 om alle fire forslagene: Hjelp reven hjem (`reven/`), Vendespill, Isbutikken og Let i bildet (`let/`), «og legg ut etter hvert».
+- De skal kunne spilles uten å kunne lese: tegninger, store knapper og en knapp som leser høyt på hver side. Ingenting er låst, feil er ufarlig, og lyspæra hjelper alltid videre.
+- Felles: `spill/smaa.js` (`SMAA`: toppen, ikoner, lyder, `SMAA.si()`, lagring, mynter med høyst 30 om dagen per spill, og boksen når noe er klart) og `spill/smaa.css`. Øk `?v=` i alle spillene som bruker dem.
+  `SMAA.si(tekst)` leser bare når stemmen er på, `SMAA.si(tekst, true)` når noen trykket. Lydene slås av med noteknappen (localStorage `smaa-lyd`).
+- Kom barnet fra Barnas side (`?fra=barn`), fører tilbakeknappen dit, ellers til Spill.
+- Nytt spill her: kort i `spill/index.html`, `SMAASPILL` i `barn/hjem.js`, `KILDER` og `MEDALJER` i `barn/skatter.js`, `NOKLER` i `barn/synk.js`, `KOPINOKLER` i `barn/voksne.js`, og bildet i `spill/lag/bilder.js` (kjør den, så kommer `spill/bilder/<spill>.svg`).
+- Figurene er `FIGUR` fra Barnas side. Nye tegninger har samme mørke strek.
+
+#### Hjelp reven hjem (skuff.no/spill/reven/)
+- Barnet legger piler, og reven går den veien. Åtte verdener med ti baner (`js/verden.js`): gå med en gang, legge piler, bekk og bro, bær, hopp, to og tre skritt, hele programmet om igjen, og å styre slik reven ser det.
+- `js/motor.js` er reglene (også i Node) og lyspæra (`hjelp()`). `js/tegn.js` tegner reven, huset og landskapene. `js/baner.js` er laget av `node spill/reven/lag/baner.js --vis` og skal ikke rettes for hånd. Id-ene er faste, for stjernene ligger på dem.
+- Stjerne = reven er hjemme, krone = med færrest mulig kort. localStorage `skuff-reven-v1` (`s`: 1 eller 2 per bane). Mynter med kilden `reven`: 2 for en ny bane og 1 for kronen.
+- `node spill/reven/test.js` prøver alle banene og hjelpen, og `… test.js side` spiller alle banene på selve siden.
+
+#### Vendespill (skuff.no/spill/vendespill/)
+- 6 til 36 kort, alene, to til fire på samme skjerm, eller mot roboten (tre grader av hukommelse; den husker bare kort som har vært snudd). «Se kortene først» viser alle en stund før start.
+- `js/motiver.js` er bildene: dyr, leker, natur, ut på tur, skygger, ting som hører sammen, tall og prikker, store og små bokstaver, og barnets egne tegninger fra Tegnebrettet (minst tre; lastes i en skjult ramme).
+  Tegningene er fra `STEMPLER`, `IKON`, `TING` og `FIGUR`. Øk `?v=` på de filene her også når de endres.
+- Alene gir tre stjerner etter antall trekk (`legg()` regner ut hvor store kortene kan være). localStorage `skuff-vende-v1` (`s` stjerner, `r` minus færreste trekk, så høyest er best, `valg` som tekst). Mynter med kilden `vende`.
+- `node spill/vendespill/test.js` prøver alt i ekte nettlesere.
+
+#### Isbutikken (skuff.no/spill/isbutikken/)
+- Fem kunder bestiller is, én om gangen. Seks nivåer: én kule, flere kuler, tall i stedet for bilder, bygg helt likt (rekkefølge, kjeks eller beger, pynt), husk bestillingen, og bare høre den. «Lag din egen» er fri lek.
+- `js/tegn.js` (`IS`) tegner smakene, kjeksen, pynten og butikken. `js/app.js` lager bestillingene, og `galt()` sier vennlig hva som ikke stemmer. Kunden betaler én krone per kule, og barnet teller myntene. «Hør etter» viser teksten når enheten ikke har norsk stemme.
+- Tre stjerner = alle fem fikk riktig is på første forsøk. localStorage `skuff-is-v1` (`s` stjerner, `solgt`). Mynter med kilden `isbutikk`. Prøv med `node spill/isbutikken/test.js`.
+
+#### Let i bildet (skuff.no/spill/let/)
+- Tolv av tegningene fra Puslespill, og tre ting å gjøre i hver: finne seks ting (de runde bildene er utsnitt), finne fem mus som har gjemt seg, og finne fem feil på to nesten like bilder. Alt trekkes på nytt hver gang.
+- `js/bilder.js` er hva man kan lete etter og hvor musene kan sitte, målt i tegningene (1200 x 900). `feil/` og `js/feil.js` lages av `node spill/let/lag/feil.js [bilde] --ark <mappe>`, som endrer noe i selve tegningen og lagrer den lille biten som er blitt annerledes.
+  Endres et bilde i Puslespill, må begge ses over: `node spill/let/test.js ark <mappe>` tegner inn alle stedene.
+- Bildet flyttes med én finger og forstørres med to. På mobil begynner det nærmere, med piler der det er mer å se. Det man leter etter, går foran når to ting ligger oppå hverandre. Ingenting skal ligge oppå bildet og dekke noe man skal finne.
+- Lyspæra viser først et område, så stedet. Tre stjerner = uten lyspære. localStorage `skuff-let-v1` (`s["<bilde>-<måte>"]` stjerner, `funnet`). Mynter med kilden `let`: 2 for en ny oppgave og 1 for tre stjerner. Prøv med `node spill/let/test.js`.
 
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
@@ -609,7 +654,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
   Skatter, og «For voksne» bak et gangestykke (åpent i 5 min). Lenker aldri til voksensider. Barnet omtales nøytralt som «barnet»;
-  navnet finnes bare i dataene (`SKATT.profil().navn`).
+  navnet finnes bare i dataene (`SKATT.profil().navn`, som fylles ut fra profilen på kontoen). Dyret øverst bytter profil, og sider som er slått av for profilen, vises ikke (`faar()` i `hjem.js`).
 - Klassiske skript med felles globale navn, i denne rekkefølgen: `skatt.js`, `figur.js` (`FIGUR.svg(figur, {uttrykk, storrelse})`, brukes
   også av Stjernereisen: ikke endre navn eller format), `ikoner.js` (`IKON`), `ting.js` (`TING`), Livsplanleggerens `kalender.js`,
   `kjerne.js`, `hjem.js`, `dag.js`, `tid.js`, `netter.js`, `skatter.js`, `voksne.js`, `start.js`, `synk.js`. Fanene er adresser (`#hjem`,

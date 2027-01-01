@@ -3,6 +3,8 @@
 // Brukerne er de samme som på ønskelisten (ol_brukere). Dette er bare funksjonene; adressene ligger i brukerkonto.php i roten.
 //
 // Tabeller: ko_tilgang (status, rolle og områder per bruker), ko_resultater (ferdige spill, vises for brukeren selv), ko_kopi (sikkerhetskopier av sk_lager).
+// Profiler: en voksen kan lage profiler til seg selv og barna. En profil er en egen rad i ol_brukere med «forelder» (kontoen den hører til) og «figur»,
+// uten e-post og passord, så alt som lagres per bruker, er adskilt av seg selv. Den arver tilgangen til den voksne, minus det som står i ko_tilgang.av.
 // Fødselsdatoen er ol_brukere.fodt. I ol_meta: ko_pin (1 = pinkoden slipper inn uten konto) og ko_18 (områdene som skjules for dem under 18).
 // Besøk, tid og trykk skal IKKE registreres. Eieren mente «huske det folk gjør til neste gang», ikke overvåking (avklart 25. desember 2026).
 declare(strict_types=1);
@@ -14,6 +16,10 @@ const KO_OMRAADER = ['spill', 'voksenspill', 'barn', 'skolen', 'skriveboka', 'te
 // Åpne for alle, også uten konto. Må være lik AAPNE i pinmur.js. Den som lager konto her, vil bare lagre det de gjør: eieren får ikke
 // e-post, og de kommer ikke på ventelisten før de åpner en side som er låst (da spør konto.js for dem).
 const KO_AAPNE = ['skolen'];
+// Barnas sider: her slipper alle voksne med konto inn uten å vente på eieren, og profilene deres også (eieren ba om det 1. januar 2027). Må være lik BARNA i /konto.js.
+const KO_BARNA = ['spill', 'barn', 'skolen', 'skriveboka', 'tegnebrettet', 'oppskrifter', 'pianoboka', 'gitarboka', 'floyteboka', 'bokstaver'];
+const KO_FIGURER = ['rev', 'bamse', 'kanin', 'katt', 'hund', 'love', 'ape', 'panda', 'gris', 'pingvin', 'enhjorning', 'dino', 'drage', 'blekksprut', 'robot', 'hjerte']; // som FIGURER i /konto.js
+const KO_MAKS_PROFILER = 10;
 // Eierens e-postadresse som SHA-256, fordi repoet er åpent. Å kjenne adressen gir ingenting: rettighetene kommer først når
 // passordet er valgt fra en lenke som er sendt dit (ko_eier_bekreftet, kalt fra nyttpassord.php).
 // «eier_hash» i _config.php brukes bare i de lokale testene.
@@ -22,7 +28,7 @@ const KO_EIER = 'df334679fb3104e36f9d6415e1cc6200162cc5b0b9a9e6089a2cc5d8ca6fa56
 function ko_versjon(): int { try { return (int)verdi('SELECT v FROM ol_meta WHERE k = "ko_skjema"'); } catch (PDOException $e) { return 0; /* ønskelistens tabeller finnes ikke ennå */ } }
 function ko_tabeller(): void {
     static $klar = false;
-    if ($klar || ko_versjon() >= 3) { $klar = true; return; }
+    if ($klar || ko_versjon() >= 4) { $klar = true; return; }
     sjekk_skjema();
     verdi('SELECT GET_LOCK("ko_skjema", 10)');
     try {
@@ -44,7 +50,12 @@ function ko_tabeller(): void {
         }
         if ($gml < 3) { // fødselsdatoen
             if (!verdi('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = "ol_brukere" AND column_name = "fodt"')) db()->exec('ALTER TABLE ol_brukere ADD COLUMN fodt DATE NULL');
-            q('REPLACE INTO ol_meta (k, v) VALUES ("ko_skjema", "3")');
+        }
+        if ($gml < 4) { // profilene
+            $har = fn(string $t, string $k) => (bool)verdi('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?', [$t, $k]);
+            if (!$har('ol_brukere', 'forelder')) db()->exec('ALTER TABLE ol_brukere ADD COLUMN forelder INT UNSIGNED NULL, ADD COLUMN figur VARCHAR(20) NOT NULL DEFAULT "", ADD KEY forelder (forelder)');
+            if (!$har('ko_tilgang', 'av')) db()->exec('ALTER TABLE ko_tilgang ADD COLUMN av VARCHAR(600) NOT NULL DEFAULT ""');
+            q('REPLACE INTO ol_meta (k, v) VALUES ("ko_skjema", "4")');
         }
         $klar = true;
     } finally { verdi('SELECT RELEASE_LOCK("ko_skjema")'); }
@@ -58,11 +69,22 @@ function ko_sti(mixed $v): string { $s = is_string($v) ? strtok($v, '?#') : ''; 
 // ---------- Tilgang ----------
 
 function ko_eier(string $epost): bool { return hash_equals((string)(cfg('eier_hash') ?: KO_EIER), hash('sha256', 'skuff-eier|' . mb_strtolower(trim($epost)))); }
+// status og omraader er det som gjelder nå. raa er det som står i tabellen, og godkjent sier om eieren har sluppet inn kontoen (eller den profilen hører til).
 function ko_tilgang(int $id): array {
     ko_tabeller();
-    $r = rad('SELECT b.fodt, t.status, t.rolle, t.omraader, t.bedt FROM ol_brukere b LEFT JOIN ko_tilgang t ON t.bruker_id = b.id WHERE b.id = ?', [$id]) ?: [];
-    $o = json_decode((string)($r['omraader'] ?? ''), true);
-    return ['status' => (string)($r['status'] ?? 'ny'), 'omraader' => is_array($o) ? array_values(array_filter($o, 'is_string')) : [], 'bedt' => (int)($r['bedt'] ?? 0)] + ko_alder($r);
+    $r = rad('SELECT b.fodt, b.forelder, t.status, t.rolle, t.omraader, t.av, t.bedt FROM ol_brukere b LEFT JOIN ko_tilgang t ON t.bruker_id = b.id WHERE b.id = ?', [$id]) ?: [];
+    $liste = fn(string $k) => is_array($o = json_decode((string)($r[$k] ?? ''), true)) ? array_values(array_filter($o, 'is_string')) : [];
+    $a = ko_alder($r);
+    if (!empty($r['forelder'])) {
+        $f = ko_tilgang((int)$r['forelder']);
+        return ['status' => $f['status'], 'raa' => 'profil', 'godkjent' => $f['godkjent'], 'forelder' => (int)$r['forelder'], 'omraader' => $f['admin'] ? ['alt'] : $f['omraader'], 'av' => $liste('av'), 'bedt' => 0] + $a;
+    }
+    $status = $raa = (string)($r['status'] ?? 'ny'); $o = $raa === 'aktiv' ? $liste('omraader') : [];
+    if ($a['voksen'] && $raa !== 'sperret') { // alle voksne slipper inn på barnas sider
+        $status = 'aktiv';
+        if (!in_array('alt', $o, true)) $o = array_values(array_intersect(KO_OMRAADER, array_merge($o, KO_BARNA)));
+    }
+    return ['status' => $status, 'raa' => $raa, 'godkjent' => $raa === 'aktiv', 'forelder' => 0, 'omraader' => $o, 'av' => [], 'bedt' => (int)($r['bedt'] ?? 0)] + $a;
 }
 // ---------- Alder ----------
 
@@ -96,13 +118,13 @@ function ko_eier_bekreftet(int $id): bool {
 // Setter brukeren på ventelisten og sier fra til admin. Gjør ingenting for den som allerede er godkjent eller sperret.
 function ko_be(array $b, string $om = ''): void {
     $t = ko_tilgang((int)$b['id']);
-    if ($t['status'] === 'sperret' || ($t['status'] === 'aktiv' && $om === '')) return;
-    if ($t['status'] === 'ny') q('INSERT IGNORE INTO ko_tilgang (bruker_id, status, bedt, endret) VALUES (?, "venter", ?, ?)', [$b['id'], time(), time()]);
+    if ($t['forelder'] || $t['raa'] === 'sperret' || ($t['raa'] === 'aktiv' && $om === '')) return;
+    if ($t['raa'] === 'ny') q('INSERT IGNORE INTO ko_tilgang (bruker_id, status, bedt, endret) VALUES (?, "venter", ?, ?)', [$b['id'], time(), time()]);
     if (ko_eier((string)$b['epost'])) return;
-    if ($t['status'] !== 'ny' && $om === '') return;
+    if ($t['raa'] !== 'ny' && $om === '') return;
     if (!bremse('ko-be|' . $b['id'] . '|' . $om, 1, 86400)) return;
     foreach (q('SELECT b.epost FROM ko_tilgang t JOIN ol_brukere b ON b.id = t.bruker_id WHERE t.rolle = "admin" AND t.status = "aktiv"')->fetchAll(PDO::FETCH_COLUMN) as $til) {
-        send_epost((string)$til, 'Noen vil inn på skuff.no', fullt_navn($b) . ' (' . $b['epost'] . ') ' . ($om === '' ? 'har logget inn og venter på å slippe inn.' : 'ber om tilgang til «' . $om . "».") . "\n\nDu bestemmer her:\n\n" . ko_side() . '#brukere');
+        send_epost((string)$til, 'Noen vil inn på skuff.no', fullt_navn($b) . ' (' . $b['epost'] . ') ' . ($om === '' ? 'har logget inn og venter på å slippe inn. Barnas sider kan alle voksne bruke uten at du gjør noe.' : 'ber om tilgang til «' . $om . "».") . "\n\nDu bestemmer her:\n\n" . ko_side() . '#brukere');
     }
 }
 function ko_side(): string { return rtrim((string)(cfg('skuff_url') ?: 'https://skuff.no'), '/') . '/konto/'; }
@@ -130,12 +152,58 @@ function ko_ny_bruker(array $inn): array {
     if (strlen($p) < 8) return [400, 'Passordet må ha minst 8 tegn.', null];
     $fodt = ko_dato($inn['fodt'] ?? null); // Livsplanleggerens eget skjema spør ikke. Da spør låsen på skuff.no etterpå.
     if (isset($inn['fodt']) && !$fodt) return [400, 'Fødselsdatoen ser ikke riktig ut.', null];
+    if (in_array($inn['omraade'] ?? '', array_diff(KO_BARNA, KO_AAPNE), true) && !($fodt && ko_alder(['fodt' => $fodt])['voksen'])) return [400, 'Det er en voksen som må lage kontoen. Be en voksen om hjelp, så lager de en profil til deg etterpå.', null];
     if (!bremse('nybruker|' . ip_hash(), 5, 3600)) return [429, 'For mange nye brukere herfra nå. Prøv igjen om en stund.', null];
     if (verdi('SELECT 1 FROM ol_brukere WHERE epost = ?', [$epost])) return [400, 'Det finnes allerede en bruker med denne e-postadressen. Logg inn i stedet.', null];
     q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev, fodt) VALUES (?, ?, ?, ?, 0, ?)', [$f, $l, $epost, password_hash($p, PASSWORD_DEFAULT), $fodt]);
     $id = (int)db()->lastInsertId();
     logg_inn($id, true);
     return [200, '', rad('SELECT * FROM ol_brukere WHERE id = ?', [$id])];
+}
+// ---------- Profilene ----------
+
+// Kontoen og profilene som hører sammen, med kontoen først. Tåler at feltet ikke finnes ennå (ønskelisten bruker denne når noen logger ut).
+function ko_familie(int $id): array {
+    try {
+        $rot = (int)(verdi('SELECT forelder FROM ol_brukere WHERE id = ?', [$id]) ?: $id);
+        return array_merge([$rot], array_map('intval', q('SELECT id FROM ol_brukere WHERE forelder = ? ORDER BY id', [$rot])->fetchAll(PDO::FETCH_COLUMN)));
+    } catch (PDOException $e) { return [$id]; }
+}
+// Alderen til et barn oppgis som måned og år. Siste dag i måneden lagres, så ingen blir regnet som 18 for tidlig.
+function ko_maaned(mixed $v): ?string {
+    if (!is_string($v) || !preg_match('/^\d{4}-\d\d$/', $v) || !ko_dato($v . '-01')) return null;
+    return min((new DateTimeImmutable($v . '-01'))->format('Y-m-t'), (new DateTimeImmutable('today', new DateTimeZone('Europe/Oslo')))->format('Y-m-d'));
+}
+function ko_profil_ny(int $forelder, string $navn, string $fodt, string $figur, array $av): int {
+    q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev, fodt, forelder, figur) VALUES (?, "", ?, ?, 0, ?, ?, ?)',
+        [$navn, 'profil:' . bin2hex(random_bytes(16)), password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT), $fodt, $forelder, $figur]); // kan ikke brukes til å logge inn
+    $id = (int)db()->lastInsertId();
+    q('INSERT INTO ko_tilgang (bruker_id, status, av, endret) VALUES (?, "aktiv", ?, ?)', [$id, json_encode($av), time()]);
+    return $id;
+}
+// Byttes passordet til den voksne, skal enheter som er på avveie, heller ikke slippe inn på profilene.
+function ko_glem_profiler(int $id): void {
+    foreach (array_slice(ko_familie($id), 1) as $p) {
+        q('UPDATE ol_brukere SET pass_hash = ? WHERE id = ?', [password_hash(bin2hex(random_bytes(24)), PASSWORD_DEFAULT), $p]);
+        q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$p]);
+    }
+}
+// En ny profil kan begynne med det som alt er lagret på kontoen: myntene, stjernene, spillene og tegningene. Kontoen beholder sitt.
+function ko_kopier(int $fra, int $til): void {
+    q('INSERT IGNORE INTO sk_lager (bruker_id, app, data, versjon, endret) SELECT ?, app, data, 1, endret FROM sk_lager WHERE bruker_id = ? AND app IN ("barn", "spill")', [$til, $fra]);
+    require_once __DIR__ . '/tegninger.php';
+    tg_kopier($fra, $til);
+}
+// Alt som hører til brukeren, også ønskelistene, og profilene under. Brukes når man sletter kontoen sin eller en profil.
+function ko_slett_bruker(int $id): void {
+    foreach (ko_familie($id) as $p) if ($p !== $id && (int)verdi('SELECT forelder FROM ol_brukere WHERE id = ?', [$p]) === $id) ko_slett_bruker($p);
+    require_once __DIR__ . '/hent.php';
+    foreach (q('SELECT id FROM ol_lister WHERE bruker_id = ?', [$id])->fetchAll(PDO::FETCH_COLUMN) as $lid) slett_liste((int)$lid);
+    q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$id]);
+    // Matplanen (matplan.php), det som er lagret fra sidene (lager.php), kalenderabonnementet og morgenbrevet (kalender.php).
+    foreach (['mp_planer', 'sk_lager', 'kv_feed', 'kv_brukere'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$id]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
+    q('DELETE FROM ol_brukere WHERE id = ?', [$id]);
+    ko_slett($id); // tilgangen, resultatene, kopiene og tegningene
 }
 // Alt den felles kontoen vet om en bruker, slettes sammen med brukeren (konto.php under app/sider).
 function ko_slett(int $id): void {

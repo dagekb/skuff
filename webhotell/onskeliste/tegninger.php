@@ -64,7 +64,7 @@ function tg_liste(): never {
     $id = (int)$b['id']; $rev = tg_nesterev($id) - 1; // før listen leses: det som kommer imens, blir med neste gang også
     $l = q('SELECT id, v, n, slettet, meta, rev FROM tg_tegninger WHERE bruker_id = ? AND rev > ? ORDER BY rev DESC', [$id, max(0, (int)($_GET['siden'] ?? 0))])->fetchAll();
     $ut = array_map(fn($r) => ['id' => $r['id'], 'v' => (int)$r['v'], 'n' => (int)$r['n'], 'slettet' => (bool)$r['slettet'], 'meta' => $r['slettet'] ? null : json_decode((string)$r['meta'])], $l);
-    tg_json(['ok' => true, 'innlogget' => true, 'bruker' => $id, 'tilgang' => true, 'rev' => $rev, 'brukt' => tg_brukt($id), 'maks' => TG_MAKS_BRUKER, 'tegninger' => $ut]);
+    tg_json(['ok' => true, 'innlogget' => true, 'bruker' => $id, 'tilgang' => true, 'rev' => $rev] + array_combine(['brukt', 'maks'], tg_grense($id)) + ['tegninger' => $ut]);
 }
 function tg_mini(): never {
     $b = tg_hvem();
@@ -99,7 +99,8 @@ function tg_bit(): never {
     if ($data === '' || strlen($data) > TG_MAKS_BIT || $fra + strlen($data) > TG_MAKS_FIL) tg_json(['ok' => false, 'feil' => 'For stor tegning.', 'stor' => true], 413);
     if ($fra === 0) {
         tg_rydd((int)$b['id']);
-        if (tg_brukt((int)$b['id']) >= TG_MAKS_BRUKER) tg_json(['ok' => false, 'feil' => 'Kontoen er full.', 'full' => true], 413);
+        [$brukt, $maks] = tg_grense((int)$b['id']);
+        if ($brukt >= $maks) tg_json(['ok' => false, 'feil' => 'Kontoen er full.', 'full' => true], 413);
     }
     $f = @fopen(tg_delfil((int)$b['id'], $opp), 'c+b');
     if (!$f || !flock($f, LOCK_EX)) { error_log('tegninger: kan ikke skrive i mappen'); tg_json(['ok' => false, 'feil' => 'Serveren får ikke lagret filer.'], 500); }
@@ -123,9 +124,10 @@ function tg_ferdig(): never {
     $kjent = (int)($inn->kjent ?? 0); $ny = bin2hex(random_bytes(16)) . '.bin'; $gml = '';
     $svar = tg_laast($bid, function () use ($bid, $id, $kjent, $del, $ny, $n, $sjekk, $meta, $mini, &$gml): array {
         $r = rad('SELECT v, n, fil, sjekk, slettet FROM tg_tegninger WHERE bruker_id = ? AND id = ?', [$bid, $id]); $naa = $r ? (int)$r['v'] : 0;
-        if ($r && !$r['slettet'] && $r['sjekk'] === $sjekk) return [200, ['ok' => true, 'v' => $naa, 'brukt' => tg_brukt($bid)]]; // sendt før, men svaret kom aldri fram
+        if ($r && !$r['slettet'] && $r['sjekk'] === $sjekk) return [200, ['ok' => true, 'v' => $naa, 'brukt' => tg_grense($bid)[0]]]; // sendt før, men svaret kom aldri fram
         if ($naa !== $kjent) return [409, ['ok' => false, 'konflikt' => true, 'v' => $naa, 'slettet' => (bool)($r['slettet'] ?? false), 'feil' => 'Endret fra en annen enhet.']];
-        if (tg_brukt($bid) - ($r && !$r['slettet'] ? (int)$r['n'] : 0) + $n > TG_MAKS_BRUKER || (!$r && (int)verdi('SELECT COUNT(*) FROM tg_tegninger WHERE bruker_id = ? AND slettet = 0', [$bid]) >= TG_MAKS_ANTALL))
+        [$brukt, $maks] = tg_grense($bid);
+        if ($brukt - ($r && !$r['slettet'] ? (int)$r['n'] : 0) + $n > $maks || (!$r && (int)verdi('SELECT COUNT(*) FROM tg_tegninger WHERE bruker_id = ? AND slettet = 0', [$bid]) >= TG_MAKS_ANTALL))
             return [413, ['ok' => false, 'full' => true, 'feil' => 'Kontoen er full.']];
         if (!rename($del, tg_filsti($ny))) throw new RuntimeException('kunne ikke flytte filen på plass');
         try {
@@ -134,7 +136,7 @@ function tg_ferdig(): never {
                 [$bid, $id, $naa + 1, tg_nesterev($bid), $n, $sjekk, $ny, $meta, $mini, time()]);
         } catch (Throwable $e) { tg_fjern($ny); throw $e; }
         $gml = $r ? (string)$r['fil'] : '';
-        return [200, ['ok' => true, 'v' => $naa + 1, 'brukt' => tg_brukt($bid)]];
+        return [200, ['ok' => true, 'v' => $naa + 1, 'brukt' => tg_grense($bid)[0]]];
     });
     @unlink($del); tg_fjern($gml);
     tg_json($svar[1], $svar[0]);
