@@ -50,7 +50,8 @@ const STEDER = [
 
 // Spillene til de minste (/spill/<mappe>/). Bildene lages av spill/lag/bilder.js.
 const SMAASPILL = [
-  { id: "reven", navn: "Hjelp reven hjem", hva: "Legg piler, så går reven dit du vil.", kort: "Legg piler og finn veien" }
+  { id: "reven", navn: "Hjelp reven hjem", hva: "Legg piler, så går reven dit du vil.", kort: "Legg piler og finn veien" },
+  { id: "vendespill", navn: "Vendespill", hva: "Snu to kort, og finn to som er like.", kort: "Finn to like" }
 ];
 
 function hilsen() {

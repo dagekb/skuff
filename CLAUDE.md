@@ -531,6 +531,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Stjerne = reven er hjemme, krone = med færrest mulig kort. localStorage `skuff-reven-v1` (`s`: 1 eller 2 per bane). Mynter med kilden `reven`: 2 for en ny bane og 1 for kronen.
 - `node spill/reven/test.js` prøver alle banene og hjelpen, og `… test.js side` spiller alle banene på selve siden.
 
+#### Vendespill (skuff.no/spill/vendespill/)
+- 6 til 36 kort, alene, to til fire på samme skjerm, eller mot roboten (tre grader av hukommelse; den husker bare kort som har vært snudd). «Se kortene først» viser alle en stund før start.
+- `js/motiver.js` er bildene: dyr, leker, natur, ut på tur, skygger, ting som hører sammen, tall og prikker, store og små bokstaver, og barnets egne tegninger fra Tegnebrettet (minst tre; lastes i en skjult ramme).
+  Tegningene er fra `STEMPLER`, `IKON`, `TING` og `FIGUR`. Øk `?v=` på de filene her også når de endres.
+- Alene gir tre stjerner etter antall trekk (`legg()` regner ut hvor store kortene kan være). localStorage `skuff-vende-v1` (`s` stjerner, `r` minus færreste trekk, så høyest er best, `valg` som tekst). Mynter med kilden `vende`.
+- `node spill/vendespill/test.js` prøver alt i ekte nettlesere.
+
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
   bilder, egne foto og tegninger fra Tegnebrettet. Nivåsiden er `#<bilde-id>`.
