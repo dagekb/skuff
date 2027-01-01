@@ -517,7 +517,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
 
 ### Spill for de minste (fra 4 år)
-- Eieren spurte 30. desember 2026 om spill som passer for 4-åringer, og ba 1. januar 2027 om alle fire forslagene: Hjelp reven hjem (`reven/`), Vendespill, Isbutikken og Let i bildet, «og legg ut etter hvert».
+- Eieren spurte 30. desember 2026 om spill som passer for 4-åringer, og ba 1. januar 2027 om alle fire forslagene: Hjelp reven hjem (`reven/`), Vendespill, Isbutikken og Let i bildet (`let/`), «og legg ut etter hvert».
 - De skal kunne spilles uten å kunne lese: tegninger, store knapper og en knapp som leser høyt på hver side. Ingenting er låst, feil er ufarlig, og lyspæra hjelper alltid videre.
 - Felles: `spill/smaa.js` (`SMAA`: toppen, ikoner, lyder, `SMAA.si()`, lagring, mynter med høyst 30 om dagen per spill, og boksen når noe er klart) og `spill/smaa.css`. Øk `?v=` i alle spillene som bruker dem.
   `SMAA.si(tekst)` leser bare når stemmen er på, `SMAA.si(tekst, true)` når noen trykket. Lydene slås av med noteknappen (localStorage `smaa-lyd`).
@@ -542,6 +542,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Fem kunder bestiller is, én om gangen. Seks nivåer: én kule, flere kuler, tall i stedet for bilder, bygg helt likt (rekkefølge, kjeks eller beger, pynt), husk bestillingen, og bare høre den. «Lag din egen» er fri lek.
 - `js/tegn.js` (`IS`) tegner smakene, kjeksen, pynten og butikken. `js/app.js` lager bestillingene, og `galt()` sier vennlig hva som ikke stemmer. Kunden betaler én krone per kule, og barnet teller myntene. «Hør etter» viser teksten når enheten ikke har norsk stemme.
 - Tre stjerner = alle fem fikk riktig is på første forsøk. localStorage `skuff-is-v1` (`s` stjerner, `solgt`). Mynter med kilden `isbutikk`. Prøv med `node spill/isbutikken/test.js`.
+
+#### Let i bildet (skuff.no/spill/let/)
+- Tolv av tegningene fra Puslespill, og tre ting å gjøre i hver: finne seks ting (de runde bildene er utsnitt), finne fem mus som har gjemt seg, og finne fem feil på to nesten like bilder. Alt trekkes på nytt hver gang.
+- `js/bilder.js` er hva man kan lete etter og hvor musene kan sitte, målt i tegningene (1200 x 900). `feil/` og `js/feil.js` lages av `node spill/let/lag/feil.js [bilde] --ark <mappe>`, som endrer noe i selve tegningen og lagrer den lille biten som er blitt annerledes.
+  Endres et bilde i Puslespill, må begge ses over: `node spill/let/test.js ark <mappe>` tegner inn alle stedene.
+- Bildet flyttes med én finger og forstørres med to. På mobil begynner det nærmere, med piler der det er mer å se. Det man leter etter, går foran når to ting ligger oppå hverandre. Ingenting skal ligge oppå bildet og dekke noe man skal finne.
+- Lyspæra viser først et område, så stedet. Tre stjerner = uten lyspære. localStorage `skuff-let-v1` (`s["<bilde>-<måte>"]` stjerner, `funnet`). Mynter med kilden `let`: 2 for en ny oppgave og 1 for tre stjerner. Prøv med `node spill/let/test.js`.
 
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
