@@ -538,6 +538,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Alene gir tre stjerner etter antall trekk (`legg()` regner ut hvor store kortene kan være). localStorage `skuff-vende-v1` (`s` stjerner, `r` minus færreste trekk, så høyest er best, `valg` som tekst). Mynter med kilden `vende`.
 - `node spill/vendespill/test.js` prøver alt i ekte nettlesere.
 
+#### Isbutikken (skuff.no/spill/isbutikken/)
+- Fem kunder bestiller is, én om gangen. Seks nivåer: én kule, flere kuler, tall i stedet for bilder, bygg helt likt (rekkefølge, kjeks eller beger, pynt), husk bestillingen, og bare høre den. «Lag din egen» er fri lek.
+- `js/tegn.js` (`IS`) tegner smakene, kjeksen, pynten og butikken. `js/app.js` lager bestillingene, og `galt()` sier vennlig hva som ikke stemmer. Kunden betaler én krone per kule, og barnet teller myntene. «Hør etter» viser teksten når enheten ikke har norsk stemme.
+- Tre stjerner = alle fem fikk riktig is på første forsøk. localStorage `skuff-is-v1` (`s` stjerner, `solgt`). Mynter med kilden `isbutikk`. Prøv med `node spill/isbutikken/test.js`.
+
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
   bilder, egne foto og tegninger fra Tegnebrettet. Nivåsiden er `#<bilde-id>`.

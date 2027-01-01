@@ -6,6 +6,11 @@ const bland = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(
 // En ferdig tegning lagt inn på (x, y) med bredde b
 const inn = (svg, x, y, b, h = b) => svg.replace(/<svg([^>]*)>/, (m, a) => `<svg viewBox="${/viewBox="([^"]+)"/.exec(a)[1]}" x="${x}" y="${y}" width="${b}" height="${h}" overflow="visible">`);
 const BILDER = {
+  isbutikken() {
+    const T = require("../isbutikken/js/tegn.js"), F = hent("barn/figur.js", "FIGUR");
+    return ramme("#ffe7ef", `<g stroke="#ffd6e3" stroke-width="9">${[20, 60, 100, 140, 180, 220].map(x => `<path d="M${x} 20V130"/>`).join("")}</g>` + inn(F.svg({ kropp: "kanin", farge: "hvit", topp: "ingen", klaer: "stripet" }, { uttrykk: "glad", storrelse: 130, ro: true }), 12, 26, 116, 139)
+      + `<g transform="scale(.43)">${T.markise(560)}</g><g transform="translate(0 -73) scale(.43)">${T.disk(560)}</g>` + `<g transform="translate(176 86) scale(.5)">${T.stativ()}${T.is({ i: "kjeks", kuler: ["jordbaer", "vanilje", "pistasj"], topp: ["kirsebaer", "vaffel"] })}</g>`);
+  },
   vendespill() {
     const S = hent("tegnebrettet/js/stempler.js", "STEMPLER", { PENSLER: { bland } });
     const kort = (x, y, v, inni) => `<g transform="translate(${x} ${y}) rotate(${v})"><rect x="-27" y="-29" width="54" height="66" rx="10" fill="${I}"/><rect x="-27" y="-33" width="54" height="66" rx="10" fill="${inni ? "#fffaf0" : "#8a5cf0"}" stroke="${I}" stroke-width="3.500"/>${inni ? inn(inni, -21, -21, 42) : `<rect x="-20" y="-26" width="40" height="52" rx="6" fill="none" stroke="#c9b3ff" stroke-width="2.500"/><path d="M0 -15L4.600 -5L15 -4L7 3L9.500 14L0 8.500L-9.500 14L-7 3L-15 -4L-4.600 -5Z" fill="#ffd23f" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/>`}</g>`;
