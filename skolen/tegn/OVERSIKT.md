@@ -392,6 +392,54 @@ Steder: es-alhambra, es-sagrada, es-machu, es-chichen, es-habana, es-andes. Fest
 - `es-tapas` En bardisk med mange små retter på hvert sitt fat
 - funksjoner: `F.ESFOLK`, `F.esFolk`, `F.esDialog` (se forklaringen øverst i filen)
 
+## esverden
+Bilder til spansk på VG1 og VG2 (F.bilde), til samfunn, historie, kultur, arbeid og litteratur.  
+Bruk:  F.bilde("es-debate", { navn: true })             alle delene med navn, trykk for å høre og lese en setning  
+F.bilde("es-debate")                                      uten navn, som i en oppgave  
+F.bilde("es-salar", { navn: ["volcan", "camion"] })       bare noen av navnene  
+F.bilde("es-mapasur", { kompass: false })                 uten kompassrosa  
+Planen må ha  tegn: ["esverden"].  alt-teksten (navn) er på norsk og sier ikke hva tingene heter på spansk.  
+Id-ene og nøklene på delene:  
+es-mapasur        sur, norte, ecuador, pacifico, atlantico  
+es-tenochtitlan   lago, templo, calzada, chinampa, canoa, montanas  
+es-quipu          cuerdaprincipal, cuerda, nudo  
+es-rodaje         directora, camara, actriz, foco, guion, claqueta  
+es-portada        cabecera, fecha, titular, entradilla, foto, pie, columna  
+es-entrevista     entrevistadora, candidato, curriculum, mesa, reloj  
+es-debate         moderador, publico, microfono, atril  
+es-piso           habitacion, salon, cocina, lavadora, terraza, buzon  
+es-panuelos       panuelo, piramide, edificio, plaza  
+es-salar          volcan, salar, piscinas, camion, flamencos  
+es-cafetal        cosecha, secado, barco, taza  
+es-bosque         arbol, rio, casa, canoa, tala  
+es-mural          mural, muralista, andamio, pintura  
+es-estacion       autobus, panel, despedida, banco, maleta  
+es-barco          cerros, barco, pasajeros, muelle  
+es-manifestacion  pancarta, altavoz (navnet er «el megáfono»), gente, calle  
+es-teatro         telon, actores, escenario, publico  
+Tekst som står fast i tegningene (vises også uten navn): avisa (es-portada), «¿Móvil en clase?» (es-debate), «SALIDAS» og  
+stedene (es-estacion), «AGUA PARA TODOS» (es-manifestacion) og «BIBLIOTECA» (es-portada). Avisa, byen og sakene er oppdiktet.  
+Det historiske: Tenochtitlan er sett fra vest, med Tlalocs helligdom til venstre og Huitzilopochtlis til høyre. Skautene på Plaza de Mayo er malt i en  
+ring rundt pyramiden. Skipet i 1939 er tegnet etter slike lasteskip som Winnipeg, og er ikke en nøyaktig gjengivelse. Ingen ekte personer er tegnet.  
+Filen er en blokk uten nye globale navn. Hjelperne er de samme som i tegn/esbilder.js, for tegnefilene lastes hver for seg.
+- `es-mapasur` Et kart over et kontinent, tegnet med en uvanlig retning opp: sur (el sur), norte (el norte), ecuador (el ecuador), pacifico (el océano Pacífico), atlantico (el océano Atlántico)
+- `es-tenochtitlan` En stor by på en øy i en innsjø, sett ovenfra, med et høyt byggverk i midten og fjell bak: montanas (las montañas), lago (el lago), templo (el templo), calzada (la calzada), chinampa (la chinampa), canoa (la canoa)
+- `es-quipu` Mange snorer med knuter henger ned fra en tykk, vannrett snor: cuerdaprincipal (la cuerda principal), cuerda (la cuerda), nudo (el nudo)
+- `es-rodaje` En gruppe mennesker arbeider med kamera og lys i en gammel gate om kvelden: directora (la directora), camara (la cámara), actriz (la actriz), foco (el foco), guion (el guion), claqueta (la claqueta)
+- `es-portada` Forsiden av en spansk avis med overskrift, bilde og spalter: cabecera (la cabecera), fecha (la fecha), titular (el titular), entradilla (la entradilla), foto (la foto), pie (el pie de foto), columna (la columna)
+- `es-entrevista` To mennesker snakker sammen ved et skrivebord på et kontor: entrevistadora (la entrevistadora), candidato (el candidato), curriculum (el currículum), mesa (la mesa), reloj (el reloj)
+- `es-debate` To ungdommer står på hver sin side av en scene, en person sitter mellom dem, og folk ser på: moderador (el moderador), microfono (el micrófono), atril (el atril), publico (el público)
+- `es-piso` Et hus i snitt der fire unge bor sammen: habitacion (la habitación), salon (el salón), cocina (la cocina), lavadora (la lavadora), terraza (la terraza), buzon (el buzón)
+- `es-panuelos` Hvite tegn er malt på bakken på en stor plass foran et rosa bygg: panuelo (el pañuelo), piramide (la pirámide), edificio (el edificio), plaza (la plaza)
+- `es-salar` En hvit slette i en ørken med fargede dammer, en lastebil, rosa fugler og et fjell: volcan (el volcán), salar (el salar), piscinas (las piscinas), camion (el camión), flamencos (los flamencos)
+- `es-cafetal` Fire ruter som viser veien fra bær på en busk til en varm drikk: cosecha (1. la cosecha), secado (2. el secado), barco (3. el barco), taza (4. la taza)
+- `es-bosque` En elv i regnskogen med et hus på påler, en båt, et stort tre og et område uten trær: arbol (el árbol), rio (el río), casa (la casa), canoa (la canoa), tala (la tala)
+- `es-mural` En person på et stillas maler et stort, fargerikt bilde på en husvegg: mural (el mural), muralista (la muralista), andamio (el andamio), pintura (la pintura)
+- `es-estacion` Folk venter, reiser og klemmer hverandre på en stasjon tidlig om morgenen: autobus (el autobús), panel (el panel), despedida (la despedida), banco (el banco), maleta (la maleta)
+- `es-barco` Et stort skip fullt av folk kommer inn til en by med fargerike hus i bratte åser: cerros (los cerros), barco (el barco), pasajeros (los pasajeros), muelle (el muelle)
+- `es-manifestacion` Mange mennesker går rolig sammen i en gate og holder opp et banner og plakater: pancarta (la pancarta), altavoz (el megáfono), gente (la gente), calle (la calle)
+- `es-teatro` To mennesker i gamle drakter på en scene, og folk som sitter og ser på: telon (el telón), actores (los actores), escenario (el escenario), publico (el público)
+
 ## folk
 Folk, dyr, hus og skrivelinjer til bøkene for de yngste (førskole–4. trinn). Selen Selma og barna Leo, Mira, Omar (rullestol) og Una kommer fra Norsk 1  
 og går igjen i bøkene, så barnet kjenner dem. Boka må ha tegn: ["folk"]. Alt ligger i F.folk:  
@@ -1499,7 +1547,7 @@ Prøves med skriptet prov.js (takter, stavelser, akkorder, omfang og bredde), so
 Spansk: verb, tall, klokka, gloser og uttaleøving  
 Alt ligger i F.es. Planen må ha tegn: ["spansk"] på kapitlene som bruker det.  
 F.es.verb("hablar", "yo", "presente")       -> "hablo". Personene: yo tu el nosotros vosotros ellos (også 0–5). Refleksive: verb("llamarse", "yo") -> "me llamo"  
-tider: presente indefinido imperfecto perfecto pluscuamperfecto futuro condicional subjuntivo, og imperativo (bare tu, el (= usted), nosotros, vosotros, ellos (= ustedes))  
+tider: presente indefinido imperfecto perfecto pluscuamperfecto futuro condicional subjuntivo subjimperfecto, og imperativo (bare tu, el (= usted), nosotros, vosotros, ellos (= ustedes))  
 Et verb som ikke står i VERB, gir feil: legg det til der, så er bøyningen kontrollert (node skolen/tegn/spansk-test.js).  
 F.es.gerundio("leer") -> "leyendo"          F.es.participio("ver") -> "visto"          F.es.betyr("hablar") -> "snakke"  
 F.es.PRON[i] / F.es.HVEM[i]                 "él, ella, usted" / "han, hun"  
