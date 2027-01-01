@@ -70,14 +70,14 @@ Mientras tanto, nosotras hablábamos de comida. Ya sabés cómo soy. Le conté a
 
 –Ojalá alguien con carro vaya el domingo –dije.
 
-–Ojalá –dijo Camila–. Yo quiero que me traigan un mango que sepa a mango.
+–Ojalá –dijo Camila–. Yo quiero que me traigan un mango que sepa a mango.`, "<sacar> få fram · <mientras tanto> i mellomtida · <la joya> smykket, juvelen · <las afueras> utkanten · <sin carro> uten bil · <que sepa a mango> som smaker mango"),
+        les("El paquete (sigue)", "", `La directora pasó en ese momento con el teléfono en la oreja y nos hizo una señal con la mano: que habláramos más bajo. El portero me dio el paquete y un papel para firmar. Le grité «¡Gracias!» y me contestó que de nada, que pesaba lo suyo.
 
-La directora pasó en ese momento con el teléfono en la oreja y nos hizo una señal con la mano: que habláramos más bajo. El portero me dio el paquete y un papel para firmar. Le grité «¡Gracias!» y me contestó que de nada, que pesaba lo suyo.`, "<sacar> få fram · <mientras tanto> i mellomtida · <la joya> smykket, juvelen · <las afueras> utkanten · <sin carro> uten bil · <que sepa a mango> som smaker mango · <firmar> skrive under · <pesar lo suyo> veie en god del"),
-        les("El paquete (sigue)", "", `Adentro había chocolate, dos bolsas de café, un huipil que tejió ella misma y una carta. La abuela no escribe mucho. Dice: «Espero que comas bien. Quiero que hables k'iche' con alguien, aunque sea con el espejo. Que Dios te cuide».
+Adentro había chocolate, dos bolsas de café, un huipil que tejió ella misma y una carta. La abuela no escribe mucho. Dice: «Espero que comas bien. Quiero que hables k'iche' con alguien, aunque sea con el espejo. Que Dios te cuide».
 
 Hablé con el espejo. Me contestó con acento.
 
-Te pido un favor: decile a la abuela que el huipil me queda perfecto. No quiero que se preocupe. Y vos, mandame más memes. Hay un muchacho de Guinea Ecuatorial que también creció con dos lenguas, el fang y el español. Me pidió que le enseñara a saludar en k'iche'. Le dije: «Saqarik». Ahora se lo dice todas las mañanas al gato, que no existe.`, "<la bolsa> posen · <el huipil> vevd bluse, brukt av mayakvinner · <tejer> veve · <aunque sea> om det så er · <el espejo> speilet · <decile, mandame> si til henne, send meg (<vos>-former) · <me queda perfecto> passer meg perfekt"),
+Te pido un favor: decile a la abuela que el huipil me queda perfecto. No quiero que se preocupe. Y vos, mandame más memes. Hay un muchacho de Guinea Ecuatorial que también creció con dos lenguas, el fang y el español. Me pidió que le enseñara a saludar en k'iche'. Le dije: «Saqarik». Ahora se lo dice todas las mañanas al gato, que no existe.`, "<firmar> skrive under · <pesar lo suyo> veie en god del · <la bolsa> posen · <el huipil> vevd bluse, brukt av mayakvinner · <tejer> veve · <aunque sea> om det så er · <el espejo> speilet · <decile, mandame> si til henne, send meg (<vos>-former) · <me queda perfecto> passer meg perfekt"),
         `<Saqarik> betyr omtrent «god morgen» på k'iche', et av de over tjue mayaspråkene i Guatemala. Et par former i brevet, <que habláramos> og <que le enseñara>, er konjunktiv i fortid. Du lærer den på VG2, og her er det nok å skjønne dem: «at vi skulle snakke», «at jeg skulle lære ham».
 
 ### Ojalá
@@ -253,7 +253,9 @@ Se hvordan Lucía og Thiago sier det samme på to slags spansk: <No **os levant�
       ] },
       { navn: "Den tredje mandagen", km: "KM12620 KM12621", inn: [
         { f: nota(["Ojalá alguien con carro", "vaya al rastro el domingo.", "Vos sin carro no llegás, y aquí los", "aguacates se pagan uno por uno."]), t: "Mandag 20. juli." },
-        `Nå begynner folk å stå opp før sju på mandager. Det har ikke skjedd siden huset ble bygd.`,
+        `Nå begynner folk å stå opp før sju på mandager. Det har ikke skjedd siden huset ble bygd.
+
+Denne lappen er lengre enn de to første. Les den en gang til, og se etter tre ting: ordet for bil, ordet for avokado og formen av «du». Hver for seg passer de på mange land. Sammen passer de på få.`,
         les("El debate del desayuno", "Mandag 20. juli, kl. 8.15, rundt bordet. Skrevet ned av Mateo.", `–Es Thiago otra vez –dijo Lucía–. Pone «vos». Pone «llegás».
 
 –No creo que sea él –dijo Irene–. Un argentino no dice «carro». Dice «auto».

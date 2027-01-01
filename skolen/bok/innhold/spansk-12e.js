@@ -120,7 +120,7 @@ Kaja Lunde, 2.º C`, "<el consejo escolar> grupo de alumnos que representa a los
       { navn: "Vann, skog og varme", ferd: ["es12-clima"], km: "KM12620 KM12618", antall: 1, inn: [
         `Torsdag klokka tolv setter åtte bønder seg i en ring utenfor katedralen i Valencia. De er en domstol, <el Tribunal de las Aguas>, og de har dømt i saker om vann i flere hundre år. Har noen tatt mer vann enn de skal til appelsinene sine, får de høre det der, muntlig, på gata. Ingenting skrives ned under møtet.
 
-Vann har alltid vært noe man krangler om i Spania. Nå krangler man om mindre av det.`,
+Vann har alltid vært noe man krangler om i Spania. Nå krangler man om mindre av det. I innlandet er det dessuten færre igjen til å krangle: Landsbygda som folk har flyttet fra, blir kalt <la España vaciada>, «det tømte Spania».`,
         gloser("klima"),
         `### Tre landskap, tre problemer
 
@@ -130,7 +130,7 @@ Klimaendringene ser ikke like ut overalt. Skal du snakke om dem, må du vite hvo
         `### Hele kjeden, fra regn til kran
 
 Årsak og følge er det sensorene oftest ser etter når temaet er klima. Ta vannet i Bogotá. Byen får det meste av vannet sitt fra høyfjellet rett øst for byen, fra et myrlandskap som heter <páramo>. I april 2024 var magasinene så tomme at vannet ble stengt etter tur, bydel for bydel, et døgn om gangen. Det varte i et år.`,
-        { f: F.flyt(["{es:Llueve menos por El Niño.}", "{es:El páramo se seca.}", "{es:Los embalses bajan.}", "{es:La ciudad corta el agua por turnos.}"]), t: "Fire setninger. Med riktige bindeord blir de til et resonnement." },
+        { f: F.flyt(["Llueve menos por El Niño.", "El páramo se seca.", "Los embalses bajan.", "La ciudad corta el agua por turnos."]), t: "Fire setninger. Med riktige bindeord blir de til et resonnement." },
         { tab: [["Bindeord", "Hva som følger", "Eksempel"], ["<debido a>", "substantiv", "<debido a la sequía>"], ["<como>", "årsaken, først i setningen", "<Como no llovía, cortaron el agua.>"], ["<por eso, así que>", "følgen", "<No llovía, así que cortaron el agua.>"], ["<como consecuencia>", "følgen, formelt", "<Como consecuencia, hubo cortes.>"], ["<sin embargo>", "det uventede", "<Sin embargo, nadie protestó.>"]], t: "<Debido a> kan ikke stå foran et bøyd verb. Trenger du det, skriver du <debido a que no llovía>." },
         les("Los días sin agua", "Camila Rojas, laget til boka. Vannstengningen i Bogotá 2024–2025 er ekte", `A nuestro barrio le tocaba cada diez días. La noche antes llenábamos todo lo que tuviera fondo: ollas, baldes, el florero de mi abuela. Andrés llenó una bota de caucho. Dijo que era para emergencias.
 
@@ -193,7 +193,9 @@ Sunniva Bakke`, "<el perrito caliente> pølse i brød · <el cambio> las monedas
         Vend("Me dirijo a usted para …=Jeg henvender meg til Dem for å …; En respuesta a su anuncio, …=Som svar på annonsen Deres …; Llevo … años trabajando en …=Jeg har jobbet i … i … år; Cuento con experiencia en …=Jeg har erfaring med …; Estaría disponible a partir de …=Jeg er ledig fra …; Adjunto mi currículum.=Jeg legger ved CV-en min.; Quedo a la espera de su respuesta.=Jeg ser fram til svar fra Dem.", "Vendinger å låne i formelle brev. De passer også når du klager eller ber om opplysninger."),
         `### Intervjuet
 
-På intervjuet er det verste spørsmålet også det sikreste: <¿Cuáles son sus puntos débiles?> «Jeg er perfeksjonist» har alle hørt. Si noe sant, og hva du gjør med det.`,
+På intervjuet er det verste spørsmålet også det sikreste: <¿Cuáles son sus puntos débiles?> «Jeg er perfeksjonist» har alle hørt. Si noe sant, og hva du gjør med det.
+
+Blir du bedt med på lunsj, så ikke reis deg når tallerkenen er tom. Praten ved bordet etter maten heter <la sobremesa>, og den kan vare lenger enn intervjuet.`,
         B("es-entrevista", { navn: ["entrevistadora", "candidato", "curriculum", "reloj"], alt: "Et jobbintervju ved et bord, med en CV på bordet og en klokke på veggen" }, "<El candidato> er den som søker. Klokka på veggen hjelper ingen av dem."),
         Sam([["Montes", "¿Por qué quiere trabajar con nosotros?"], ["Jonas", "Porque quiero mejorar mi español con gente que tenga prisa."], ["Montes", "¿Y cuál es su punto débil?"], ["Jonas", "Hablo demasiado bajo. Por eso me he apuntado a un coro."], ["Montes", "¿Qué haría si un cliente se quejara de la comida?"], ["Jonas", "Le pediría disculpas, le preguntaría qué le pasa y avisaría a la cocina."], ["Montes", "¿Tiene alguna pregunta?"], ["Jonas", "Sí. ¿Quién organiza los turnos?"]], ["Hvorfor vil du jobbe hos oss?", "Fordi jeg vil bli bedre i spansk sammen med folk som har det travelt.", "Og hva er ditt svake punkt?", "Jeg snakker for lavt. Derfor har jeg meldt meg på et kor.", "Hva ville du gjort hvis en kunde klaget på maten?", "Jeg ville bedt om unnskyldning, spurt hva som er galt, og sagt fra til kjøkkenet.", "Har du noen spørsmål?", "Ja. Hvem setter opp vaktene?"], "Merk <haría> og <si se quejara>: et tenkt tilfelle. Og ha alltid ett spørsmål klart til slutt."),
         { tab: [["Spania", "Mexico, Colombia", "Argentina"], ["<el camarero>", "<el mesero>", "<el mozo>"], ["<el curro> (uformelt)", "<la chamba> (Mexico)", "<el laburo>"], ["<estar en paro>", "<estar desempleado>", "<estar desocupado>"], ["<el móvil>", "<el celular>", "<el celular>"]], t: "I en søknad bruker du de formelle ordene: <el trabajo, el empleo, el puesto>." },
@@ -209,12 +211,12 @@ På intervjuet er det verste spørsmålet også det sikreste: <¿Cuáles son sus
       { navn: "Kobber, kaffe og husleie", ferd: ["es12-economia"], km: "KM12621 KM12624", antall: 1, inn: [
         `Noen av dem som reiste med *Winnipeg*, gikk i land allerede i Arica, helt nord i Chile. Der begynner en ørken som en gang hadde gjort landet rikt. Under sanda lå det salpeter, <el salitre>, og det meste av nitratet verden brukte til gjødsel, kom derfra. Så lærte noen å lage salpeter av luft. Et av de første stedene var Notodden i 1905. Noen tiår senere var mange av gruvebyene i Chile tomme, og de står der ennå, med teater, butikker og svømmebasseng uten vann.
 
-Historien kalles «å leve av råvarer», og den går igjen. Før var det salpeter. Nå er det kobber og litium.`,
+Historien kalles «å leve av råvarer», og den går igjen. Før var det salpeter. Nå er det kobber og litium. Andre land lever av olje. Ecuador gjorde det, og da prisen hadde falt og bankene gikk over ende, byttet landet i 2000 ut sin egen valuta med amerikanske dollar.`,
         gloser("okonomi"),
         `### Kjeden fra gruva til skolen
 
 Chile er verdens største produsent av kobber. Når prisen på børsen i London synker, merkes det på et sykehus i Santiago noen måneder senere.`,
-        { f: F.flyt(["{es:Baja el precio del cobre.}", "{es:El Estado recibe menos impuestos.}", "{es:Hay menos dinero para escuelas y hospitales.}", "{es:La gente protesta.}"]), t: "Kjeden går begge veier. Stiger prisen, er det valgflesk og nye veier." },
+        { f: F.flyt(["Baja el precio del cobre.", "El Estado recibe menos impuestos.", "Hay menos dinero para escuelas y hospitales.", "La gente protesta."]), t: "Kjeden går begge veier. Stiger prisen, er det valgflesk og nye veier." },
         { f: F.soyler([["Argentina", 28], ["Bolivia", 23], ["Chile", 13]], { enhet: "mill. tonn", over: true, h: 200 }), t: "Litium i bakken, millioner tonn (anslag fra USGS, gjengitt i øvingen). Det meste ligger i saltsletter høyt i Andes. At det ligger der, betyr ikke at det er tatt ut: Bolivia har mye og selger lite." },
         B("es-salar", { navn: ["volcan", "salar", "piscinas", "camion", "flamencos"], alt: "En saltslette med fargede bassenger, en lastebil, flamingoer og en vulkan bak" }, "Saltvannet pumpes opp og tørker i bassenger i over et år. Bassengene gir inntekter. De som bor rundt, spør hvor vannet blir av."),
         `### Passiv med se
@@ -269,11 +271,11 @@ Så kom de til et land der andre hadde gjort den samme erfaringen lenge før dem
 
 I Latin-Amerika lever det nesten 60 millioner mennesker som tilhører over 800 ulike urfolk. Ordet <indígenas> om alle under ett sier derfor omtrent like mye som «europeere». Bruk navnet når du kan: <los mapuches, los quechuas, los gunas, los wayuu>.`,
         { tab: [["Folk", "Hvor", "Godt å vite"], ["<mapuches>", "<Chile, Argentina>", "det største urfolket i Chile"], ["<quechuas, aimaras>", "<Perú, Bolivia, Ecuador>", "quechua har flere millioner talere"], ["<mayas>", "<Guatemala, México>", "mange språk, og de lever i dag"], ["<guaraníes>", "<Paraguay>", "guaraní er offisielt språk og snakkes av de fleste, også av dem som ikke er urfolk"]], t: "Fire av mer enn 800. Bolivia har 36 urfolksspråk i grunnloven fra 2009." },
-        { f: F.kart("soramerika", { farg: { CL: "gronn", AR: "gronn", PE: "oransje", BO: "oransje", EC: "oransje", PY: "bla" }, navn: ["CL", "AR", "PE", "BO", "EC", "PY"], punkt: [["mapuches", -38.7, -72.6, "gronn", "h"], ["quechuas", -13.5, -72, "oransje", "h"], ["guaraníes", -25.3, -56.5, "bla", "h"]], maks: 400, alt: "Kart over Sør-Amerika med mapuchene i Chile og Argentina, quechuaene i Andes og guaraníene i Paraguay" }), t: "Grensene mellom landene er tegnet etter at folkene var der. Derfor bor de samme folkene ofte i to eller tre land." },
         Visste("Du snakker litt urfolksspråk allerede. <Canoa, hamaca, huracán> og <barbacoa> kommer fra karibiske språk, <tomate, aguacate> og <chocolate> fra nahuatl i Mexico (<chocolate> er litt omdiskutert), og <cóndor, puma, llama> og <papa> fra quechua. Spanjolene manglet ord for det de så, så de lånte."),
         `### Retten til å bli spurt
 
 ILO-konvensjon nr. 169 fra 1989 sier at urfolk skal bli rådspurt før staten gjør noe som angår dem og landet deres. Norge var det første landet som sluttet seg til, i 1990, og de fleste land i Latin-Amerika har fulgt etter. På spansk heter det <la consulta previa>. Konvensjonen krever at man spør på ordentlig, med mål om å bli enige. Om det også betyr at folk kan si nei, er et spørsmål domstolene stadig får på bordet, fra Atacama til Fosen.`,
+        { f: F.kart("soramerika", { farg: { CL: "gronn", AR: "gronn", PE: "oransje", BO: "oransje", EC: "oransje", PY: "bla" }, navn: ["CL", "AR", "PE", "BO", "EC", "PY"], punkt: [["mapuches", -38.7, -72.6, "gronn", "h"], ["quechuas", -13.5, -72, "oransje", "h"], ["guaraníes", -25.3, -56.5, "bla", "h"]], maks: 400, alt: "Kart over Sør-Amerika med mapuchene i Chile og Argentina, quechuaene i Andes og guaraníene i Paraguay" }), t: "Grensene mellom landene er tegnet etter at folkene var der. Derfor bor de samme folkene ofte i to eller tre land." },
         les("La intérprete", "Camila har intervjuet en tolk, laget til boka. Mennesket og gruva er oppdiktet", `–¿Cómo empezó en este trabajo?
 
 –Por mi abuela. De niña la acompañaba al médico y traducía. Una vez el médico habló cinco minutos y yo le dije a ella: «Que tomes agua». Tenía ocho años y me dio vergüenza el resto.

@@ -187,7 +187,9 @@ No digo que no importe quién es, **sino que** importa más lo que pide.
 
 På norsk blir to nektinger til et ja. På spansk må de være to når <nada, nadie, nunca> eller <ninguno> står **etter** verbet: <**No** veo **nada**. **No** viene **nadie**.> Står det nektende ordet **foran** verbet, trengs ikke <no>: <**Nadie** viene.>
 
-Dette er noe annet enn de to nektingene i 3D. Der sto de i hver sin setning, på hver sin side av <que>, og da opphevet de hverandre. Her er de i samme setning, og da forsterker de hverandre.`,
+Dette er noe annet enn de to nektingene i 3D. Der sto de i hver sin setning, på hver sin side av <que>, og da opphevet de hverandre. Her er de i samme setning, og da forsterker de hverandre.
+
+Et råd: Finn verbet først. Kommer det noe nektende etter det, må det også stå noe nektende foran.`,
         les("Aquí no duerme nadie", "Lucía skriver til broren Hugo i Sevilla, fredag 24. juli kl. 16.40.", `Hugo, no me vas a creer. Son casi las cinco y todavía no he dormido nada.
 
 En esta casa todo el mundo es muy simpático, pero nadie sabe lo que es una siesta. A las tres y media Thiago puso música. A las cuatro alguien se puso a practicar con la trompeta. ¿Quién trae una trompeta a una residencia? A las cuatro y cuarto Jonas subió y bajó la escalera catorce veces «para hacer ejercicio». Las conté todas.

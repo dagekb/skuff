@@ -257,7 +257,7 @@ En septiembre de 1973, otra vez hubo que decidir deprisa qué cabía en una male
 
 Decía que había tenido tres exilios y que el segundo fue el mejor. El segundo duró treinta y cuatro años. Casi todo el mundo lo llamaría de otra manera: vida.`, "<envolver> poner papel alrededor de algo · <la acuarela> pintura con agua · <perseguir> seguir a alguien para detenerlo · <el mástil> palo alto de un barco · <la cubierta> parte de arriba del barco, al aire libre · <el decano> jefe de una facultad · <vigilar> observar con atención"),
         Tenk("Teksten sier «dicen que» og «si es verdad» om portrettet av presidenten. Hvorfor? Og hva er vitsen i setningen om hans første utstilling?", "Opplysningen kommer fra én artikkel, og forfatteren vil ikke love at den stemmer. Vitsen er at bildet hang i masta mens tusener sto på kaia. De færreste malere får så mange tilskuere første gang."),
-        Visste(`Roser Bru malte i over sytti år. Ifølge barnebarnet finnes det ikke et eneste bilde av krigen i Spania blant alt hun laget, og heller ikke av skipet. Hun snakket aldri om krigen hjemme. Det er også en måte å fortelle på, og i kapittel 6 møter du bildene hennes igjen.`),
+        Visste(`Roser Bru malte i over sytti år. Ifølge barnebarnet finnes det ikke et eneste bilde av krigen i Spania blant alt hun laget, og heller ikke av skipet. Hun snakket aldri om krigen hjemme. Det er også en måte å fortelle på, og i kapittel 6 ser vi nærmere på den.`),
         `### Tre måter å gjengi en erindring på
 
 Når du skriver om noen som husker, må leseren kunne se hva som er personens ord, hva som er sikkert, og hva som er dine tanker. På spansk gjør du det med få ord.`,
