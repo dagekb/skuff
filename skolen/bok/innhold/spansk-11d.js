@@ -175,7 +175,7 @@ No es una broma. Camila y Thiago no mienten. Es una sola persona, seguramente.
 **Siguen en la lista:** Mateo, Irene, Beltrán, Ixchel, Yanira y Nuria.
 
 Mateo ha tenido abuelas, vecinas y profesores de medio continente. Irene habla como en Chile, pero lee mucho. Beltrán escribe muy bien a mano, porque en su colegio lo exigían. A lo mejor es él.`, "<tachado> strøket · <hacer faltas> gjøre feil · <medio continente> halve kontinentet · <exigir> kreve"),
-        `Legg Aminas sammendrag ved siden av det Nuria faktisk skrev. Å korte ned en tekst er nyttig, og det er også der de fleste misforståelser oppstår. Nuria har seks uttrykk for hvor sikker hun er. Amina har ett: <seguramente>.
+        `Legg Aminas sammendrag ved siden av det Nuria faktisk skrev. Å korte ned en tekst er nyttig, og det er også der de fleste misforståelser oppstår. Nuria har en hel rekke uttrykk for hvor sikker hun er. Amina har to: <seguramente> og <a lo mejor>.
 
 ### Ordene for «kanskje»
 
@@ -244,11 +244,11 @@ Se hvordan Lucía og Thiago sier det samme på to slags spansk: <No **os levant�
         Tenk("På skilt i Spania står det ofte <No fumar> og <No tocar>. Er det feil?", "Nei. Infinitiv brukes på skilt og i oppskrifter, der man ikke snakker til noen bestemt. Sier du det ansikt til ansikt, heter det <No fumes> eller <No fume>."),
         Snakk("Den ene er på vei til sitt livs første jobb, tur eller date. Den andre er bekymret forelder: bare forbud. <No llegues tarde. No hables con la boca llena.> Bytt, og avslutt med én setning som begynner med <Espero que>.")
       ], oppg: [
-        OS(1, "Si at vennen din *ikke* skal gjøre det.", "Abre la ventana. | Come eso. | Sal. | Di nada. (pass på) | Espérame.", "No abras la ventana. | No comas eso. | No salgas. | No digas nada. | No me esperes."),
+        OS(1, "Si at vennen din *ikke* skal gjøre det.", "Abre la ventana. | Come eso. | Sal. | Di algo. (pass på det siste ordet) | Espérame.", "No abras la ventana. | No comas eso. | No salgas. | No digas nada. | No me esperes."),
         OS(2, "Hvem snakker man til: <tú, vosotros, usted> eller <ustedes>?", "No lleguéis tarde. | No se preocupe. | No te enfades. | No pisen la hierba.", "vosotros | usted | tú | ustedes"),
-        ON(3, "Skriv på spansk (til en venn):", "Ikke glem nøkkelen. | Ikke si det til noen. | Ikke vær bekymret. | Ikke gå ennå.", "No olvides la llave. / No te olvides la llave. | No se lo digas a nadie. | No te preocupes. | No te vayas todavía. / No te vayas aún."),
+        ON(3, "Skriv på spansk (til en venn):", "Ikke glem nøkkelen. | Ikke si det til noen. | Ikke vær bekymret. | Ikke gå ennå.", "No olvides la llave. / No te olvides de la llave. | No se lo digas a nadie. | No te preocupes. | No te vayas todavía. / No te vayas aún."),
         O(3, "Skriv de fem reglene til Amparo om til <tú> og til <vosotros>.", "<Tú>: <No toques, no dejes, no pongas, no me digas, no robes.> <Vosotros>: <No toquéis, no dejéis, no pongáis, no me digáis, no robéis.>"),
-        O(4, "Lucía og Thiago sier begge forbud i teksten. Finn to fra hver, og vis med verbformen hvor de kommer fra. Er det noen av forbudene som ikke er sint ment?", "Lucía: <No os levantéis> (<vosotros>, Spania). Thiago: <No se sienten> (<ustedes> til venner, Latin-Amerika). Til én person, <No me hables>, er formene like. Thiagos <No me digas que lo sientes> og <No me hables hasta el martes> er mer stolte enn sinte: Han ber om ro, og han tar henne i hånda først."),
+        O(4, "Lucía og Thiago sier begge forbud i teksten. Finn to fra hver, og vis med verbformen hvor de kommer fra. Er det noen av forbudene som ikke er sint ment?", "Lucía: <No os levantéis> (<vosotros>, Spania). Thiago: <No se sienten> (<ustedes> til venner, Latin-Amerika). Til én person, <No me hables>, er formene like. Begge roper <¡No te vayas ahora!> til Mateo (<tú>). Thiagos <No me digas que lo sientes> og <No me hables hasta el martes> er mer stolte enn sinte: Han ber om ro, og han tar henne i hånda først."),
         W(5, "<Escribe diez consejos para alguien que visita tu país por primera vez: cinco cosas que no debe hacer y cinco que sí. Que sean útiles, y que al menos tres sean divertidos.>", "<1. No te sientes al lado de otra persona en el autobús si hay sitios libres. 2. No preguntes «¿qué tal?» si no quieres una respuesta larga. 3. No llegues tarde a cenar, ni tampoco pronto. 4. No confíes en el sol de abril. 5. No digas que nuestro queso marrón es raro antes de probarlo. 6. Quítate los zapatos en la entrada. 7. Lleva siempre una chaqueta. 8. Saluda a la gente en la montaña, pero no en la ciudad. 9. Prueba los gofres. 10. Bebe agua del grifo: es gratis y es mejor que la otra.>")
       ] },
       { navn: "Den tredje mandagen", km: "KM12620 KM12621", inn: [

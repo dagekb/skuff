@@ -31,7 +31,7 @@ Personlighet tar <ser>. Humøret akkurat nå tar <estar>. Bytter du, kan du komm
 
 ### To etternavn
 
-I spansktalende land har folk vanligvis to etternavn, ett fra hver av foreldrene, og ingen bytter navn når de gifter seg. <Lucía Romero Vidal> er altså datter av en Romero og en Vidal. I daglig tale brukes det første. Rekkefølgen kan foreldrene velge selv i Spania.
+I spansktalende land har folk vanligvis to etternavn, ett fra hver av foreldrene, og de fleste beholder navnet når de gifter seg. <Lucía Romero Vidal> er altså datter av en Romero og en Vidal. I daglig tale brukes det første. Rekkefølgen kan foreldrene velge selv i Spania.
 
 ### Fire verb med hver sin hale
 
@@ -51,7 +51,7 @@ Noen ganger vil du ikke svare, og det trenger ikke bli pinlig. Et kort svar og e
         OS(2, "Sett inn <a, en, de> eller ingenting.", "Me parezco ___ mi padre. | La música influye ___ mi humor. | Este libro pertenece ___ Nuria. | Me siento ___ orgullosa.", "a | en | a | #(ingenting)"),
         ON(3, "Skriv på spansk:", "Jeg er en åpen person, men i dag er jeg trøtt. | Hun ligner på tanta si. | Jeg vokste opp i to land. | De tror at jeg er sjenert.", "Soy una persona abierta, pero hoy estoy cansado. / Soy una persona abierta, pero hoy estoy cansada. | Se parece a su tía. | Me crie en dos países. / Crecí en dos países. | Creen que soy tímido. / Creen que soy tímida."),
         OS(3, "<¿Quién lo diría: Irene, Beltrán o los dos?>", "Tengo que explicar de dónde soy. | Me enfado en español. | La gente no conoce mi país. | Llevo el nombre de mi madre conmigo.", "#begge | #Irene | #Beltrán | #Irene"),
-        O(4, "Beltrán sier <En mi país es lengua oficial>. Hva er det folk tar for gitt når de spør hvor han har lært spansk? Svar på norsk, og lag et spørsmål på spansk som er bedre.", "De tar for gitt at spansk hører hjemme i Spania og Latin-Amerika, og at en svart mann fra Afrika må ha lært det som fremmedspråk. Et bedre spørsmål er åpent: <¿Qué lenguas se hablan en tu país?> eller bare <¿De dónde eres?>, og så tro på svaret."),
+        O(4, "Beltrán sier <En mi país es lengua oficial>. Hva er det folk tar for gitt når de spør hvor han har lært spansk? Svar på norsk, og lag et spørsmål på spansk som er bedre.", "De tar for gitt at spansk hører hjemme i Spania og Latin-Amerika, og at en fra Afrika må ha lært det som fremmedspråk. Et bedre spørsmål er åpent: <¿Qué lenguas se hablan en tu país?> eller bare <¿De dónde eres?>, og så tro på svaret."),
         W(5, "<Escribe un texto con el título «La versión larga»: ¿de dónde eres, de verdad? Puedes inventar. Usa ser, estar, parecerse a, criarse y una expresión con subjuntivo.> (130–150 ord)", "<La versión corta es: soy de Alta. La versión larga empieza en un barco. Mi abuelo era pescador y se crio en una isla donde había más ovejas que personas. Mi abuela llegó desde Finlandia con una maleta y un acento que nunca perdió. Yo me parezco a los dos: tengo las manos de él y la paciencia de ella, o sea, ninguna. En mi casa se hablan tres lenguas, pero solo una cuando alguien está enfadado. No creo que las raíces sean como las de un árbol. Los árboles no se mueven. Las mías son más bien como una red: si tiras de un lado, se mueve todo. Cuando la gente me pregunta de dónde soy, digo «de Alta», porque hace frío y todos queremos entrar. Pero si me invitan a un café, empiezo por el barco.>")
       ] },
       { navn: "Kropp og hverdag", ferd: ["es11-salud"], km: "KM12618 KM12619", antall: 1, inn: [
@@ -128,18 +128,18 @@ Og er det du som får høre det, er <Gracias por contármelo> et bedre svar enn 
 Al final le preguntamos a gritos a don Eusebio, que estaba regando, qué quería ser de niño. «Astrónomo», gritó él. Pensamos que no había entendido la pregunta.`, "<las prácticas> utplasseringen · <el aparcamiento> parkeringsplassen · <sufrir> lide · <la olla> gryta · <a gritos> ropende"),
         `### Hvor sikker er planen?
 
-De seks planene i teksten er ikke like faste, og det er verbet som røper det.`,
+Planene i teksten er ikke like faste, og det er verbet som røper det.`,
         { tab: [["Hvor sikkert", "Spansk"], ["bestemt", "<Voy a estudiar Física.>"], ["sannsynlig", "<Seguramente estudiaré Física.>"], ["kanskje", "<Quizás estudie Física.>"], ["en drøm", "<Me gustaría estudiar Física.>"], ["andres plan", "<Mis padres quieren que estudie Física.>"]], t: "Den siste raden har konjunktiv, for der vil én person noe på en annens vegne." },
         `### Ti viktige minutter
 
 Før eller siden havner du i et jobbintervju, kanskje på spansk, kanskje på en strand der noen trenger en til å leie ut solsenger. Fire ting må på plass: hvem du er, hva du kan, hvorfor du vil ha jobben, og et spørsmål tilbake.`,
-        Sam([["Dueña", "¿Por qué quieres trabajar en esta panadería?"], ["Jonas", "Porque me gusta el pan y me levanto temprano."], ["Dueña", "¿Tienes experiencia?"], ["Jonas", "He trabajado dos veranos en un quiosco."], ["Dueña", "¿Y un defecto?"], ["Jonas", "Hablo despacio. Pero no me equivoco con el dinero."], ["Dueña", "¿Alguna pregunta?"], ["Jonas", "Sí. ¿Qué hacen con el pan que sobra?"]], null, "Øving i klasserommet, med Lucía som eier. Hun ansatte ham på stedet og sa opp ti minutter senere på grunn av ferie."),
+        Sam([["Dueña", "¿Por qué quieres trabajar en esta panadería?"], ["Jonas", "Porque me gusta el pan y me levanto temprano."], ["Dueña", "¿Tienes experiencia?"], ["Jonas", "He trabajado dos veranos en un quiosco."], ["Dueña", "¿Y un defecto?"], ["Jonas", "Hablo despacio. Pero no me equivoco con el dinero."], ["Dueña", "¿Alguna pregunta?"], ["Jonas", "Sí. ¿Qué hacen con el pan que sobra?"]], null, "Øving i klasserommet, med Lucía som eier. Hun ansatte ham på stedet og sa ham opp ti minutter senere på grunn av ferie."),
         `Se på svaret om svakheten: Det er ærlig, konkret og følges av noe som veier opp. <Soy demasiado perfeccionista> har alle arbeidsgivere hørt før.`,
-        les("Carta a un profesor", "Modelltekst: en høflig søknad på e-post. Skrevet av Amina.", `#**Asunto:** <Prácticas en La Gaceta, agosto>
+        les("Carta a un profesor", "Modelltekst: en høflig søknad på e-post. Skrevet av Amina. Avisen er oppdiktet.", `#**Asunto:** <Prácticas en La Voz del Tormes, agosto>
 
 Estimado señor Prieto:
 
-Me llamo Amina Yusuf, tengo diecisiete años y estoy en Salamanca hasta el 14 de agosto en un curso de español. Le escribo porque me gustaría pasar un día en su redacción.
+Me llamo Amina Yusuf, tengo dieciséis años y estoy en Salamanca hasta el 14 de agosto en un curso de español. Le escribo porque me gustaría pasar un día en su redacción.
 
 He hecho prácticas en un periódico local de Oslo y escribo en la revista de mi instituto. Hablo noruego, somalí, inglés y un español que mejora todos los días. Soy puntual y hago muchas preguntas, quizás demasiadas.
 
@@ -236,9 +236,9 @@ Og dette rådet koster ingenting: Lær deg å takke *konkret*. <Gracias por la s
 ### Fire spørsmål før du deler`,
         { tab: [["Spør", "Hva du ser etter", "Innlegget over"], ["<¿Quién lo dice?>", "et navn, en kilde", "en anonym konto"], ["<¿Qué se ve de verdad?>", "bildet mot teksten", "en lapp om musikk"], ["<¿Lo dicen otros medios?>", "to uavhengige kilder", "nei"], ["<¿Quién gana con esto?>", "penger, følgere, politikk", "kontoen får følgere"]], t: "Store bokstaver, tårer og «del hvis du …» er ikke bevis på at noe er falskt. Men da bør du sjekke." },
         B("es-portada", { navn: true, maks: 560 }, "En avisside er bygd for at du raskt skal se hva som er hva. Avisa er oppdiktet."),
-        les("Cómo desmentimos una historia bonita", "Artikkel av Amina i La Hoja, lørdag 1. august. Modelltekst for en kort nyhetssak.", `**SALAMANCA.** Una historia falsa sobre esta residencia ha llegado a más de doscientas mil personas en un día. Según la publicación, una mujer de 91 años escribe cartas a su marido muerto. No es cierto: en La Higuera no vive nadie mayor de veintitrés años.
+        les("Cómo desmentimos una historia bonita", "Artikkel av Amina i La Hoja, lørdag 1. august. Modelltekst for en kort nyhetssak.", `**SALAMANCA.** Una historia falsa sobre esta residencia ha llegado a más de doscientas mil personas en un día. Según la publicación, una mujer de 91 años escribe cartas a su marido muerto. No es cierto: en La Higuera no hay ningún residente mayor de veintitrés años.
 
-La foto es real. La nota apareció el 27 de julio en el tablón del patio, pero habla de la siesta. No sabemos quién hizo la foto. Tampoco sabemos quién escribe las notas.
+La foto es real. La nota apareció el 27 de julio en el tablón de la entrada, pero habla de la siesta. No sabemos quién hizo la foto. Tampoco sabemos quién escribe las notas.
 
 Escribimos a la cuenta para pedir que corrigieran el texto. Contestaron con un corazón.
 
@@ -259,16 +259,16 @@ Det finnes en grunn til. En tekst du ikke har skrevet, har du heller ikke lært 
         Sam([["Mateo", "Mira: «Cien trucos para dormir mejor». Lo he compartido."], ["Amina", "¿Lo has leído?"], ["Mateo", "El título."], ["Amina", "¿Y quién lo firma?"], ["Mateo", "«Redacción». Y al final venden pastillas."], ["Amina", "Ahí tienes el truco número uno."], ["Mateo", "Vale, lo borro. Pero lo de dormir con calcetines lo voy a probar."]], null, "Å rette på en venn uten å miste hen: still spørsmål, og la svaret komme av seg selv."),
         Eks("Et innlegg påstår: <España prohíbe la siesta a partir de septiembre.> Skriv en kommentar på to setninger som tviler uten å fornærme noen.", "Spør etter kilden: <¿Dónde lo has leído?>", "Vis tvilen med riktig form: <Dudo que sea verdad, porque no lo encuentro en ningún periódico.>", "<¿Dónde lo has leído? Dudo que sea verdad, porque no lo encuentro en ningún periódico.>"),
         Feil("Mange skriver <No creo que es verdad> og <una noticia falso>.", "<No creo que **sea** verdad.> Og <noticia> er hunkjønn: <una noticia **falsa**>. Ett ord dekker begge: <un **bulo**>."),
-        Visste("Ordet <bulo> har vært brukt i spansk i godt over hundre år, lenge før det fantes skjermer å spre den falske nyheten på. Det nye er farten."),
+        Visste("Ordet <bulo> er mye eldre enn internett. Folk spredte falske nyheter lenge før det fantes skjermer å spre dem på. Det nye er farten."),
         Tenk("Ixchel sier <Nadie comprueba las cosas bonitas>. Er du enig? Finn et eksempel fra ditt eget liv.", "Det finnes ikke ett svar. Forskning tyder på at folk er mindre kritiske til det de gjerne vil skal være sant. Det gjelder både søte historier og nyheter som sier at man hadde rett hele tida."),
         Snakk("To sannheter og én løgn, som nyheter: Hver skriver tre overskrifter, der én er falsk. De andre stiller de fire spørsmålene fra tabellen før de får gjette. Hvilket spørsmål avslørte mest?")
       ], oppg: [
         OS(1, "Hvilket ord er det?", "una noticia falsa | la palabra secreta para entrar en una cuenta | la persona que escribe noticias | el texto grande arriba de una noticia", "el bulo | la contraseña | el periodista / la periodista | el titular"),
         OS(2, "Sikker eller i tvil? Sett verbet i riktig form.", "Dudo que la foto (ser) real. | Está claro que el texto (mentir). | No parece que (haber) otra fuente. | Creo que (ganar, ellos) dinero con esto.", "sea | miente | haya | ganan"),
         ON(3, "Skriv på spansk:", "Hvor har du det fra? | Ikke del bildet uten tillatelse. | Ifølge avisa er det sant. | Jeg har slettet innlegget.", "¿De dónde has sacado eso? | No compartas la foto sin permiso. | Según el periódico, es verdad. | He borrado la publicación."),
-        O(3, "Skriv på spansk en ny, sann bildetekst til bildet av lappen, på høyst tjue ord.", "For eksempel: <Una de las notas anónimas que aparecen los lunes en una residencia de Salamanca. Esta pide silencio durante la siesta.> (19 ord)"),
-        O(4, "Gå gjennom artikkelen til Amina. Merk hva som er fakta, hva som er sitat, og hva som er mening. Er det noe hun burde hatt med?", "Fakta: dato, antall visninger, hva lappen sier, at ingen i huset er over 23. Sitater: Ixchel, portneren og det Nuria ber om. Spørsmålet <¿Por qué se comparte tanto una mentira así?> leder mot en mening, men den står som sitat. Hun kunne hatt med hvem som har lov til å bestemme over bildet, og at Nuria og de andre ansatte som er over 23, ikke bor der."),
-        W(5, "<Inventa una noticia falsa pero inofensiva sobre tu escuela (60 palabras). Después escribe el desmentido (60 palabras), con una fuente y una cita.>", "<BULO: Un instituto noruego prohíbe los lunes. A partir de octubre, los alumnos del instituto de Voss empezarán la semana el martes. El rector dice que los lunes son «un error histórico». Los padres están furiosos, pero los profesores bailan en los pasillos. Comparte si tú también odias los lunes. DESMENTIDO: No es verdad que el instituto de Voss haya prohibido los lunes. «Ojalá», dice la rectora, Kari Moen, «pero no tengo tanto poder». La historia nació como una broma en el periódico de la escuela. La foto de los profesores bailando es real: era la fiesta de Navidad. El próximo lunes hay examen de Matemáticas.>")
+        O(3, "Skriv på spansk en ny, sann bildetekst til bildet av lappen, på høyst tjue ord.", "For eksempel: <Una de las notas anónimas que aparecen los lunes en una residencia de Salamanca. Esta pide silencio durante la siesta.> (20 ord)"),
+        O(4, "Gå gjennom artikkelen til Amina. Merk hva som er fakta, hva som er sitat, og hva som er mening. Er det noe hun burde hatt med?", "Fakta: dato, antall visninger, hva lappen sier, at ingen av beboerne er over 23. Sitater: Ixchel, portneren og det Nuria ber om. Spørsmålet <¿Por qué se comparte tanto una mentira así?> leder mot en mening, men den står som sitat. Hun kunne hatt med hvem som har lov til å bestemme over bildet, og om den som delte det, er blitt spurt."),
+        W(5, "<Inventa una noticia falsa pero inofensiva sobre tu escuela (60 palabras). Después escribe el desmentido (60 palabras), con una fuente y una cita.>", "<BULO: Un instituto noruego prohíbe los lunes. A partir de octubre, los alumnos del instituto de Fjellvik empezarán la semana el martes. El rector dice que los lunes son «un error histórico». Los padres están furiosos, pero los profesores bailan en los pasillos. Comparte si tú también odias los lunes. DESMENTIDO: No es verdad que el instituto de Fjellvik haya prohibido los lunes. «Ojalá», dice la rectora, Kari Moen, «pero no tengo tanto poder». La historia nació como una broma en el periódico de la escuela. La foto de los profesores bailando es real: era la fiesta de Navidad. El próximo lunes hay examen de Matemáticas.>")
       ] },
       { navn: "Bo og flytte", ferd: ["es11-vivienda"], km: "KM12620 KM12621", antall: 1, inn: [
         gloser("bolig"),
@@ -323,7 +323,7 @@ Cuando pasé, me dijo lo de siempre: «Cuidado con el escalón». Y yo, no sé p
         W(5, "<¿Ciudad o pueblo? ¿Dónde te gustaría vivir dentro de diez años? Explica las ventajas y los inconvenientes de los dos, y di qué tendría que haber en el lugar perfecto.> (140–160 ord)", "<Me crie en un pueblo donde el autobús pasa cuatro veces al día y donde la cajera del supermercado sabe qué notas he sacado. Por un lado, esto es horrible. Por otro lado, cuando mi madre se rompió la pierna, encontramos siete lasañas en la puerta. En la ciudad nadie sabe mis notas, pero tampoco habría lasañas. Además, los alquileres son altísimos y para ver las estrellas hay que viajar. Sin embargo, allí hay cines, trabajos raros y gente que no conoce a mi abuela. Dentro de diez años me gustaría vivir en un lugar intermedio: que tenga una librería, un río y un tren que salga cada hora. Que sea lo bastante grande para perderse y lo bastante pequeño para que alguien te encuentre. No sé si existe. Si existe, seguramente será caro. En resumen, busco un pueblo que se crea ciudad, o al revés.>")
       ] },
       { navn: "Plaza Mayor, klokka åtte", km: "KM12620 KM12621", inn: [
-        les("Carpeta", "Fra Aminas notatbok. Søndag 2. august.", `Hoy el sol ha bajado a treinta y cuatro. Hemos ido a la Plaza Mayor a las ocho, cuando la piedra se pone de color de miel. Hemos hecho lo que hace todo el mundo: sentarnos en el suelo. Irene, Mateo y yo. Detrás de nosotros, en un banco, un señor con sombrero hacía un crucigrama. No le hemos visto la cara, porque la tenía detrás del periódico. Entre las rodillas tenía un paraguas.
+        les("Carpeta", "Fra Aminas notatbok. Søndag 2. august.", `Hoy la temperatura ha bajado a treinta y cuatro. Hemos ido a la Plaza Mayor a las ocho, cuando la piedra se pone de color de miel. Hemos hecho lo que hace todo el mundo: sentarnos en el suelo. Irene, Mateo y yo. Detrás de nosotros, en un banco, un señor con sombrero hacía un crucigrama. No le hemos visto la cara, porque la tenía detrás del periódico. Entre las rodillas tenía un paraguas.
 
 Irene estaba rara. Mateo le ha preguntado qué le pasaba.
 
@@ -344,7 +344,7 @@ Silencio. Un camarero se reía en otro idioma.`, "<la piedra> steinen · <la mie
 
 Lo he apuntado todo. También he apuntado a los que estaban callados, como me dijo Irene: el señor del paraguas, una paloma y un niño con un helado.
 
-A las nueve se han encendido las luces de la plaza, todas a la vez. Todo el mundo ha dicho «ooooh», también los que lo ven cada noche.`, "<amable> snill, høflig · <medio Salamanca> halve Salamanca · <la pistola> pistolen · <ahora mismo> akkurat nå · <la paloma> dua · <el helado> isen · <todas a la vez> alle på en gang"),
+A las diez menos cuarto se han encendido las luces de la plaza, todas a la vez. Todo el mundo ha dicho «ooooh», también los que lo ven cada noche.`, "<amable> snill, høflig · <medio Salamanca> halve Salamanca · <la pistola> pistolen · <ahora mismo> akkurat nå · <la paloma> dua · <el helado> isen · <todas a la vez> alle på en gang"),
         `Irene snakker spansk slik mange gjør som har lært det hjemme i et annet land: flytende, varmt og med noen hull ingen har sagt fra om. Det er ikke dårlig spansk. Det er et språk som bare har hatt én lærer.
 
 Feilen hennes har i tillegg en klar forklaring. <Carpeta> ligner på det engelske *carpet*. Slike ord kalles falske venner, og i kapittel 6 kommer det en hel tabell med dem.`,
