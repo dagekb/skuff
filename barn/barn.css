@@ -42,6 +42,7 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
 .rund:active{transform:scale(.93)}
 .rund.stor{width:58px;height:58px}
 .rund:disabled{opacity:.35;cursor:default}
+#hvem{font-size:27px;font-weight:800;background:var(--flate)}
 .rund.les,#les{background:var(--gul);color:var(--blekk)}
 @media (max-width:520px){.merkenavn b{display:none}.topp{gap:8px;padding:10px 12px 4px}}
 @media (max-width:359px){.topp{gap:5px;padding:10px 8px 4px}.topp .rund{width:44px;height:44px}.topp .merkenavn svg{width:30px;height:30px}.topp .saldo{padding-left:8px;padding-right:10px}}
@@ -395,3 +396,7 @@ body[data-fane="skatter"] .saldo{background:var(--gul);color:var(--blekk)}
 .vsporsmal{display:grid;gap:14px;text-align:center}
 .ikonvelger{display:grid;gap:14px;justify-items:center}.ikonrute{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;width:100%;max-height:60dvh;overflow:auto;padding:4px}.ikonrute button{border:2.5px solid var(--kant2);border-radius:14px;background:#fffdf7;color:#1d1a2f;padding:4px;line-height:1.05}.ikonrute button[aria-pressed]{background:var(--gul)}.ikonrute svg{width:54px;height:54px;display:block;margin:0 auto}.ikonrute small{font-size:12.5px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important}.hval{transition-duration:inherit!important}.hval.inn{transition-duration:4s!important}.hval.ut{transition-duration:6s!important}}
+/* Vinduet der man bytter profil (KONTO.velger() i /konto.js) */
+dialog.ko-ark{--pm-bg:var(--flate);--pm-fg:var(--ink);--pm-linje:var(--kant2);--pm-kort:var(--flate);--pm-dempet:var(--dempet,var(--ink));--pm-aksent:#1a73d8;--pm-knapp:var(--ink);--pm-paa:var(--flate);--pm-feil:#c62828;border:4px solid var(--strek);border-radius:28px;width:min(460px,calc(100% - 24px))}
+dialog.ko-ark,dialog.ko-ark .ko,dialog.ko-ark h2{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif}dialog.ko-ark h2{font-size:26px;font-weight:800}dialog.ko-ark .ko-hode{border-width:3px;border-radius:22px;min-height:150px}dialog.ko-ark .ko-hode i{width:84px;height:84px}dialog.ko-ark .ko-hode i.fig{font-size:50px}dialog.ko-ark .ko-hode b{font-size:19px;font-weight:800}
+@media (max-width:520px){.topp:has(#hvem:not([hidden])) .merkenavn{display:none}#hvem{margin-right:auto}}

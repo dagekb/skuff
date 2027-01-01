@@ -56,6 +56,9 @@ const SMAASPILL = [
   { id: "let", navn: "Let i bildet", hva: "Finn tingene og musene i de store bildene.", kort: "Finn tingene og musene" }
 ];
 
+// Sider den voksne har slått av for profilen, eller som ikke er med i kontoen, vises ikke (PINMUR og «av» i /konto.js)
+const faar = sti => !window.PINMUR || !PINMUR.kan || PINMUR.kan(PINMUR.omraadeFor(sti));
+
 function hilsen() {
   const t = new Date().getHours();
   return t < 5 ? "Hei" : t < 10 ? "God morgen" : t < 18 ? "Hei" : "God kveld";
@@ -82,9 +85,9 @@ VIS.hjem = () => {
     </div>
   </section>
   <h2 class="linje">Lær og lek</h2>
-  <div class="dorer">${STEDER.map((s, i) => `<div class="dor ${i === 0 ? "bred" : ""}"><a href="${s.href}" aria-label="${s.navn}. ${s.hva}">${TEGNING[s.id]}<span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>
-  <h2 class="linje">Små spill</h2>
-  <div class="dorer spillrad">${SMAASPILL.map(s => `<div class="dor"><a href="/spill/${s.id}/?fra=barn" aria-label="${s.navn}. ${s.hva}"><img src="/spill/bilder/${s.id}.svg" alt="" width="240" height="150"><span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>`;
+  <div class="dorer">${STEDER.filter(s => faar(s.href)).map((s, i) => `<div class="dor ${i === 0 ? "bred" : ""}"><a href="${s.href}" aria-label="${s.navn}. ${s.hva}">${TEGNING[s.id]}<span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>
+  ${!faar("/spill/") ? "" : `<h2 class="linje">Små spill</h2>
+  <div class="dorer spillrad">${SMAASPILL.map(s => `<div class="dor"><a href="/spill/${s.id}/?fra=barn" aria-label="${s.navn}. ${s.hva}"><img src="/spill/bilder/${s.id}.svg" alt="" width="240" height="150"><span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>`}`;
 };
 LESE.hjem = () => { const n = nesteKort(); return `${hilsen()}${navnet() ? ", " + navnet() : ""}! I dag er det ${UKEDAG[new Date().getDay()]}. ${n ? "Nå er det: " + n.tekst + "." : ""} Hva vil du gjøre?`; };
 

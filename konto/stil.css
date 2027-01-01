@@ -92,3 +92,27 @@ input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; margin: 0; fl
 .liste li:last-child { border: 0; }
 .steder { display: flex; flex-wrap: wrap; gap: 8px; }
 .kort .logg .dag:first-child { padding-top: 0; }
+
+/* profilene */
+.profil > summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+.profil > summary i { grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-style: normal; font-weight: 700; font-size: 20px; line-height: 1; }
+.profil > summary i.fig { font-size: 27px; }
+.profil > summary small { grid-column: 2 / -1; }
+.profil > summary i.pluss { grid-row: auto; font-size: 26px; font-weight: 400; }
+.profil form { padding-top: 14px; }
+.profil fieldset { min-width: 0; }
+.profil .felter { align-items: start; }
+.fodtfelt { border: 0; margin: 0; padding: 0; }
+.fodtfelt legend { padding: 0; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.fodtfelt .to { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+.fodtfelt select { width: 100%; }
+.fodtfelt p { margin: 6px 0 0; font-size: 15px; }
+.figurer > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
+.figurer label { position: relative; display: grid; cursor: pointer; }
+.figurer input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.figurer span { height: 52px; border: 2px solid transparent; border-radius: 14px; display: grid; place-items: center; font-size: 30px; line-height: 1; background: var(--bg); }
+.figurer input:checked + span { border-color: var(--accent); background: var(--card); }
+.figurer input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.kopitekst { margin: 4px 0 14px; }
+.punkt { margin: 0; padding-left: 20px; }
+.punkt li + li { margin-top: 6px; }

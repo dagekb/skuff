@@ -32,7 +32,7 @@
   function omraadeFor(sti) { var d = String(sti).split("/")[1] || ""; return /^\/spill\/18-pluss(\/|$)/.test(sti) ? "voksenspill" : d === "stjernereisen" ? "skolen" : /\./.test(d) ? "" : d; }
   // «ok», «egen» og «aapen» slipper inn. Uten omr gjelder det siden man er på.
   function avgjor(omr) {
-    var o = omr === undefined ? P.omraade : omr, svar = laast(o); return svar !== "ok" && AAPNE.indexOf(o) >= 0 ? "aapen" : svar;
+    var o = omr === undefined ? P.omraade : omr, svar = laast(o); return svar !== "ok" && svar !== "av" && AAPNE.indexOf(o) >= 0 ? "aapen" : svar;
   }
   function laast(o) {
     var k = null; try { k = JSON.parse(hent("skuff-konto")); } catch (e) {}
@@ -40,6 +40,7 @@
       if (k.status === "sperret") return "sperret";
       if (k.mangler) return "fodt";   // fødselsdatoen
       if (k.skjult && k.skjult.indexOf(o) >= 0) return "ung";   // under 18: gjelder også om pinkoden er tastet
+      if (k.av && k.av.indexOf(o) >= 0) return "av";   // en profil der den voksne har slått av siden
       if (k.status === "aktiv") return !o || k.admin || k.omraader.indexOf("alt") >= 0 || k.omraader.indexOf(o) >= 0 ? "ok" : "nekt";
     }
     if (!k || k.pin !== false) { if (hent(NOKKEL) === HASH) return "ok"; if (egen && hent(egen.nokkel) === egen.hash) return "egen"; }
@@ -47,11 +48,13 @@
   }
   var P = window.PINMUR = { omraade: omraadeFor(location.pathname), omraadeFor: omraadeFor, avgjor: avgjor, aapne: AAPNE, inne: function (s) { return s === "ok" || s === "egen" || s === "aapen"; }, kan: function (o) { return P.inne(avgjor(o)); }, pin: true, boks: null };
   P.svar = avgjor();
-  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=10"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
+  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=11"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
   document.head.appendChild(kjs);
   if (P.svar === "ok" || P.svar === "aapen") return;
   if (P.svar === "egen") { rot.classList.add("pin-egen"); return; }   // siden kan skjule lenker til det som fortsatt er låst
   rot.classList.add("pinmur");
+  // Åpner siden en dialog bak låsen, gjør nettleseren alt utenfor dialogen umulig å trykke på, også låsen. Siden lastes på nytt når noen slipper inn.
+  if (window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) { var visDialog = HTMLDialogElement.prototype.showModal; HTMLDialogElement.prototype.showModal = function () { if (mur && mur.contains(this)) return visDialog.call(this); }; }
 
   var css = document.createElement("style");
   css.textContent = [

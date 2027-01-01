@@ -11,7 +11,7 @@ function liste_fra_skjema(): array {
         'anledning' => isset(ANLEDNINGER[(int)($_POST['anledning'] ?? 0)]) ? (int)$_POST['anledning'] : 10,
         'dato' => preg_match('/^\d{4}-\d{2}-\d{2}$/', $dato) && strtotime($dato) ? $dato : null,
         'beskrivelse' => post('beskrivelse', 2000),
-        'sokbar' => empty($_POST['sokbar']) ? 0 : 1,
+        'sokbar' => empty($_POST['sokbar']) || !empty(bruker()['forelder']) ? 0 : 1, // en profil (ofte et barn) skal aldri kunne søkes opp
         'tema' => isset(TEMAER[post('tema', 20)]) ? post('tema', 20) : '',
         'vipps' => strlen($vipps) >= 5 && strlen($vipps) <= 12 ? $vipps : '',
         'pengetekst' => post('pengetekst', 200),

@@ -80,7 +80,7 @@ function sk_hent(string $app): never {
 function sk_kopi(array $b, string $app, bool $finnes): void {
     if (!$finnes || (int)verdi('SELECT MAX(tid) FROM ko_kopi WHERE bruker_id = ? AND app = ?', [$b['id'], $app]) > time() - 86400) return;
     q('INSERT INTO ko_kopi (bruker_id, app, data, tid) SELECT bruker_id, app, data, ? FROM sk_lager WHERE bruker_id = ? AND app = ?', [time(), $b['id'], $app]);
-    $gammel = verdi('SELECT tid FROM ko_kopi WHERE bruker_id = ? AND app = ? ORDER BY tid DESC LIMIT 1 OFFSET 13', [$b['id'], $app]);
+    $gammel = verdi('SELECT tid FROM ko_kopi WHERE bruker_id = ? AND app = ? ORDER BY tid DESC LIMIT 1 OFFSET ' . (ko_tilgang((int)$b['id'])['godkjent'] ? 13 : 1), [$b['id'], $app]);
     if ($gammel) q('DELETE FROM ko_kopi WHERE bruker_id = ? AND app = ? AND tid < ?', [$b['id'], $app, $gammel]);
 }
 
@@ -106,7 +106,7 @@ function sk_lagre(string $app): never {
         sk_json(['ok' => false, 'konflikt' => true, 'versjon' => $naa, 'feil' => 'Endret fra en annen enhet.'], 409);
     }
     $ny = $naa + 1;
-    // En kopi av det som lå der, høyst én per dag, og de 14 siste. Da kan noe som blir ødelagt av en feil, hentes fram igjen.
+    // En kopi av det som lå der, høyst én per dag, og de 14 siste (de to siste for kontoer eieren ikke har sluppet inn selv). Da kan noe som blir ødelagt av en feil, hentes fram igjen.
     sk_kopi($b, $app, $r !== null);
     q('INSERT INTO sk_lager (bruker_id, app, data, versjon, endret) VALUES (?, ?, ?, ?, ?)
        ON DUPLICATE KEY UPDATE data = VALUES(data), versjon = VALUES(versjon), endret = VALUES(endret)', [$b['id'], $app, $data, $ny, time()]);

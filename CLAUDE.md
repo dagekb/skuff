@@ -157,6 +157,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Konto (skuff.no/konto/)
 - Én konto for hele skuff.no og ønskelisten (eieren ba om «et felles system» 25. desember 2026). Eieren er admin og bestemmer hvem som får tilgang og
   til hva, og det folk gjør, lagres på brukeren så det er der neste gang de kommer.
+- **Barnas sider er åpne for alle voksne med konto, og de lager profiler til barna** (eieren ba om det 1. januar 2027: «hvem som helst kan opprette en konto på barnas sider», «det er en voksen som må opprette konto», «alder må tastes inn på
+  hver av profilene», og den voksne «kan bestemme hva de enkelte profilene skal ha tilgang til. Som standard skal alt være slått på»).
+  - Sidene er `KO_BARNA` i `app/konto.php` og `BARNA` i `konto.js` (må være like). Alle over 18 med fødselsdato slipper inn der uten å vente, og eieren får ikke e-post før noen selv trykker «Be om tilgang» eller «Be om mer». Resten av skuff.no er som før.
+    Den som oppgir å være under 18, får ikke laget konto der (bare på Skolen). Alderen er det folk selv skriver; den kontrolleres ikke.
+  - En profil er en egen rad i `ol_brukere` med `forelder` og `figur`, uten e-post og passord. Derfor er alt som lagres per bruker, adskilt av seg selv. Den arver tilgangen til kontoen (`ko_tilgang()`), minus `ko_tilgang.av`, som er sidene den voksne har slått av.
+    `av` går foran alt, også pinkoden og at Skolen er åpen (`laast()` i `pinmur.js`). Nye sider er på av seg selv. Alderen er måned og år (siste dag i måneden lagres). Høyst ti profiler.
+  - Bare kontoen styrer profilene, på `/konto/#profiler`. Et barn bytter fritt til søsken, men må ha passordet til kontoen for å komme til en voksen, og kan ikke logge ut. Logges kontoen ut eller får nytt passord, gjelder det profilene også (`ko_familie()`, `ko_glem_profiler()`).
+  - «Ta med det som alt er lagret på kontoen din» kopierer lærespillene, spillene og tegningene til en ny profil (`ko_kopier()`, `tg_kopier()`: tegningene får nye id-er, også inne i filene). Kontoen beholder sitt.
+  - Familier eieren ikke har sluppet inn selv (`godkjent` er usann), har mindre plass: 150 MB tegninger til sammen, høyst 4 GB for alle slike, og to sikkerhetskopier i stedet for 14.
+  - Profiler skal aldri kunne søkes opp på ønskelisten, og admin ser bare hvor mange de er. Hva som lagres, står i `app/sider/personvern.php`: endres det, må teksten endres.
 - **Ingen overvåking.** Med «logges» mente eieren «huskes til neste gang». Besøk, tid, trykk og enheter skal ikke registreres, og brukerne skal ikke få
   opp beskjeder om logging.
 - Tjenesten: `webhotell/onskeliste/brukerkonto.php` (adressene) og `app/konto.php` (funksjonene, også brukt av `lager.php`). Brukerne er `ol_brukere`.
@@ -175,18 +185,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Spill 18+ alltid, og det eieren har valgt under Innstillinger (Trading fra starten). Det går foran både tilgang og en tastet pinkode. Selve datoen sendes bare til brukeren og admin.
 - Områdene (`KO_OMRAADER` i `app/konto.php` og `NAVN` i `konto.js`) er mappene, og `voksenspill` er `/spill/18-pluss/`. Ny side: legg mappen til begge steder,
   ellers ser bare de med «Alt» den.
-- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der. Trading og private planer
+- Spillene: alt i localStorage som passer med `SPILL` i `konto.js`, lagres i `lager.php?app=spill`. Nytt spill: legg nøkkelen til der (lærespill i `BARN`, som må være lik `NOKLER` i `barn/synk.js`, ellers følger tallene med til den neste på enheten). Trading og private planer
   skal ikke med. Tegningene fra Tegnebrettet lagres for seg (`tegninger.php`, se Tegnebrettet). Egne puslespillbilder ligger foreløpig bare på enheten. Lærespillene for barn flettes fortsatt av `barn/synk.js` (app=barn).
   Lærebøkene (`LEVENDE`) hentes og flettes også mens noen leser: hvert merke og hver bok for seg, der det som er endret sist, vinner. Siden får beskjed med hendelsen `konto-hentet`.
   Logger en annen inn på samme enhet, legges det som ikke er lagret, til side som `skuff-gjemt-<bruker>-<…>`. To brukeres ting skal aldri blandes.
 - Resultater: et spill sier fra selv når det er slutt: `if (window.KONTO) KONTO.resultat("sjakk", "Sjakk mot …: Du vant!", { detaljer }, id)`,
   der `id` hindrer at samme parti lagres to ganger. Bare for innloggede.
-- `node konto/test.js` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
+- `node konto/test.js [api|profiler|side]` prøver alt mot en tom lokal database (se toppen av filen). Lokalt er kontoen av til `skuff-konto-lokal` = `1` i localStorage.
 
 ## Pinkode-mur (hele skuff.no)
 - **Skolen er åpen for alle** (eieren ba om det 28. desember 2026: «100% åpen», men «det må komme tydelig fram at fremdriften som skjer der forblir kun i nettleseren»).
   Åpne områder står i `AAPNE` i `pinmur.js` og `KO_AAPNE` i `app/konto.php`, som må være like. `PINMUR.kan(omraade)` sier om noen slipper inn på et område.
-- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
+- Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». En dialog siden åpner bak muren, blir ikke vist (`showModal` er stoppet), ellers kunne ingen trykke på innloggingen. Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
 - `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
@@ -644,7 +654,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
   Skatter, og «For voksne» bak et gangestykke (åpent i 5 min). Lenker aldri til voksensider. Barnet omtales nøytralt som «barnet»;
-  navnet finnes bare i dataene (`SKATT.profil().navn`).
+  navnet finnes bare i dataene (`SKATT.profil().navn`, som fylles ut fra profilen på kontoen). Dyret øverst bytter profil, og sider som er slått av for profilen, vises ikke (`faar()` i `hjem.js`).
 - Klassiske skript med felles globale navn, i denne rekkefølgen: `skatt.js`, `figur.js` (`FIGUR.svg(figur, {uttrykk, storrelse})`, brukes
   også av Stjernereisen: ikke endre navn eller format), `ikoner.js` (`IKON`), `ting.js` (`TING`), Livsplanleggerens `kalender.js`,
   `kjerne.js`, `hjem.js`, `dag.js`, `tid.js`, `netter.js`, `skatter.js`, `voksne.js`, `start.js`, `synk.js`. Fanene er adresser (`#hjem`,
