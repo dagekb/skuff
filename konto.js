@@ -149,7 +149,7 @@ window.KONTO = (() => {
 
   /* ---------- spillene lagres på brukeren ---------- */
   const SPILL = /^(skuff-(sjakk-v1|sjakk-rom|mine-v1|mine-rom|fjell-v1|puslespill-paagar|skrivebok-mine-v1|skrivebok-verk-v1|boker-v1|oppskrifter-v1|tegnebrettet)|spill-meg|imp-(brukt|poeng|set)|(hva|panto|reak|sou|skatt|dans|gruppe|par)-set|(gruppe|par)-egne|tilbud-(handleliste|kjeder|slag|sorter)|kino-(alder|barn|sted|visning)|(kjent|mest|sou|v)-spillere|mest-poeng|panto-lag|v-(bombe|konge|sod|18|krydret)|tegnebrett-(innst|leksjoner|dagens|emne|nivaa)|sr-stil|skolen-trinn|huset-(innst|kval)|slekt-bok-\w+|skuff-bok-[a-z0-9-]+)$/;
-  const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1"]; // flettes av barn/synk.js
+  const BARN = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1", "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1", "skuff-flagg-v1", "skuff-matte-v1", "skuff-reven-v1", "skuff-vende-v1", "skuff-is-v1", "skuff-let-v1"]; // flettes av barn/synk.js. Må være lik NOKLER der, ellers følger tallene med til den neste på enheten
   // Lærebøkene leser lageret på nytt for hver endring, så det andre enheter har skrevet, kan legges inn også mens noen leser
   const LEVENDE = /^skuff-(bok-[a-z0-9-]+|boker-v1)$/, meld = l => l.length && document.dispatchEvent(new CustomEvent("konto-hentet", { detail: l }));
   const META = "skuff-spill-synk", sum = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h + "." + s.length; };
