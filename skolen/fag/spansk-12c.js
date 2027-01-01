@@ -166,6 +166,15 @@ const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
 // Glosetrening blandet med egne oppgaver: andel er hvor ofte de egne kommer
 const glose = (G, egne, andel = .4) => { const g = grader(egne); return (n, r) => r.sjanse(andel) ? g(n, r) : F.es.gloser(G, n, r); };
 
+/* ---------- Oppgaver til en tegning ----------  «1-3 X …»: grad 1 til 3, og så slaget. Tegningen vises uten navn.
+   X delen | setningen | på norsk || hvorfor     S påstand | V eller F || hvorfor     G norsk | setning med [riktig|feil|feil] || regel     O norsk | spansk (som i obank) | ekstra brikker || regel (bygges på grad 3 og 4, skrives på grad 5) */
+const bildeopp = (bilde, tekst) => { const l = L(tekst).map(x => { const m = /^(\d)-(\d) ([XSGO]) (.+)$/.exec(x), [a, h] = m ? del(m[4], "||") : [], d = a ? del(a) : []; if (!h || d.length < 2) throw new Error("Bildeoppgave: " + x); return { fra: +m[1], til: +m[2], k: m[3], d, h, o: m[3] === "O" && OV(obank(m[4])) }; });
+  return (r, n) => { const x = r.av(l.filter(y => y.fra <= n && n <= y.til)), [a, b, c] = x.d; if (x.k === "X") return { type: "trykk", bilde, svar: a, sp: `Les, og trykk på det som passer.\n\n<${b}>`, losning: [{ t: `<${b}> (${c})` }, { t: x.h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." };
+    const fig = F.bilde(bilde); if (x.k === "S") return { type: "valg", sp: `<¿Verdadero o falso?>\n\n<${a}>`, valg: TF.slice(0, 2), svar: b === "V" ? TF[0] : TF[1], losning: x.h, ...ES, fig, hint: "Finn det setningen handler om, i bildet." };
+    return x.k === "G" ? FY(`${sp("fyll", n)} «${a}»`, b, [{ t: `<${hel(b)}> (${a})` }, { t: x.h }], { fig, hint: hj("fyll", n, "Se på bildet, og les den norske setningen en gang til.") }) : { ...x.o[n > 4 ? "skriv" : "bygg"](r, n), fig }; }; };
+// Omtrent hver femte oppgave handler om en tegning
+const medBilde = (b, g, p = .2) => b ? (n, r) => r.sjanse(p) ? r.av([].concat(b))(r, n) : g(n, r) : g;
+
 /* ==================== Samfunn: migrasjon ====================
    Tall: INE, Estadística Continua de Población (1.1.2026: 10,0 millioner av 49,6 er født i et annet land). ACNUR/R4V: over 7,9 millioner har forlatt Venezuela, flest til Colombia (2025).
    Winnipeg: Memoria Chilena (Pauillac 4. august 1939, over 2200 om bord). Banxico: overføringer til Mexico 61,8 milliarder dollar i 2025. */
@@ -400,20 +409,38 @@ Iván: …
 Jonas: Si necesitas ayuda con el noruego, me lo dices, ¿vale?
 Chica: …
 = Gracias. Y si tú quieres practicar español, también. | No, el noruego no necesita ayuda. | Vale, te lo he dicho ayer a las diez. || Hun takker og gjør det til en byttehandel. <Me lo dices> = så sier du det til meg.`);
+const BMI = bildeopp("es-estacion", `1-2 X panel | Dice a qué hora sale cada autobús. | Den sier når hver buss går. || Tavla: <el panel>.
+1-3 X banco | Dos personas esperan aquí sentadas. | To personer sitter her og venter. || Benken: <el banco>. Samme ord betyr også «bank».
+2-4 X maleta | Toda su vida anterior tiene que caber en ella. | Hele det gamle livet må få plass i den. || Kofferten: <la maleta>. <Caber> = få plass.
+2-4 X despedida | No saben cuándo volverán a verse. | De vet ikke når de får se hverandre igjen. || Avskjeden: <la despedida>.
+3-5 X autobus | Dentro de unas horas habrá dejado a los viajeros en la frontera. | Om noen timer har den satt av passasjerene ved grensa. || Bussen: <el autobús>.
+4-5 X despedida | Ninguno de los dos quiere ser el primero en soltar al otro. | Ingen av de to vil være den som slipper først. || Avskjeden: <la despedida>.
+1-3 S El autobús de la frontera sale a las seis. | V || Tavla sier det: <6:00 Frontera>.
+2-4 S La niña del banco tiene un libro en las manos. | F || Det er en bamse: <un osito de peluche>.
+2-4 S El primer autobús va a la costa. | F || Først går bussen til grensa. Bussen til kysten går sist: <7:15>.
+3-5 S El chico que abraza a la mujer mayor lleva mochila. | V || Ryggsekken viser at det er han som skal reise.
+1-3 G Bussen til hovedstaden går tjue over seks. | El autobús de la capital sale [a|en|de] las seis y veinte. || Klokkeslett: <a las seis>.
+2-4 G Det sitter noen på benken. | En el banco hay [alguien|nadie|algo] sentado. || <Alguien> = noen (et menneske), <algo> = noe.
+3-5 G De klemmer hverandre før han går på bussen. | Se abrazan antes de que él [suba|sube|subirá] al autobús. || <Antes de que> gir alltid konjunktiv.
+4-5 G Hadde han funnet arbeid her, ville han ha blitt. | Si [hubiera|habría|ha] encontrado trabajo aquí, se habría quedado. || Noe som ikke skjedde: <si> + <hubiera> + partisipp.
+3-5 O De venter på bussen på benken. | [Esperan/Están esperando] [el/al] autobús [en el banco/sentados en el banco/sentadas en el banco]. = En el banco [esperan/están esperando] [el/al] autobús. = [Esperan/Están esperando] en el banco [el/al] autobús. | para || <Esperar> trenger ikke noe ord for «på».
+4-5 O Hun håper at han ringer henne hver uke. | (Ella) espera que (él) [la/le] llame [cada semana/todas las semanas]. = (Ella) espera que [cada semana/todas las semanas] (él) [la/le] llame. | llama/a || <Esperar que> gir konjunktiv: <llame>.
+4-5 O Jeg visste ikke at du skulle reise i dag. | (Yo) no sabía que (tú) [te ibas/te marchabas/te ibas a ir/ibas a irte/te ibas a marchar/ibas a marcharte/salías/viajabas/ibas a viajar/te irías/te marcharías/viajarías] hoy. = (Yo) no sabía que hoy [te ibas/te marchabas/salías/viajabas]. | vas/sabe || Planen sett fra fortiden: <te ibas>.`);
 ferd({ id: "es12-migracion", kap: "Samfunn og aktuelle saker", navn: "Migrasjon", ikon: "🧳", om: "Å flytte, flykte, komme fram og kanskje reise tilbake. Fortellinger fra mange sider.",
   forklar: () => [
     { t: "De spansktalende landene har både sendt ut og tatt imot mennesker. Én av fem innbyggere i Spania var født i et annet land i 2026. For hundre år siden reiste spanjolene selv.", f: F.tidslinje([[1900, "Spanjoler til Argentina og Cuba"], [1939, "Eksil etter borgerkrigen"], [1965, "Arbeid i Tyskland"], [2012, "Unge ut i krisen"], [2026, "10 mill. født ute"]]) },
     { t: "Velg ordet med omtanke. De betyr ikke det samme:", f: tab([["Spansk", "Hvem"], ["<la persona migrante>", "alle som flytter"], ["<el emigrante>", "sett fra landet de drar fra"], ["<el inmigrante>", "sett fra landet de kommer til"], ["<el refugiado>", "på flukt, har rett til vern"], ["<el exiliado>", "kan ikke reise tilbake, av politiske grunner"]]) },
+    { t: "Ordet <migración> rommer millioner av slike morgener. Den som reiser, heter ikke bare <migrante>, men også sønn, nabo eller kollega. På spansk sier man <despedirse de>, ta farvel med, og <volver a verse>, se hverandre igjen.", f: F.bilde("es-estacion", { navn: true }) },
     { t: "En migrasjonshistorie trenger flere fortider: hvordan det var (<vivía>), hva som skjedde (<me fui>), og hva som hadde skjedd før (<había perdido>).", f: linjer([[["Vivía", "bla", "slik var det"], "en Maracaibo,"], ["pero", ["había perdido", "lilla", "skjedd før"], "el trabajo"], ["y", ["me fui", "rod", "hendelsen"], "a Bogotá."]]) },
     { t: "Det som kunne ha vært annerledes, sier du slik: <Si me hubiera quedado, no te habría conocido.> Hvis jeg hadde blitt, ville jeg ikke ha truffet deg." },
     { t: "Når dere diskuterer: Vis først at du har forstått, og kom så med ditt.", f: bokser([["<Entiendo lo que dices, pero …>", "Jeg skjønner hva du mener, men …", "bla"], ["<Depende de …>", "Det kommer an på …", "gronn"], ["<¿Tienes datos?>", "Har du tall på det?", "oransje"]]) }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BMI, grader([
     [MIO.par(4), MIO.b, forst(MIS, 0, 12), B.fyll(MIB), les(MIT)],
     [MIO.par(5), MIO.a, forst(MIS, 2, 18), B.fyll(MIB), MIV.bygg, replikk(MIR), les(MIT)],
     [MID.par(4), av(MIS), av(MIS), B.velg(MIB), MIV.bygg, replikk(MIR), les(MIT)],
     [MID.b, av(MIS), B.rett(MIB), B.bygg(MIB), MIV.skriv, replikk(MIR), les(MIT)],
-    [MID.a, av(MIS), B.rett(MIB), B.flere(MIB), MIV.skriv, MIV.skriv, les(MIT)]]) });
+    [MID.a, av(MIS), B.rett(MIB), B.flere(MIB), MIV.skriv, MIV.skriv, les(MIT)]])) });
 
 /* ==================== Samfunn: likestilling ====================
    Stemmerett: Ecuador 1929, Uruguay 1932, Spania 1931 (brukt første gang i november 1933), Paraguay 1961. Likekjønnet ekteskap: Spania 2005, Argentina 2010, Uruguay 2013, Colombia 2016, Chile 2021 (loven), Cuba 2022.
@@ -828,20 +855,50 @@ Amina: …
 Papá: ¿Para qué traés esa bolsa vieja?
 Thiago: …
 = Para no comprar otra. Todavía sirve. | La bolsa de Buenos Aires abre a las once. | Porque soy viejo, papá. || <Servir> = duge, kunne brukes.`);
+const BKL = [bildeopp("es-bosque", `1-2 X arbol | Un guacamayo se ha posado en una de sus ramas. | En ara har satt seg på en av greinene. || Treet: <el árbol>. <La rama> = greina.
+1-3 X canoa | Dos personas viajan en ella y una rema. | To personer reiser i den, og én av dem ror. || Kanoen: <la canoa>.
+2-4 X casa | Tiene el suelo alto por si sube el agua. | Den har høyt gulv i tilfelle vannet stiger. || Huset: <la casa>. Det står på påler.
+2-4 X tala | Donde antes había árboles, ahora solo quedan troncos. | Der det før sto trær, er det nå bare stammer igjen. || Hogsten: <la tala>.
+3-5 X rio | Sirve de carretera, de despensa y de lavadora. | Den er vei, matbod og vaskemaskin på én gang. || Elva: <el río>. <Servir de> = gjøre nytte som.
+4-5 X tala | Si nadie la detiene, llegará hasta la orilla. | Hvis ingen stanser den, når den helt ned til elvebredden. || Hogsten: <la tala>.
+1-3 S Hay una máquina en una zona sin árboles. | V || Gravemaskinen står i bakgrunnen, mellom stubbene: <una excavadora>.
+2-4 S La canoa tiene motor. | F || De ror med en åre: <un remo>.
+3-5 S La zona talada está más cerca que la casa. | F || Den ligger i bakgrunnen: <al fondo>.
+1-3 G De reiser med kano. | Viajan [en|con|por] canoa. || Framkomstmiddel: <en>. <En tren, en barco, en canoa>.
+2-4 G Trærne er blitt hogd. | Los árboles han sido [talados|talado|taladas]. || Etter <ser> retter partisippet seg etter <los árboles>.
+3-5 G Hogsten må stanses før skogen forsvinner. | Hay que parar la tala antes de que [desaparezca|desaparece|desaparecerá] el bosque. || <Antes de que> gir alltid konjunktiv.
+3-5 O Huset står ved siden av elva. | La casa está [al lado del/junto al] río. = [Al lado del/Junto al] río está la casa. | es/de || <De> + <el> blir <del>.
+4-5 O Mange familier lever av elva. | Muchas familias viven del río. | desde/muchos || <Vivir de> = leve av.
+4-5 O Hvis de fortsetter å hogge, forsvinner skogen. | Si [siguen/continúan] talando, [desaparecerá el bosque/el bosque desaparecerá/va a desaparecer el bosque/el bosque va a desaparecer/desaparece el bosque/el bosque desaparece]. = [Desaparecerá el bosque/El bosque desaparecerá/El bosque va a desaparecer] si [siguen/continúan] talando. | sigan/talar || <Seguir> + <-ando>. Etter <si> om framtiden står <presente>, aldri konjunktiv.`), bildeopp("es-manifestacion", `1-2 X altavoz | Con esto, una sola voz se oye desde muy lejos. | Med denne høres én enkelt stemme langt unna. || Megafonen: <el megáfono>.
+1-3 X pancarta | La llevan entre varios y tiene un mensaje escrito. | Flere bærer det sammen, og det står et budskap på det. || Banneret: <la pancarta>.
+2-4 X calle | Hoy está cortada: los coches tienen que dar un rodeo. | I dag er den stengt: Bilene må ta en omvei. || Gata: <la calle>.
+2-4 X gente | Ha venido de todos los barrios y no piensa callarse. | De har kommet fra alle bydelene og har ikke tenkt å tie. || Folk: <la gente>. Ordet er entall på spansk, derfor <ha venido>.
+4-5 X pancarta | Resume la reivindicación en tres palabras. | Det sammenfatter kravet i tre ord. || Banneret: <la pancarta>, med <AGUA PARA TODOS>.
+1-3 S La manifestación es dentro de un edificio. | F || De går i gata, mellom husene: <en la calle>.
+2-4 S En los carteles pequeños hay dibujos, no palabras. | V || Dråpe, hånd, kran, jordklode og blad. Bare banneret har tekst.
+3-5 S La persona del megáfono sujeta también la pancarta. | F || Hun eller han går ved siden av. <Sujetar> = holde fast.
+1-3 G Folk demonstrerer i gata. | La gente [se manifiesta|se manifiestan|manifestarse] en la calle. || <La gente> er entall: <se manifiesta>.
+2-4 G De demonstrerer for retten til vann. | Se manifiestan [por|desde|hasta] el derecho al agua. || Det man kjemper for: <por>.
+3-5 G De krever at kommunen reparerer rørene. | Exigen que el Ayuntamiento [arregle|arregla|arreglará] las tuberías. || <Exigir que> gir konjunktiv.
+3-5 O Uten vann er det ikke noe liv. | Sin agua no hay vida. = No hay vida sin agua. | está || Om noe finnes eller ikke: <hay>.
+4-5 O På banneret står det at vannet er for alle. | En la pancarta [pone/dice/se lee/está escrito] que el agua es para todos. = La pancarta dice que el agua es para todos. | está/por || «Det står» heter <pone> i Spania og <dice> overalt.
+4-5 O De krever at alle skal ha vann. | (Ellos) [exigen/piden/reclaman/demandan] que [todos tengan/todo el mundo tenga/todas las personas tengan] agua. = (Ellos) [exigen/piden/reclaman/demandan] que [tengan agua todos/haya agua para todos]. | tienen || Krav gir konjunktiv: <tengan>.`)];
 ferd({ id: "es12-clima", kap: "Samfunn og aktuelle saker", navn: "Klima og natur", ikon: "🌎", om: "Vann, regnskog, energi og isbreer som blir borte. Hvem bestemmer, og hvem betaler?",
   forklar: () => [
     { t: "Klima er ikke det samme overalt. I Spania handler det om tørke og varme, i Andes om is, i Amazonas om skog og olje.", f: spalter([["España", "oransje", ["la sequía", "el incendio", "la ola de calor"]], ["los Andes", "bla", ["el glaciar", "el deshielo", "la acequia"]], ["la Amazonia", "gronn", ["la selva", "talar", "el petróleo"]]]) },
     { t: "Et eksempel: Vannet i fjellene over Bogotá. Når det regner lite, stenges kranene i byen.", f: F.flyt(["Lite regn (El Niño)", "Myrene i fjellet tørker", "Magasinene tømmes", "Vannet stenges etter tur"]) },
+    { t: "I regnskogen er elva vei, kjøkken og skole på samme tid. Legg merke til røyken og stubbene i bakgrunnen. Når skogen hogges, fordamper det mindre vann, og da regner det mindre også langt unna.", f: F.bilde("es-bosque", { navn: true }) },
     { t: "Du trenger å kunne si hva som er årsak og følge.", f: bokser([["<porque llueve menos> · <debido a la sequía>", "fordi det regner mindre · på grunn av tørken", "bla"], ["<por eso> · <así que> · <como consecuencia>", "derfor · så · som følge av det", "oransje"], ["<sin embargo>", "likevel", "lilla"]]) },
     { t: "Krav og tvil gir konjunktiv: <Es urgente que ahorremos agua. Dudo que sea suficiente.>", f: linjer([["Es urgente", "que", ["ahorremos", "lilla", "krav"]], ["Dudo", "que", ["cumplan", "lilla", "tvil"]], ["Sé", "que", ["cumplen", "gronn", "sikkert"]]]) },
+    { t: "Et krav kan være kort. <Agua para todos> har ikke noe verb, og alle forstår det likevel. Skal du skrive det helt ut, trenger du konjunktiv: <Exigimos que haya agua para todos.> Demonstrasjonen er oppdiktet.", f: F.bilde("es-manifestacion", { navn: true }) },
     { t: "Og når det er for sent: <Si no hubieran talado el bosque, el agua no habría llegado al pueblo.> Hvis de ikke hadde hogd skogen, ville ikke vannet ha nådd landsbyen." }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BKL, grader([
     [KLO.par(4), KLO.b, forst(KLS, 0, 9), B.fyll(KLB), les(KLT)],
     [KLO.par(5), KLO.a, forst(KLS, 2, 16), B.fyll(KLB), KLV.bygg, replikk(KLR), les(KLT)],
     [KLD.par(4), av(KLS), av(KLS), B.velg(KLB), KLV.bygg, replikk(KLR), les(KLT)],
     [KLD.b, av(KLS), B.rett(KLB), B.bygg(KLB), KLV.skriv, replikk(KLR), les(KLT)],
-    [KLD.a, av(KLS), B.rett(KLB), B.flere(KLB), KLV.skriv, KLV.skriv, les(KLT)]]) });
+    [KLD.a, av(KLS), B.rett(KLB), B.flere(KLB), KLV.skriv, KLV.skriv, les(KLT)]])) });
 
 /* ==================== Samfunn: arbeidsliv ====================
    Arbeidsledighet i Spania: 25,4 % av dem mellom 16 og 24 år i 3. kvartal 2025 (INE, EPA). Minstelønn 2026: 1221 euro i måneden, 14 ganger i året (BOE). Uformelt arbeid i Latin-Amerika: 47 % i 2025 (OIT).
@@ -1043,20 +1100,37 @@ Encargada: …
 Nicolás: Me bajaron el puntaje por llegar tarde, pero había un árbol caído.
 Soporte: …
 = Entiendo. ¿Tiene una foto para poder revisarlo? | Los árboles dan oxígeno a la ciudad. | Felicitaciones, usted llegó muy temprano. || Her er det endelig et menneske som svarer: ber om dokumentasjon og lover å se på det.`);
+const BTR = bildeopp("es-entrevista", `1-2 X curriculum | Aquí pone dónde has estudiado y dónde has trabajado. | Her står det hvor du har studert og jobbet. || CV-en: <el currículum>.
+1-3 X mesa | Encima hay un café, un vaso de agua y varios papeles. | Oppå står det en kaffe og et glass vann, og der ligger flere papirer. || Bordet: <la mesa>.
+2-4 X entrevistadora | Ya ha leído la solicitud y ahora quiere saber más. | Hun har alt lest søknaden og vil nå vite mer. || Den som intervjuer: <la entrevistadora>.
+2-4 X candidato | Se ha puesto corbata porque quiere causar buena impresión. | Han har tatt på slips fordi han vil gjøre et godt inntrykk. || Søkeren: <el candidato>.
+3-5 X candidato | Al final de la charla le dirán: «Ya le llamaremos». | Når praten er over, får han høre: «Vi ringer deg.» || Det er søkeren som må vente på svar: <el candidato>.
+3-5 X curriculum | Conviene que ocupe una sola página y que no contenga mentiras. | Det bør være på bare én side og ikke inneholde løgner. || CV-en: <el currículum>. <Conviene que> gir konjunktiv.
+1-3 S La entrevista es por la noche. | F || Klokka er ti, og det er lyst ute: <las diez de la mañana>.
+2-4 S El currículum lleva una foto. | V || <Llevar> betyr også «ha på» eller «ha med». Et bilde er vanligere i Spania enn i Norge, men ikke noe krav.
+3-5 S La entrevistadora está cruzada de brazos. | F || Hun holder en hånd fram mens hun snakker. <Cruzada de brazos> = med armene i kors.
+1-3 G De sitter ved bordet. | Están sentados [a|con|de] la mesa. || <Sentarse a la mesa> = sette seg til bords.
+2-4 G Hun spør hvorfor han vil jobbe der. | Le pregunta [por qué|porque|para que] quiere trabajar allí. || <Por qué> i to ord og med aksent er «hvorfor», også midt i en setning. <Porque> = fordi.
+3-5 G De leter etter noen som kan jobbe i helgene. | Buscan a alguien que [pueda|puede|poder] trabajar los fines de semana. || De vet ikke om personen finnes: konjunktiv.
+4-5 G Hun ba ham fortelle om seg selv. | Le pidió que [hablara|hablaba|hablar] de sí mismo. || <Pedir que> gir konjunktiv, og <pidió> er fortid: <hablara> (eller <hablase>).
+3-5 O Søkeren har med seg CV-en sin. | El candidato [ha traído/trae/lleva/lleva consigo] [su/el] [currículum/CV]. = El candidato lleva [su/el] [currículum/CV] consigo. | suyo || Foran substantivet brukes kortformen <su>.
+4-5 O Hun vil at han skal fortelle om erfaringen sin. | (Ella) quiere que (él) [hable de/hable sobre/le hable de/le hable sobre/cuente/le cuente] su experiencia. | habla/hablar || <Querer que> + konjunktiv: <hable>.
+4-5 O Intervjueren spør om han snakker engelsk. | La entrevistadora (le) pregunta si (él) [habla/sabe] inglés. = La entrevistadora (le) está preguntando si (él) [habla/sabe] inglés. | hable/es || «Om» i et indirekte spørsmål er <si>, og verbet står i vanlig form.`);
 ferd({ id: "es12-trabajo", kap: "Samfunn og aktuelle saker", navn: "Arbeid og søknader", ikon: "💼", om: "Annonser, søknader og intervjuer på spansk, og hvordan det er å være ung og trenge jobb.",
   forklar: () => [
     { t: "Ordene for jobb varierer. I Spania er man <en paro> når man er arbeidsledig, i Latin-Amerika <sin trabajo> eller <desempleado>. I Argentina heter jobb <laburo> på gata.", f: tab([["Spania", "Latin-Amerika", "Norsk"], ["<el paro>", "<el desempleo>", "arbeidsledigheten"], ["<el camarero>", "<el mesero>, <el mozo>", "servitøren"], ["<el móvil>", "<el celular>", "mobilen"]]) },
     { t: "En søknad har fast form. Hold deg til <usted> hele veien.", f: bokser([["<Estimada señora Montes:>", "Hilsen med kolon", "bla"], ["<Me dirijo a usted para solicitar …>", "Hva du vil", "gronn"], ["<He trabajado en … · Llevo … años …>", "Hva du kan", "oransje"], ["<Quedo a la espera de su respuesta.>", "Avslutning", "lilla"], ["<Un cordial saludo,>", "Vennlig hilsen", "bla"]]) },
     { t: "Når firmaet leter etter en de ikke kjenner, står verbet i konjunktiv. Når personen finnes, står det i vanlig form.", f: linjer([["Buscamos a alguien", "que", ["sepa", "lilla", "ukjent"], "noruego."], ["Tenemos a alguien", "que", ["sabe", "gronn", "finnes"], "noruego."]]) },
     { t: "På intervju er <me gustaría> og <podría> bedre enn <quiero> og <puedo>. Det er ikke usikkert, bare høflig.", f: feilrett([["Quiero el trabajo. ¿Cuánto pagas?", "Me gustaría trabajar aquí. ¿Me podría decir cuál es el salario?"]]) },
+    { t: "Han har gjort tre ting riktig før noen har sagt et ord: Han er presis, CV-en får plass på én side, og han har hendene på bordet. Spør alltid om noe selv til slutt: <¿Cómo es un día normal aquí?>", f: F.bilde("es-entrevista", { navn: true }) },
     { t: "Har du ikke erfaring, si det, og si hva du har gjort i stedet: <No he trabajado en un hotel, pero llevo dos años cuidando niños.>" }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BTR, grader([
     [TRO.par(4), TRO.b, forst(TRS, 0, 11), B.fyll(TRB), les(TRT)],
     [TRO.par(5), TRO.a, forst(TRS, 2, 16), B.fyll(TRB), TRV.bygg, replikk(TRR), les(TRT)],
     [TRD.par(4), av(TRS), av(TRS), B.velg(TRB), TRV.bygg, replikk(TRR), les(TRT)],
     [TRD.b, av(TRS), B.rett(TRB), B.bygg(TRB), TRV.skriv, replikk(TRR), les(TRT)],
-    [TRD.a, av(TRS), B.rett(TRB), B.flere(TRB), TRV.skriv, TRV.skriv, les(TRT)]]) });
+    [TRD.a, av(TRS), B.rett(TRB), B.flere(TRB), TRV.skriv, TRV.skriv, les(TRT)]])) });
 
 /* ==================== Samfunn: økonomi og handel ====================
    Litium (kjente ressurser, millioner tonn): Argentina 28, Bolivia 23, Chile 13, verden ca. 150. Kobber 2025: Chile 5,3 av 23 millioner tonn (USGS, Mineral Commodity Summaries 2026).
@@ -1255,18 +1329,52 @@ Lucía: …
 Amina: ¿Por qué un país con tanto cobre tiene tanta desigualdad?
 Economista: …
 = No hay una sola causa. Empecemos por quién es dueño de las minas. | Porque el cobre es de color naranja. | La igualdad se escribe con ge y con u. || Et godt svar skiller mellom flere årsaker.`);
+const BEC = [bildeopp("es-salar", `1-2 X flamencos | Son rosas y buscan comida en el agua. | De er rosa og leter etter mat i vannet. || Flamingoene: <los flamencos>.
+1-3 X piscinas | Aquí dejan el agua al sol durante meses. | Her lar de vannet stå i sola i månedsvis. || Bassengene: <las piscinas>. Når vannet fordamper, blir litiumet igjen.
+2-4 X camion | Va muy cargado y levanta polvo al pasar. | Den er tungt lastet og virvler opp støv når den kjører forbi. || Lastebilen: <el camión>.
+2-4 X salar | Parece nieve, pero es sal, y debajo hay una mezcla con litio. | Det ser ut som snø, men er salt, og under ligger det en blanding med litium. || Saltsletta: <el salar>.
+3-5 X volcan | Está al fondo y no forma parte del negocio. | Den ligger i bakgrunnen og er ikke en del av forretningen. || Vulkanen: <el volcán>.
+3-5 X flamencos | Si se seca la laguna, tendrán que irse a otro sitio. | Hvis lagunen tørker inn, må de dra et annet sted. || Flamingoene: <los flamencos>.
+1-3 S El volcán tiene nieve en la cima. | V || <La cima> = toppen.
+2-4 S El camión va vacío. | F || Lasteplanet er fullt av salt: <va lleno>.
+2-4 S El agua de las piscinas es toda del mismo color. | F || Fargen går fra blått til gult. Den skifter etter hvert som vannet fordamper.
+3-5 S En la imagen, la industria y los animales comparten el mismo espacio. | V || Fuglene står rett ved siden av lastebilen og bassengene. Det er nettopp det striden handler om.
+1-3 G Flamingoene står i vannet. | Los flamencos [están|son|hay] en el agua. || Hvor noen er: <estar>.
+2-4 G Litiumet hentes ut av saltlaken. | El litio [se extrae|se extraen|extraen] de la salmuera. || <Se> + verb i samme tall som tingen: <el litio se extrae>.
+3-5 G Det trengs mye sol for at vannet skal fordampe. | Hace falta mucho sol para que el agua se [evapore|evapora|evaporará]. || <Para que> gir alltid konjunktiv.
+3-5 O Lastebilen er full av salt. | El camión [está/va] [lleno/cargado] de sal. | es/con || Tilstand: <estar lleno de>.
+4-5 O Uten vann har ikke flamingoene noe å spise. | Sin agua los flamencos no tienen [nada que comer/qué comer/nada para comer/comida]. = Los flamencos no tienen [nada que comer/qué comer/nada para comer/comida] sin agua. = Sin agua no tienen los flamencos nada que comer. | algo/hay || Etter <no> heter det <nada>, ikke <algo>.
+4-5 O Litium gir jobber, men det bruker mye vann. | El litio [da/crea/genera] [trabajo/empleo/empleos/puestos de trabajo], pero [gasta/consume/usa/utiliza/necesita] mucha agua. | mucho/sino || <Agua> er hunkjønn: <mucha agua>, selv om det heter <el agua>.`), bildeopp("es-cafetal", `1-2 X cosecha | Los frutos rojos se recogen a mano. | De røde bærene plukkes for hånd. || Innhøstingen: <la cosecha>.
+1-3 X secado | Los granos están al sol y un hombre los mueve. | Bønnene ligger i sola, og en mann rører på dem. || Tørkingen: <el secado>.
+2-4 X barco | Así cruza el café el océano, todavía sin tostar. | Slik krysser kaffen havet, fortsatt ubrent. || Skipet: <el barco>. Det meste av kaffen brennes først i landet der den skal drikkes.
+2-4 X taza | En esta última etapa, el mismo café vale mucho más que en la finca. | I dette siste leddet er den samme kaffen verdt mye mer enn på gården. || Koppen: <la taza>.
+3-5 X cosecha | De las cuatro etapas, es la que necesita más manos. | Av de fire leddene er det dette som krever flest hender. || Innhøstingen: <la cosecha>. Bærene modner ikke samtidig, så de må plukkes i flere runder.
+3-5 X barco | De esta etapa viven los puertos y las navieras. | Det er dette leddet havnene og rederiene lever av. || Skipet: <el barco>.
+1-3 S La mujer recoge el café con una máquina. | F || Hun plukker for hånd og legger bærene i en kurv: <una cesta>.
+2-4 S Primero se seca el café y después se recoge. | F || Det er omvendt: først <la cosecha>, så <el secado>.
+2-4 S El café viaja en contenedores. | V || De fargede kassene på skipet er <contenedores>.
+3-5 S La persona que cultiva el café y la que se lo bebe están en lugares distintos. | V || Havet mellom rute to og fire sier det. Derfor møtes de to nesten aldri.
+1-3 G Kaffen tørker i sola. | El café se seca [al|del|sobre el] sol. || <Al sol> = i sola.
+2-4 G Når kaffen er tørr, sendes den med skip. | Cuando el café está [seco|secando|secar], se envía en barco. || Tilstand: <estar> + adjektiv.
+3-5 G Koppen er dyr, men bonden tjener lite. | La taza es cara, pero el campesino gana [poco|pocos|pequeño]. || <Poco> står til verbet og bøyes ikke. <Pequeño> = liten.
+4-5 G Hvis prisen var høyere, ville familiene tjent mer. | Si el precio [fuera|sería|sea] más alto, las familias ganarían más. || Tenkt situasjon: <si> + <fuera>, og så <ganarían>.
+3-5 O Kaffen plukkes for hånd. | El café se [recoge/cosecha/recolecta] a mano. = Se [recoge/cosecha/recolecta] el café a mano. = [Recogen/Cosechan/Recolectan] el café a mano. | por || Det heter <a mano>.
+4-5 O De som dyrker kaffen, tjener lite. | [Los/Las/Las personas] que [cultivan/producen] (el) café ganan poco (dinero). = Quienes [cultivan/producen] (el) café ganan poco (dinero). = [Quien/El que/La gente que] [cultiva/produce] (el) café gana poco (dinero). | pocos/quien || <Los que> = de som.
+4-5 O Hva ville skje hvis ingen plukket kaffen? | ¿Qué [pasaría/ocurriría/sucedería] si nadie [recogiera/recogiese/cosechara/cosechase/recolectara/recolectase] el café? | recoge/pasará || <Si> + <imperfecto de subjuntivo>, og så <condicional>.`)];
 ferd({ id: "es12-economia", kap: "Samfunn og aktuelle saker", navn: "Økonomi og handel", ikon: "☕", om: "Kaffe, kobber, litium og turister. Hvem tjener, og hvem betaler?",
   forklar: () => [
     { t: "Flere land i Latin-Amerika lever av å selge råvarer: kobber fra Chile, olje fra Colombia og Ecuador, kaffe, soya og nå litium. Når prisen i verden faller, merkes det med en gang hjemme.", f: F.flyt(["Prisen på kobber faller", "Staten får mindre penger", "Mindre til skole og sykehus"]) },
     { t: "Litium finnes i saltslettene der tre land møtes. Å ha mye er ikke det samme som å produsere mye.", f: F.soyler([["Argentina", 28], ["Bolivia", 23], ["Chile", 13]], { enhet: "millioner tonn (USGS 2026)" }) },
+    { t: "Slik hentes litium ut av en saltslette: Saltlaken pumpes opp i bassenger og får stå i sola i over et år. Det er billig, men vannet forsvinner ut i lufta. Derfor spør folk som bor der: <¿Quién gana y quién pierde?>", f: F.bilde("es-salar", { navn: true }) },
     { t: "Når det ikke er viktig hvem som gjør noe, bruker du <se>. Verbet retter seg etter tingen.", f: linjer([[["Se cultiva", "bla", "én ting"], "el café."], [["Se exportan", "oransje", "flere ting"], "los sacos."]]) },
+    { t: "Følg en vare, og du ser hvem som får pengene. Her kan du øve på <se>: <Se recoge, se seca, se envía y se bebe.> Mesteparten av prisen på koppen kommer til etter at kaffen har forlatt gården.", f: F.bilde("es-cafetal", { navn: true }) },
     { t: "Slik snakker du om tall som endrer seg:", f: tab([["Spansk", "Norsk"], ["<subir · bajar>", "gå opp · gå ned"], ["<el doble que antes>", "dobbelt så mye som før"], ["<un tercio de>", "en tredel av"], ["<cada vez más caro>", "stadig dyrere"], ["<cuanto más …, menos …>", "jo mer …, desto mindre …"]]) },
     { t: "De fleste sakene har to sider. <Por un lado, el turismo da trabajo. Por otro, sube los alquileres.> Turisme gir jobber, og den gjør det dyrere å bo." }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BEC, grader([
     [ECO.par(4), ECO.b, forst(ECS, 0, 10), B.fyll(ECB), les(ECT)],
     [ECO.par(5), ECO.a, forst(ECS, 2, 16), B.fyll(ECB), ECV.bygg, replikk(ECR), les(ECT)],
     [ECD.par(4), av(ECS), av(ECS), B.velg(ECB), ECV.bygg, replikk(ECR), les(ECT)],
     [ECD.b, av(ECS), B.rett(ECB), B.bygg(ECB), ECV.skriv, replikk(ECR), les(ECT)],
-    [ECD.a, av(ECS), B.rett(ECB), B.flere(ECB), ECV.skriv, ECV.skriv, les(ECT)]]) });
+    [ECD.a, av(ECS), B.rett(ECB), B.flere(ECB), ECV.skriv, ECV.skriv, les(ECT)]])) });
 }

@@ -122,7 +122,7 @@ const ordhjelp = h => h ? `<p class="ordhj" lang="nb" style="font-size:15px;line
 const velgSp = (r, q, n, k = 4) => { const b = Math.min(q.length, k + 1), s = Math.round((n - 1) / 4 * (q.length - b)), i = r.trekk(Array.from({ length: b }, (_, j) => s + j), Math.min(k, b)); return q.filter((_, j) => i.includes(j)); };
 const medArk = l => (r, n) => { const x = r.av(l), q = lesSp(velgSp(r, x.q, n, 1)[0], true); return { ...q, fig: `<div style="width:100%;max-width:640px">${ordhjelp(x.hjelp) || ""}${F.ark(x.x.split(/\n\s*\n/).map(p => p.split("\n").map(z => z ? `{es:${z}}` : "").join("\n")).join("\n\n"), { tittel: `{es:${x.tittel}}` })}</div>` }; };
 const leseopp = (l, ekstra, vb = 5) => (n, r) => { if (ekstra && r.sjanse(.25)) return r.av([].concat(ekstra))(r, n); const k = Math.round((n - 1) / 4 * (l.length - vb)), x = r.av(l.slice(k, k + vb)); return { passasje: { tittel: x.tittel, tekst: x.x, fig: (x.tab.length ? `<style>.sptab *{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important}</style><div class="sptab">${F.tabell(x.tab.map((q, i) => q.map(y => `{es:${i ? y : `**${y}**`}}`)))}</div>` : "") + (ordhjelp(x.hjelp) || "") || undefined, ...ES }, deler: velgSp(r, x.q, n).map(q => lesSp(q, true)) }; };
-const lesing = (o, l, ekstra, vb) => ferd({ lang: true, ...o, oppgave: leseopp(l, ekstra, vb) });
+const lesing = (o, l, ekstra, vb, bilde) => ferd({ lang: true, ...o, oppgave: medBilde(bilde, leseopp(l, ekstra, vb), .3) });
 // En tekst med tre spørsmål inne mellom de andre oppgavene. Tekstene går fra lett til vanskelig
 const les = (l, k = 3, min = 5) => (r, n) => { const x = r.av(vindu(l, n, min, .6)); return { passasje: { tittel: x.tittel, tekst: x.x, fig: (x.tab.length ? `<style>.sptab *{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important}</style><div class="sptab">${F.tabell(x.tab.map((q, i) => q.map(y => `{es:${i ? y : `**${y}**`}}`)))}</div>` : "") + (ordhjelp(x.hjelp) || "") || undefined, ...ES }, deler: velgSp(r, x.q, n, k).map(q => lesSp(q, true)) }; };
 /* ---------- Lytting ----------  «det som sies | spørsmål | riktig | feil | feil || forklaring» */
@@ -165,6 +165,15 @@ const tidslinje = (l, { naa = 80, d = .3, lapp = "ahora" } = {}) => F.svg(440, 1
 const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
 // Glosetrening blandet med egne oppgaver: andel er hvor ofte de egne kommer
 const glose = (G, egne, andel = .4) => { const g = grader(egne); return (n, r) => r.sjanse(andel) ? g(n, r) : F.es.gloser(G, n, r); };
+
+/* ---------- Oppgaver til en tegning ----------  «1-3 X …»: grad 1 til 3, og så slaget. Tegningen vises uten navn.
+   X delen | setningen | på norsk || hvorfor     S påstand | V eller F || hvorfor     G norsk | setning med [riktig|feil|feil] || regel     O norsk | spansk (som i obank) | ekstra brikker || regel (bygges på grad 3 og 4, skrives på grad 5) */
+const bildeopp = (bilde, tekst) => { const l = L(tekst).map(x => { const m = /^(\d)-(\d) ([XSGO]) (.+)$/.exec(x), [a, h] = m ? del(m[4], "||") : [], d = a ? del(a) : []; if (!h || d.length < 2) throw new Error("Bildeoppgave: " + x); return { fra: +m[1], til: +m[2], k: m[3], d, h, o: m[3] === "O" && OV(obank(m[4])) }; });
+  return (r, n) => { const x = r.av(l.filter(y => y.fra <= n && n <= y.til)), [a, b, c] = x.d; if (x.k === "X") return { type: "trykk", bilde, svar: a, sp: `Les, og trykk på det som passer.\n\n<${b}>`, losning: [{ t: `<${b}> (${c})` }, { t: x.h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." };
+    const fig = F.bilde(bilde); if (x.k === "S") return { type: "valg", sp: `<¿Verdadero o falso?>\n\n<${a}>`, valg: TF.slice(0, 2), svar: b === "V" ? TF[0] : TF[1], losning: x.h, ...ES, fig, hint: "Finn det setningen handler om, i bildet." };
+    return x.k === "G" ? FY(`${sp("fyll", n)} «${a}»`, b, [{ t: `<${hel(b)}> (${a})` }, { t: x.h }], { fig, hint: hj("fyll", n, "Se på bildet, og les den norske setningen en gang til.") }) : { ...x.o[n > 4 ? "skriv" : "bygg"](r, n), fig }; }; };
+// Omtrent hver femte oppgave handler om en tegning
+const medBilde = (b, g, p = .2) => b ? (n, r) => r.sjanse(p) ? r.av([].concat(b))(r, n) : g(n, r) : g;
 
 /* ==================== Samfunn: urfolk ====================
    Rundt 58 millioner i over 800 folk, omtrent 10 % av innbyggerne (CEPAL, 2018/2020). ILO-konvensjon 169 fra 1989, Norge ratifiserte som første land i 1990. Bolivia: grunnloven fra 2009 har 36 offisielle urfolksspråk i tillegg til spansk.
@@ -570,14 +579,31 @@ M Trykk på setningen der journalisten **dømmer** i stedet for å fortelle. | E
 R Ordena las partes de una noticia clásica. | el titular / la entrada, con lo más importante / los detalles y las citas / los antecedentes || Det viktigste først. Da kan man slutte å lese når som helst og likevel ha fått med seg saken.
 S Una carta al director expresa la opinión del periódico. | F || Den gir leserens mening. Avisens egen mening står på lederplass: <el editorial>.
 V «La subida se modera.» ¿Qué pasa con los precios? | Siguen subiendo, pero más despacio. | Han empezado a bajar. | No se mueven. | Suben más deprisa. || Mange tror at prisene går ned. Det er bare farten som går ned.`);
+const BNO = bildeopp("es-portada", `1-2 X entradilla | Amplía el titular con los datos principales. | Den utdyper overskriften med de viktigste opplysningene. || Ingressen: <la entradilla>.
+1-3 X pie | Sin este texto, no sabríamos dónde se hizo la imagen. | Uten denne teksten ville vi ikke visst hvor bildet ble tatt. || Bildeteksten: <el pie de foto>.
+2-4 X columna | Aquí se permite decir «yo creo»: es el lugar de las opiniones. | Her er det lov å si «jeg mener»: Det er plassen for meninger. || Spalten: <la columna>.
+2-4 X foto | Da una imagen positiva: todos los que salen están celebrando algo. | Det gir et positivt inntrykk: Alle som er med, feirer noe. || Bildet: <la foto>. Valget av bilde er også vinkling.
+3-5 X titular | Con el verbo «salvar», el periódico ya toma partido. | Med verbet «salvar» tar avisa allerede parti. || Overskriften: <el titular>. <No se venderá la biblioteca> ville vært mer nøytralt.
+3-5 X cabecera | Si no conoces este nombre, averigua quién está detrás antes de fiarte. | Kjenner du ikke dette navnet, så finn ut hvem som står bak, før du stoler på det. || Avishodet: <la cabecera>.
+1-3 S Según la entradilla, el edificio se venderá pronto. | F || <El Ayuntamiento anuncia que no venderá el edificio.>
+2-4 S El edificio tiene más de cien años. | V || Det er fra 1911: <construido en 1911>.
+3-5 S La entradilla recoge también la opinión de alguien que está en contra. | F || Vi hører bare om naboene og kommunen. Et godt spørsmål er hvem som ville selge, og hvorfor.
+3-5 S Sabemos quién hizo la foto. | V || Navnet står etter skråstreken: <MARTA RUIZ>. Å oppgi fotograf er god presseskikk.
+1-3 G Bygningen ble bygd i 1911. | El edificio fue [construido|construida|construir] en 1911. || <Ser> + partisipp, som retter seg etter <el edificio>.
+2-4 G Kommunen opplyser at den ikke selger. | El Ayuntamiento anuncia [que|qué|lo que] no venderá. || «At» er <que> uten aksent, og det kan aldri sløyfes.
+3-5 G Ifølge avisa er saken avgjort. | [Según|Por|Segundo] el periódico, el asunto está decidido. || <Según> = ifølge. <Segundo> = den andre, eller et sekund.
+3-5 O Ifølge avisa blir ikke bygningen solgt. | Según el [periódico/diario](,) [el edificio no se venderá/no se venderá el edificio/no se va a vender el edificio/el edificio no se va a vender/no van a vender el edificio/no venderán el edificio/el edificio no será vendido]. = [El edificio no se venderá/No se venderá el edificio/No se va a vender el edificio/El edificio no se va a vender/No van a vender el edificio] según el [periódico/diario]. | por || <Según> + kilden. <Se venderá> = blir solgt.
+4-5 O Avisa sier ikke hvem som er imot. | El [periódico/diario] no [dice/cuenta/menciona/explica/aclara/indica] [quién está/quiénes están] en contra. | que/es || <Estar en contra> = være imot. <Quién> har aksent også i indirekte spørsmål.
+4-5 O Kommunen sa at den ikke ville selge bygningen. | [El Ayuntamiento/El municipio/La municipalidad] dijo que no [vendería/iba a vender/quería vender] el edificio. | venderá/qué || Gjengitt i fortid: <venderá> blir <vendería>.`);
 lesing({ id: "es12-noticias", kap: "Samfunn og aktuelle saker", navn: "Lese nyheter", ikon: "📰", om: "Kilder, vinkling, tall og overskrifter: nyheter, intervjuer, rettelser og kommentarer på spansk.",
   forklar: () => [
     { t: "En klassisk nyhet begynner med det viktigste: hva, hvem, hvor og når. Detaljene kommer etterpå. Alle nyhetene du leser her, er diktet opp til øving.", f: F.flyt(["Titular: overskriften", "Entrada: det viktigste", "Detalles y citas", "Antecedentes: bakgrunnen"]) },
     { t: "Se etter hvem som sier det. Disse ordene viser kilden:", f: tab([["Spansk", "Norsk"], ["<según la policía>", "ifølge politiet"], ["<afirma que …>", "påstår at …"], ["<niega que …>", "nekter for at …"], ["<habría mentido>", "skal ha løyet (ikke bekreftet)"], ["<fuentes cercanas a …>", "kilder nær …"]]) },
     { t: "Tall kan være sanne og likevel villede. Fra 2 til 4 er en økning på 100 prosent. Spør alltid: prosent av hva?", f: F.soyler([["2024", 2], ["2025", 4]], { enhet: "tilfeller" }) },
     { t: "Ett ord kan vinkle en hel sak.", f: linjer([["El árbitro", ["expulsó", "gronn", "nøytralt"], "a Mena."], ["El árbitro", ["castigó", "oransje", "synd på ham"], "a Mena."], ["El árbitro", ["se atrevió a expulsar", "rod", "mening"], "a Mena."]]) },
+    { t: "Les forsiden som en redaktør. Hvem er med på bildet, og hvem mangler? <Salvar> i <el titular> sier at salget var en trussel. Saken kan være helt sann og likevel fortalt fra én side.", f: F.bilde("es-portada", { navn: true }) },
     { t: "Les først overskriften og de to første setningene. Da vet du hva saken handler om, og kan gjette mange av ordene du ikke kjenner." }
-  ] }, NOT, [av(NOS)], 7);
+  ] }, NOT, [av(NOS)], 7, BNO);
 
 /* ==================== Litteratur: fra Cervantes til Nobelprisvinnerne ====================
    Lazarillo 1554, Don Quijote 1605 og 1615, Ficciones 1944, Pedro Páramo 1955, Rayuela 1963, Cien años de soledad 1967, La casa de los espíritus 1982.
@@ -784,20 +810,38 @@ Librera: …
 Camila: ¿Me prestas tu *Rayuela*?
 Andrés: …
 = Vale, con tal de que no dobles las páginas. | No juego a eso desde los ocho años. | Sí, préstamela cuando la termines. || <Rayuela> er også navnet på leken «paradis», men her er det romanen av Cortázar. <Con tal de que> + konjunktiv: så sant.`);
+const BLT = bildeopp("es-teatro", `1-2 X telon | Cuando baja del todo, la obra ha terminado. | Når det går helt ned, er stykket slutt. || Sceneteppet: <el telón>.
+1-3 X publico | Aquí se sientan los que han venido a ver la obra. | Her sitter de som har kommet for å se stykket. || Publikum: <el público>.
+1-3 X actores | Ella lleva un abanico y él, una espada. | Hun har en vifte, og han har et sverd. || Skuespillerne: <los actores>.
+2-4 X escenario | Es el suelo que pisan los personajes. | Det er gulvet rollefigurene går på. || Scenen: <el escenario>. <La escena> er en del av handlingen.
+3-5 X publico | En el siglo XVII podía silbar si la comedia le aburría. | På 1600-tallet kunne de pipe hvis stykket kjedet dem. || Publikum: <el público>. Ordet er entall, derfor <podía>.
+4-5 X actores | Se saben los versos de memoria, aunque nadie hable así hoy. | De kan versene utenat, selv om ingen snakker slik i dag. || Skuespillerne: <los actores>. Stykkene fra gullalderen er på vers.
+1-3 S La escena ocurre de noche. | V || Månen og stjernene viser det, og det lyser i et vindu.
+2-4 S El hombre tiene un abanico en la mano. | F || Det er kvinnen som har viften: <el abanico>.
+2-4 S El telón está cerrado. | F || Det er trukket til side, så vi ser scenen: <está abierto>.
+3-5 S Los actores van vestidos como en la época actual. | F || Draktene er fra 1600-tallet, <el Siglo de Oro>.
+1-3 G Skuespillerne står på scenen. | Los actores están [en|a|de] el escenario. || Sted med <estar>: <en>.
+2-4 G Stykket handler om en forbudt kjærlighet. | La obra trata [de|a|por] un amor prohibido. || <Tratar de> = handle om.
+3-5 G Stykket ble skrevet på 1600-tallet. | La obra fue [escrita|escrito|escribida] en el siglo XVII. || <Escribir> har uregelrett partisipp, og det retter seg etter <la obra>: <escrita>.
+4-5 G Publikum klappet som om de aldri hadde sett noe lignende. | El público aplaudió como si nunca [hubiera|habría|ha] visto algo así. || <Como si> gir alltid <hubiera> eller en annen form i fortidskonjunktiv.
+3-5 O Skuespillerne har på seg gamle drakter. | Los actores [llevan/visten/llevan puestos] [trajes/vestidos] [antiguos/viejos/de época]. = Los actores llevan (puesta) ropa [antigua/vieja/de época]. | antiguas || <Trajes> er hankjønn flertall: <antiguos>.
+4-5 O Stykket handler om to unge som elsker hverandre. | La obra trata [de/sobre] dos jóvenes que se [quieren/aman]. = La obra [va de/habla de/habla sobre/cuenta la historia de] dos jóvenes que se [quieren/aman]. | les/a || <Se quieren> = de elsker hverandre.
+4-5 O Publikum ler hver gang han snakker. | El público (se) ríe cada vez que (él) habla. = El público (se) ríe siempre que (él) habla. = Cada vez que (él) habla(,) el público (se) ríe. | ríen/hable || <El público> er entall. En vane gir indikativ: <habla>.`);
 ferd({ id: "es12-literatura", kap: "Litteratur, film og kunst", navn: "Fra Cervantes til Nobelprisen", ikon: "📖", om: "Noen av de viktigste forfatterne på spansk, magisk realisme, og ord for å snakke om bøker.",
   forklar: () => [
     { t: "Spansk litteratur er fire hundre år med <Don Quijote> og mye mer. Her er noen holdepunkter.", f: F.tidslinje([[1554, "Lazarillo"], [1605, "Don Quijote"], [1945, "Mistral får Nobelprisen"], [1967, "Cien años de soledad"], [2010, "Vargas Llosa får Nobelprisen"]], { fra: 1540, til: 2020 }) },
     { t: "Don Quijote har lest så mange ridderromaner at han ser kjemper der det står vindmøller. Væpneren hans, Sancho, ser møller. Kontrasten mellom dem driver boka.", f: spalter([["don Quijote", "lilla", ["<ve gigantes>", "<sueña>", "<lee>"]], ["Sancho Panza", "oransje", ["<ve molinos>", "<tiene hambre>", "<no sabe leer>"]]]) },
+    { t: "Samtidig med Cervantes skrev Lope de Vega hundrevis av teaterstykker. <Una comedia> var da et stykke på vers, ikke nødvendigvis noe å le av. Kvinner fikk stå på scenen i Spania fra slutten av 1500-tallet. I England måtte de vente til 1660.", f: F.bilde("es-teatro", { navn: true }) },
     { t: "I <realismo mágico> skjer det umulige midt i hverdagen, og fortelleren gjør ikke noe nummer av det. García Márquez er den mest kjente." },
     { t: "Ord du trenger når du presenterer en bok:", f: tab([["Spansk", "Norsk"], ["<La novela trata de …>", "Romanen handler om …"], ["<Está contada en primera persona.>", "Den er fortalt i førsteperson."], ["<El protagonista es …>", "Hovedpersonen er …"], ["<El final me sorprendió.>", "Slutten overrasket meg."]]) },
     { t: "Pass på: <una novela> er en roman. En novelle heter <un cuento>.", f: feilrett([["una novela de tres páginas", "un cuento de tres páginas"]]) }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BLT, grader([
     [LTO.par(4), LTO.b, forst(LTS, 0, 10), B.fyll(LTB), les(LTT)],
     [LTO.par(5), LTO.a, forst(LTS, 2, 17), B.fyll(LTB), LTV.bygg, replikk(LTR), les(LTT)],
     [LTD.par(4), av(LTS), av(LTS), B.velg(LTB), LTV.bygg, replikk(LTR), les(LTT)],
     [LTD.b, av(LTS), B.rett(LTB), B.bygg(LTB), LTV.skriv, replikk(LTR), les(LTT)],
-    [LTD.a, av(LTS), B.rett(LTB), B.flere(LTB), LTV.skriv, LTV.skriv, les(LTT)]]) });
+    [LTD.a, av(LTS), B.rett(LTB), B.flere(LTB), LTV.skriv, LTV.skriv, les(LTT)]])) });
 
 /* ==================== Litteratur: lese dikt ====================
    Alle diktene er falt i det fri, og ordlyden er kontrollert mot åpne kilder (Wikisource, Cervantes Virtual og utgaver på nettet):

@@ -164,8 +164,17 @@ const tidslinje = (l, { naa = 80, d = .3, lapp = "ahora" } = {}) => F.svg(440, 1
 const glos = t => L(t).map(x => x.split(" # ")), bordL = (G, a, b) => F.es.glosebord(G, a, b), barO = s => s.replace(/^(el|la|los|las) /, ""), artO = s => (/^(el|la|los|las) /.exec(s) || [""])[0];
 const medOgsaa = (o, G, ekstra = {}) => { const h = o.type === "fyll" && !o.godta && /\[([^|\]]+)\]/.exec(o.tekst || ""); if (!h) return o; const ord = h[1].toLowerCase(), g = G.find(x => x[0].split("|")[0] === o.glose), [a, ...b] = g ? g[0].split("|") : [""]; const l = [...(barO(a) === ord ? b.filter(x => artO(x) === artO(a)).map(barO) : []), ...(ekstra[h[1]] || "").split(", ").filter(Boolean)]; return l.length ? { ...o, godta: [l] } : o; };
 const par2 = t => Object.fromEntries(t.split(" ; ").map(x => x.split(" = ")));
-const tema = (id, kap, navn, ikon, om, G, ekstra, forklar, egne, andel = .55) => { const g = grader(egne); ferd({ id, kap, navn, ikon, om, forklar, oppgave: (n, r) => r.sjanse(andel) ? g(n, r) : medOgsaa(F.es.gloser(G, n, r), G, ekstra), rask: (r, n) => F.es.raskGlose(G, r, n) }); };
+const tema = (id, kap, navn, ikon, om, G, ekstra, forklar, egne, andel = .55, bilde) => { const g = grader(egne); ferd({ id, kap, navn, ikon, om, forklar, oppgave: medBilde(bilde, (n, r) => r.sjanse(andel) ? g(n, r) : medOgsaa(F.es.gloser(G, n, r), G, ekstra)), rask: (r, n) => F.es.raskGlose(G, r, n) }); };
 const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
+
+/* ---------- Oppgaver til en tegning ----------  «1-3 X …»: grad 1 til 3, og så slaget. Tegningen vises uten navn.
+   X delen | setningen | på norsk || hvorfor     S påstand | V eller F || hvorfor     G norsk | setning med [riktig|feil|feil] || regel     O norsk | spansk (som i obank) | ekstra brikker || regel (bygges på grad 3 og 4, skrives på grad 5) */
+const bildeopp = (bilde, tekst) => { const l = L(tekst).map(x => { const m = /^(\d)-(\d) ([XSGO]) (.+)$/.exec(x), [a, h] = m ? del(m[4], "||") : [], d = a ? del(a) : []; if (!h || d.length < 2) throw new Error("Bildeoppgave: " + x); return { fra: +m[1], til: +m[2], k: m[3], d, h, o: m[3] === "O" && OV(obank(m[4])) }; });
+  return (r, n) => { const x = r.av(l.filter(y => y.fra <= n && n <= y.til)), [a, b, c] = x.d; if (x.k === "X") return { type: "trykk", bilde, svar: a, sp: `Les, og trykk på det som passer.\n\n<${b}>`, losning: [{ t: `<${b}> (${c})` }, { t: x.h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." };
+    const fig = F.bilde(bilde); if (x.k === "S") return { type: "valg", sp: `<¿Verdadero o falso?>\n\n<${a}>`, valg: TF.slice(0, 2), svar: b === "V" ? TF[0] : TF[1], losning: x.h, ...ES, fig, hint: "Finn det setningen handler om, i bildet." };
+    return x.k === "G" ? FY(`${sp("fyll", n)} «${a}»`, b, [{ t: `<${hel(b)}> (${a})` }, { t: x.h }], { fig, hint: hj("fyll", n, "Se på bildet, og les den norske setningen en gang til.") }) : { ...x.o[n > 4 ? "skriv" : "bygg"](r, n), fig }; }; };
+// Omtrent hver femte oppgave handler om en tegning
+const medBilde = (b, g, p = .2) => b ? (n, r) => r.sjanse(p) ? r.av([].concat(b))(r, n) : g(n, r) : g;
 
 /* ==================== Den spansktalende verden ==================== */
 // 20 selvstendige land med spansk som offisielt språk, pluss Puerto Rico = 21. Ca. 520 mill. med spansk som morsmål, ca. 640 mill. i alt (Anuario del Instituto Cervantes 2026). USA: 62,1 mill. med latinamerikansk bakgrunn, ca. 19 % (folketellingen 2020). Ekvatorial-Guinea ble selvstendig 12. oktober 1968. Voseo: Nueva gramática (RAE og ASALE).
@@ -367,14 +376,30 @@ Folk snakker ikke likt i alle landene. | La gente no habla igual en todos los pa
 Det er det minst kjente landet på kontinentet. | Es el país menos conocido del continente. | más/en || <El … menos … de>.
 Ordet betyr noe annet i Mexico. | La palabra significa otra cosa en México. = En México la palabra significa otra cosa. = La palabra quiere decir otra cosa en México. = En México la palabra quiere decir otra cosa. = La palabra significa algo diferente en México. = En México la palabra significa algo diferente. | una/diferente || <Otra cosa> har ikke <una> foran.
 Jeg merket at ingen forsto meg. | Me di cuenta de que nadie me entendía. = Me di cuenta de que nadie me entendió. = Noté que nadie me entendía. = Me di cuenta de que no me entendía nadie. | no/realicé || <Darse cuenta de que>. Husk <de>.`));
+const BHM = bildeopp("es-mapasur", `1-2 X sur | Aquí hace mucho frío, y cerca viven los pingüinos. | Her er det svært kaldt, og i nærheten bor pingvinene. || Pingvinene lever lengst sør: <el sur>.
+1-3 X atlantico | Está entre este continente y África. | Det ligger mellom dette kontinentet og Afrika. || Mellom Sør-Amerika og Afrika ligger Atlanterhavet: <el océano Atlántico>.
+2-4 X ecuador | Si cruzas esta línea, pasas de un hemisferio al otro. | Krysser du denne linjen, går du fra den ene halvkulen til den andre. || Ekvator, den røde linjen: <el ecuador>. Landet Ecuador har navnet sitt etter den.
+2-4 X pacifico | Desde la costa de Chile se ve cómo se pone el sol en este océano. | Fra kysten av Chile ser man sola gå ned i dette havet. || Sola går ned i vest, og vest for Chile ligger Stillehavet: <el océano Pacífico>.
+3-5 X norte | En la mayoría de los mapas, esta parte está arriba. | På de fleste kart er denne delen øverst. || Vi er vant til å ha nord øverst: <el norte>.
+1-3 S En este mapa, el océano Pacífico está a la izquierda. | F || Kartet er snudd, så vest er til høyre: <a la derecha>.
+2-4 S En este mapa, Colombia está más arriba que Argentina. | F || Colombia ligger i nord, og nord er nederst her: <más abajo>.
+3-5 S Si vas de Lima a Buenos Aires, en este mapa subes hacia la izquierda. | V || Buenos Aires ligger sørøst for Lima. Her er sør opp og øst til venstre.
+3-5 S En este mapa, los Andes están en el este. | F || Fjellene er til høyre, og der står det O for <oeste>, vest. Kompassrosa avgjør, ikke vanen.
+1-3 G Stillehavet er til høyre på dette kartet. | En este mapa, el Pacífico está [a la derecha|a la izquierda|en el centro]. || <A la derecha> = til høyre, <a la izquierda> = til venstre.
+2-4 G Ekvator går gjennom tre land i Sør-Amerika. | El ecuador pasa [por|para|a] tres países de América del Sur. || <Pasar por> = gå gjennom. Landene er Ecuador, Colombia og Brasil.
+3-5 G Nord er ikke alltid øverst. | El norte no siempre [está|es|hay] arriba. || Hvor noe er: <estar>.
+3-5 O På dette kartet er sør øverst. | En este mapa el sur [está/queda] [arriba/en la parte de arriba]. = El sur [está/queda] arriba en este mapa. = En este mapa está arriba el sur. | es || Hvor noe er: <estar>.
+4-5 O Kontinentet er det samme, men kartet er snudd. | El continente es el mismo, pero el mapa está [al revés/invertido/girado/dado la vuelta/boca abajo/de cabeza]. | misma/son || Samme kontinent: <ser>. Måten kartet er vendt på: <estar>.
+4-5 O Hvem bestemte at nord må være øverst? | ¿Quién [decidió/ha decidido] que el norte [tiene que/debe/tenía que/debía] estar arriba? | ser/está || Plassen på kartet: <estar arriba>.`);
 tema("es11-hispano", "Den spansktalende verden", "Ett språk, mange land", "21", "Tjue land, Puerto Rico og USA: ord, uttale og måter å si «du» på som skifter underveis.", GHM, par2("selva = jungla ; raíces = orígenes"), () => [
   { t: "Spansk er offisielt språk i tjue selvstendige land og på Puerto Rico. Rundt 520 millioner har det som morsmål (Instituto Cervantes, 2026).", f: F.kart("verden", { farg: Object.fromEntries("ES MX GT SV HN NI CR PA CU DO CO VE EC PE BO PY CL AR UY GQ".split(" ").map(k => [k, "oransje"])), alt: "Verdenskart der de spansktalende landene er farget" }) },
   { t: "Ordene skifter, og ingen av dem er feil:", f: spalter([["Spania", "bla", ["<autobús> (buss)", "<camiseta> (T-skjorte)", "<palomitas> (popkorn)", "<guay> (kult)"]], ["Mexico", "gronn", ["<camión>", "<playera>", "<palomitas>", "<chido>"]], ["Argentina", "oransje", ["<colectivo>", "<remera>", "<pochoclo>", "<copado>"]], ["Colombia", "lilla", ["<bus>", "<camiseta>", "<crispetas>", "<chévere>"]]]) },
   { t: "«Dere» er <vosotros> i det meste av Spania og <ustedes> i Amerika. «Du» er <tú>, <usted> eller <vos>:", f: tab([["", "ser", "tener", "vivir"], ["<tú>", "<eres>", "<tienes>", "<vives>"], ["<vos>", "<sos>", "<tenés>", "<vivís>"], ["<vosotros>", "<sois>", "<tenéis>", "<vivís>"], ["<ustedes>", "<son>", "<tienen>", "<viven>"]]) },
   { t: "I hele Latin-Amerika, på Kanariøyene og i deler av Andalucía uttales <c> (foran e og i) og <z> som s: <cielo, zapato>. I det meste av Spania er det lyden i engelsk {en:think}." },
   { t: "I USA hadde 62 millioner latinamerikansk bakgrunn i 2020. Mange bruker begge språkene i samme setning.", f: bordL(GHM, 0, 9) },
+  { t: "Hvem er i sentrum? Jorda har ingen side som er opp. Mange kart fra middelalderens Europa hadde øst øverst, og arabiske kart hadde ofte sør. Også i språket er det flere sentre: Spania er ett av mange.", f: F.bilde("es-mapasur", { navn: true }) },
   { t: "Velg én variant når du snakker selv, og lær deg å kjenne igjen de andre. Møter du et ord du ikke kan: <¿Cómo se dice aquí?>" }
-], [[VAR.par(4), forst(PHM, 0, 13), VARG.sorter(2, 3), replikk(SHM)], [forst(PHM, 0, 20), VAR.par(5), VAR.b, medArk(THM), vosTu, replikk(SHM)], [av(PHM), VAR.a, vosTu, medArk(THM), VARG.hvilke, OHM.bygg, replikk(SHM)], [av(PHM), vosTu, medArk(THM), OHM.bygg, OHM.skriv, VAR.a], [OHM.skriv, vosTu, av(PHM), medArk(THM)]], .65);
+], [[VAR.par(4), forst(PHM, 0, 13), VARG.sorter(2, 3), replikk(SHM)], [forst(PHM, 0, 20), VAR.par(5), VAR.b, medArk(THM), vosTu, replikk(SHM)], [av(PHM), VAR.a, vosTu, medArk(THM), VARG.hvilke, OHM.bygg, replikk(SHM)], [av(PHM), vosTu, medArk(THM), OHM.bygg, OHM.skriv, VAR.a], [OHM.skriv, vosTu, av(PHM), medArk(THM)]], .65, BHM);
 
 /* ==================== Regionene i Spania ==================== */
 // 17 comunidades autónomas og byene Ceuta og Melilla. Grunnloven fra 1978: artikkel 2 (retten til selvstyre) og 3 (språkene). De første statuttene (Katalonia og Baskerland) er fra 1979. Santiago: 530 987 pilegrimer fikk «la Compostela» i 2025 (Oficina del Peregrino). Katalonia 1. og 27. oktober 2017, amnestiloven 2024. ETA la ned våpnene i 2011 og ble oppløst i 2018. Soria: knapt 9 innbyggere per km².
@@ -752,14 +777,44 @@ Ordet «chocolate» kommer fra náhuatl. | La palabra «chocolate» viene del n�
 Vi vet ikke hva alle knutene betyr. | No sabemos qué significan todos los nudos. = No sabemos lo que significan todos los nudos. = No sabemos qué quieren decir todos los nudos. = No sabemos lo que quieren decir todos los nudos. | conocemos/que || <Qué> med aksent i indirekte spørsmål.
 Før de kom, bodde det allerede millioner av mennesker der. | Antes de su llegada, ya vivían allí millones de personas. = Antes de que llegaran, ya vivían allí millones de personas. = Antes de que llegaran ya vivían millones de personas allí. = Antes de que llegaran, ya vivían millones de personas allí. = Antes de su llegada ya vivían millones de personas allí. | vivieron/llegar || <Antes de su llegada> = før ankomsten deres. Det er enklere enn <antes de que> + konjunktiv.`));
 const ordspor = (r, n) => { const o = ARV.b(r, n); return { ...o, sprak: undefined }; };
+const BCI = [bildeopp("es-tenochtitlan", `1-2 X montanas | Están al fondo, y de una sale humo. | De ligger i bakgrunnen, og fra ett av dem kommer det røyk. || Fjellene bak byen: <las montañas>. Her er det to vulkaner.
+1-3 X templo | Era el edificio más alto de la ciudad. | Det var den høyeste bygningen i byen. || Tempelet midt i byen: <el templo>.
+1-3 X canoa | Un hombre la empuja con un palo largo. | En mann skyver den fram med en lang stang. || Kanoen: <la canoa>. Mye av maten kom til byen på vannet.
+2-4 X calzada | Gracias a ella se podía entrar en la ciudad a pie. | Takket være den kunne man gå til fots inn i byen. || Den bygde veien over vannet: <la calzada>.
+3-5 X chinampa | Parece una isla pequeña, pero la construyeron para cultivar. | Den ligner en liten øy, men den ble bygd for å dyrke på. || Åkeren i innsjøen: <la chinampa>.
+3-5 X lago | Sus aguas rodeaban la ciudad, y hoy casi no quedan. | Vannet i den lå rundt hele byen, og i dag er det nesten ikke noe igjen. || Innsjøen: <el lago>. Den ble tappet, og Mexico by ligger der i dag.
+1-3 S La ciudad estaba en una isla. | V || Det er vann på alle kanter: <una isla en medio del lago>.
+2-4 S Las casas eran más altas que el templo. | F || Tempelet raget over alt annet. <Más alto que> = høyere enn.
+3-5 S Solo se podía llegar a la ciudad en barco. | F || Man kunne også gå på <las calzadas>.
+3-5 S En lo alto del templo había dos santuarios. | V || Den blå helligdommen var for regnguden Tláloc, den røde for krigsguden Huitzilopochtli.
+1-3 G Byen lå midt i en innsjø. | La ciudad estaba [en medio de|lejos de|encima de] un lago. || <En medio de> = midt i, <lejos de> = langt fra, <encima de> = oppå.
+2-4 G Veiene bandt øya sammen med land. | Las calzadas [unían|unía|unen] la isla con la orilla. || Flertall og fortid: <unían>. <Unen> er nåtid, og veiene er borte.
+4-5 G De dyrket mais på øyer de hadde bygd selv. | Cultivaban maíz en islas que [habían|han|eran] construido ellos mismos. || Byggingen skjedde før dyrkingen: <habían construido>.
+3-5 O Byen lå på en øy. | La ciudad [estaba/quedaba/se encontraba/estaba situada/estaba ubicada] en una isla. | era || Hvor noe var: <estaba>.
+4-5 O Tempelet var høyere enn husene. | El templo era más alto que las casas. | como/estaba || Sammenligning: <más … que>. Hvordan noe er: <ser>.
+4-5 O Man kunne komme til byen til fots. | Se podía [llegar/ir] a la ciudad [a pie/andando/caminando]. = A la ciudad se podía [llegar/ir] [a pie/andando/caminando]. = Se podía entrar [en/a] la ciudad [a pie/andando/caminando]. | podían/de || <Se podía> = man kunne. Og det heter <a pie>, ikke «de pie».`), bildeopp("es-quipu", `1-2 X nudo | Se hace con la propia cuerda, y hay varios tipos. | Man lager den av selve snora, og det finnes flere slag. || Knuten: <el nudo>. Tre slag er forstørret nederst til høyre.
+1-3 X cuerdaprincipal | Es la más gruesa, y de ella cuelgan las demás. | Den er tykkest, og de andre henger i den. || Hovedsnora: <la cuerda principal>.
+2-4 X nudo | Según su tipo y su posición, indicaba un número distinto. | Slaget og plassen avgjorde hvilket tall den sto for. || Knuten: <el nudo>. Enerne sto nederst, tierne lenger opp og hundrerne over dem.
+3-5 X cuerda | Cuelgan muchas, de varios colores, y el color también daba información. | Det henger mange i flere farger, og fargen fortalte også noe. || Snora: <la cuerda>.
+1-3 S Las cuerdas cuelgan de una cuerda más gruesa. | V || Hovedsnora øverst er den tykkeste: <gruesa>.
+2-4 S Todas las cuerdas tienen el mismo color. | F || Det er hvite, røde, blå, grønne og brune snorer.
+4-5 S Para entender un quipu bastaba con contar las cuerdas. | F || Slaget på knuten, høyden og fargen betydde også noe. Egne fagfolk, <quipucamayocs>, lærte å lese dem.
+2-4 G Inkaene brukte knuter for å lagre tall. | Los incas usaban nudos [para|por|de] guardar números. || Hensikt: <para> + infinitiv.
+2-4 G Snorene henger i en tykkere snor. | Las cuerdas cuelgan [de|a|con] una cuerda más gruesa. || <Colgar de> = henge i.
+4-5 G Den som ikke kunne koden, forsto ingenting. | Quien no [conocía|conoce|conozca] el código no entendía nada. || <Entendía> viser at vi er i fortiden, og det var en tilstand: <conocía>.
+3-5 O Hver knute viste et tall. | Cada nudo [indicaba/mostraba/representaba/señalaba/significaba] un número. | indicaban || <Cada> er alltid entall.
+4-5 O Snorene har forskjellige farger. | Las cuerdas tienen colores [diferentes/distintos]. = Las cuerdas tienen [diferentes/distintos/varios] colores. = Las cuerdas son de colores [diferentes/distintos]. = Las cuerdas son de [diferentes/distintos/varios] colores. | diferente/están || <Colores> er flertall: <diferentes>.
+4-5 O Inkaene pleide å lagre tall med knuter. | Los incas [solían guardar/solían registrar/solían anotar/solían almacenar/guardaban/registraban/anotaban] [números/los números] con nudos. | suelen/por || <Soler> i fortid er alltid <imperfecto>: <solían>.`)];
 tema("es11-civilizaciones", "Den spansktalende verden", "Mayaer, mexica og inkaer", "🌽", "Tre høykulturer, erobringen sett fra flere sider, og det som fortsatt lever i språk, mat og veving.", GCI, par2("impuestos = tributos ; construir = edificar"), () => [
   { t: "Mayaene, mexica (aztekerne) og inkaene var tre ulike folk. Årstallene er omtrentlige og gjelder storhetstida: Mayaene fantes både før og etter.", f: tab([["Folk", "Hvor", "Når"], ["<los mayas>", "Guatemala, Yucatán", "250–900"], ["<los mexicas>", "Mexico", "1325–1521"], ["<los incas>", "Andes", "1438–1533"]]) },
   { t: "Mayaene var aldri ett rike. Hver by hadde sin hersker. Karet på bildet ble brukt til kakao.", f: F.kunstverk("mayaskaal", { tittel: true }) },
   { t: "Mexica styrte gjennom allianser og skatt. Nabofolk som var lei av det, kjempet sammen med spanjolene i 1521. Her er vanngudinnen deres, hugget i stein.", f: F.kunstverk("chalchiuhtlicue", { tittel: true }) },
+  { t: "Slik kan Tenochtitlan ha sett ut. Det var lite jord på øya, så mexica bygde åkrene ute i vannet, og veiene hadde bruer som kunne tas bort når fienden kom. I dag ligger Mexico by oppå alt sammen.", f: F.bilde("es-tenochtitlan", { navn: true }) },
   { t: "Inkaene holdt sammen et rike langs Andes uten hjul, hest eller alfabet. De hadde over 30 000 km vei, budbringere i stafett og regnskap i knuter. Slike tunikaer bar trolig soldatene.", f: F.kunstverk("inkatunika", { tittel: true }) },
+  { t: "En <quipu> er et regneark av snorer. Enerne sto nederst på snora, tierne høyere og hundrerne over dem igjen. Ingen knute betydde null. Slik visste inkaene hvor mye mat som lå på lageret.", f: F.bilde("es-quipu", { navn: true }) },
   { t: "Erobringen hadde mange årsaker samtidig: allierte urfolk, sykdommer uten immunitet, borgerkrig i Inkariket, og stålvåpen og hester. Millioner døde. Noen spanjoler, som Bartolomé de las Casas, protesterte mens det skjedde." },
   { t: "Skriv om folkene i presens også. Over halvannen million snakker náhuatl, millioner snakker quechua og mayaspråk.", f: bordL(GCI, 24, 32) }
-], [[TREF.sorter(2, 3), forst(PCI, 0, 12), CIP.par(4), ARVG.sorter(2, 3)], [TREF.sorter(3, 2), av(PCI), CIP.par(4), ordspor, medArk(TCI)], [av(PCI), CIP.b, TREF.hvilke, medArk(TCI), OCI.bygg, ARVG.hvilke], [av(PCI), CIP.a, medArk(TCI), OCI.bygg, OCI.skriv, SCI(true)], [OCI.skriv, av(PCI), medArk(TCI), SCI(true)]], .65);
+], [[TREF.sorter(2, 3), forst(PCI, 0, 12), CIP.par(4), ARVG.sorter(2, 3)], [TREF.sorter(3, 2), av(PCI), CIP.par(4), ordspor, medArk(TCI)], [av(PCI), CIP.b, TREF.hvilke, medArk(TCI), OCI.bygg, ARVG.hvilke], [av(PCI), CIP.a, medArk(TCI), OCI.bygg, OCI.skriv, SCI(true)], [OCI.skriv, av(PCI), medArk(TCI), SCI(true)]], .65, BCI);
 
 /* ==================== Høytider, tro og tradisjon ==================== */
 // CIS, september 2026: praktiserende katolikker 15,9 %, ikke praktiserende 38,5 %, ateister 17,1 %, agnostikere 12,2 %, likegyldige 11,3 %, annen religion 3,2 %. UNESCO: Día de Muertos 2008, Fallas 2016, Semana Santa i Guatemala 2022, barriletes gigantes 2024. Pachamama 1. august (Jujuy). Inti Raymi i dagens form siden 24. juni 1944. Guadalupe 12. desember. Colombia: forbud mot tyrefekting fra 2027 (Ley 2385 de 2024).

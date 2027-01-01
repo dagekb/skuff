@@ -22,17 +22,17 @@ plan("spansk", 12, {
   ],
   ikke: [],
   kap: [
-    { navn: "Konjunktiven i bruk", om: "Når du skal bruke konjunktiv, og når du ikke skal det.", tegn: ["spansk", "esbilder"], ferd: {
+    { navn: "Konjunktiven i bruk", om: "Når du skal bruke konjunktiv, og når du ikke skal det.", tegn: ["spansk"], ferd: {
       "es12-repaso": "KM12623 KM12620", "es12-cuando": "KM12623 KM12620", "es12-hensikt": "KM12623 KM12622", "es12-sokt": "KM12623 KM12619", "es12-mandato": "KM12619 KM12623" } },
     { navn: "Tenkte situasjoner og fortid", om: "Det som kunne ha skjedd, det som skjedde, og det noen sa.", tegn: ["spansk", "esbilder"], ferd: {
       "es12-subjimp": "KM12623", "es12-hvis": "KM12620 KM12623", "es12-hvishadde": "KM12620 KM12623", "es12-fortider": "KM12620 KM12622", "es12-sagt": "KM12620 KM12623" } },
     { navn: "Tone og stil", om: "Skrive og snakke så det passer til situasjonen.", tegn: ["spansk", "esbilder"], ferd: {
       "es12-pasiva": "KM12621 KM12623", "es12-serestar2": "KM12623 KM12620", "es12-bindeord2": "KM12622 KM12623", "es12-registro": "KM12622 KM12623", "es12-noyaktig": "KM12623 KM12626" } },
-    { navn: "Samfunn og aktuelle saker", om: "Det folk diskuterer i Spania, i Latin-Amerika og her.", tegn: ["spansk", "esbilder", "kart"], ferd: {
+    { navn: "Samfunn og aktuelle saker", om: "Det folk diskuterer i Spania, i Latin-Amerika og her.", tegn: ["esbilder", "esverden", "kart"], ferd: {
       "es12-migracion": "KM12620 KM12624", "es12-igualdad": "KM12620 KM12624", "es12-clima": "KM12620 KM12618", "es12-trabajo": "KM12619 KM12622", "es12-economia": "KM12621 KM12624", "es12-pueblos": "KM12624 KM12620", "es12-noticias": "KM12621 KM12626" } },
-    { navn: "Historien", om: "Borgerkrig, diktatur, revolusjon og veien til demokrati.", tegn: ["spansk", "esbilder", "kart"], ferd: {
+    { navn: "Historien", om: "Borgerkrig, diktatur, revolusjon og veien til demokrati.", tegn: ["esbilder", "esverden", "kart"], ferd: {
       "es12-republica": "KM12624 KM12621", "es12-transicion": "KM12624 KM12621", "es12-dictaduras": "KM12624 KM12621", "es12-revoluciones": "KM12624 KM12621" } },
-    { navn: "Litteratur, film og kunst", om: "Lese, se, tolke og fortelle hva du opplevde.", tegn: ["spansk", "esbilder"], ferd: {
+    { navn: "Litteratur, film og kunst", om: "Lese, se, tolke og fortelle hva du opplevde.", tegn: ["esbilder", "esverden", "kart"], ferd: {
       "es12-literatura": "KM12625 KM12621", "es12-poesia": "KM12625 KM12621", "es12-cuento": "KM12621 KM12625", "es12-cinearte": "KM12625 KM12620" } },
     { navn: "Klar for eksamen", om: "Lytte, diskutere, presentere, lese og skrive på eksamensnivå.", tegn: ["spansk", "esbilder"], ferd: {
       "es12-lytt": "KM12618 KM12626", "es12-debate": "KM12619 KM12620", "es12-presentar": "KM12620 KM12625", "es12-lese": "KM12621 KM12624", "es12-skrive": "KM12622", "es12-bilde": "KM12622 KM12620", "es12-eksamen": "KM12622 KM12626" } }

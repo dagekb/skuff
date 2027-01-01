@@ -166,6 +166,15 @@ const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
 // Glosetrening blandet med egne oppgaver: andel er hvor ofte de egne kommer
 const glose = (G, egne, andel = .4) => { const g = grader(egne); return (n, r) => r.sjanse(andel) ? g(n, r) : F.es.gloser(G, n, r); };
 
+/* ---------- Oppgaver til en tegning ----------  «1-3 X …»: grad 1 til 3, og så slaget. Tegningen vises uten navn.
+   X delen | setningen | på norsk || hvorfor     S påstand | V eller F || hvorfor     G norsk | setning med [riktig|feil|feil] || regel     O norsk | spansk (som i obank) | ekstra brikker || regel (bygges på grad 3 og 4, skrives på grad 5) */
+const bildeopp = (bilde, tekst) => { const l = L(tekst).map(x => { const m = /^(\d)-(\d) ([XSGO]) (.+)$/.exec(x), [a, h] = m ? del(m[4], "||") : [], d = a ? del(a) : []; if (!h || d.length < 2) throw new Error("Bildeoppgave: " + x); return { fra: +m[1], til: +m[2], k: m[3], d, h, o: m[3] === "O" && OV(obank(m[4])) }; });
+  return (r, n) => { const x = r.av(l.filter(y => y.fra <= n && n <= y.til)), [a, b, c] = x.d; if (x.k === "X") return { type: "trykk", bilde, svar: a, sp: `Les, og trykk på det som passer.\n\n<${b}>`, losning: [{ t: `<${b}> (${c})` }, { t: x.h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." };
+    const fig = F.bilde(bilde); if (x.k === "S") return { type: "valg", sp: `<¿Verdadero o falso?>\n\n<${a}>`, valg: TF.slice(0, 2), svar: b === "V" ? TF[0] : TF[1], losning: x.h, ...ES, fig, hint: "Finn det setningen handler om, i bildet." };
+    return x.k === "G" ? FY(`${sp("fyll", n)} «${a}»`, b, [{ t: `<${hel(b)}> (${a})` }, { t: x.h }], { fig, hint: hj("fyll", n, "Se på bildet, og les den norske setningen en gang til.") }) : { ...x.o[n > 4 ? "skriv" : "bygg"](r, n), fig }; }; };
+// Omtrent hver femte oppgave handler om en tegning
+const medBilde = (b, g, p = .2) => b ? (n, r) => r.sjanse(p) ? r.av([].concat(b))(r, n) : g(n, r) : g;
+
 /* ==================== Historie: republikken, borgerkrigen og Franco ====================
    Republikken 14. april 1931. Kuppet 17.–18. juli 1936. Krigen slutt 1. april 1939. Franco død 20. november 1975.
    Drept bak fronten i krigen: rundt 100 000 på opprørernes side og rett under 50 000 på republikkens (Casanova, Espinosa, Ledesma). I tillegg titusener henrettet etter krigen. Flukten til Frankrike i 1939: 400 000–500 000 (BNE).
@@ -363,20 +372,37 @@ Profesora: …
 Visitante: ¿Y Noruega qué tuvo que ver con esa guerra?
 Guía: …
 = Fueron más de doscientos voluntarios, y se recogió dinero para un hospital. | Nada, Noruega no existía todavía. | Los noruegos ganaron la guerra en 1939. || <¿Qué tuvo que ver?> = hva hadde det med saken å gjøre? Norge og Sverige drev et feltsykehus i Alcoy.`);
+const BRP = bildeopp("es-barco", `1-2 X barco | Ha necesitado un mes para llegar hasta aquí. | Det har brukt en måned på å komme hit. || Skipet: <el barco>.
+1-3 X muelle | Aquí la gente los espera y los saluda con la mano. | Her venter folk på dem og vinker. || Kaia: <el muelle>.
+2-4 X cerros | Las casas de colores suben hasta lo más alto. | De fargerike husene klatrer helt til topps. || Åsene: <los cerros>. Valparaíso er bygd i bratte bakker.
+2-4 X pasajeros | Habían perdido la guerra, pero no las ganas de vivir. | De hadde tapt krigen, men ikke lysten til å leve. || Passasjerene: <los pasajeros>.
+3-5 X pasajeros | Meses antes, muchos estaban en campos de refugiados en Francia. | Noen måneder tidligere var mange av dem i flyktningleirer i Frankrike. || Passasjerene: <los pasajeros>.
+3-5 X muelle | Para los que bajaban, era el primer trozo de Chile. | For dem som gikk i land, var det den første biten av Chile. || Kaia: <el muelle>.
+1-3 S El barco llega casi vacío. | F || Det står folk tett i tett på dekk: <va lleno>.
+2-4 S Los pasajeros ya han bajado a tierra. | F || De er fortsatt om bord: <siguen a bordo>.
+3-5 S Para los pasajeros, esta llegada significa el final del exilio. | F || De er trygge, men eksilet varte så lenge de ikke kunne reise hjem til Spania.
+1-3 G Skipet kommer fra Frankrike. | El barco viene [de|a|en] Francia. || <Venir de> = komme fra.
+2-4 G Folk venter på passasjerene på kaia. | La gente espera [a|en|con] los pasajeros en el muelle. || Når objektet er mennesker, settes <a> foran: <espera a los pasajeros>.
+3-5 G De var glade for at noen ventet på dem. | Se alegraron de que alguien los [esperara|espera|esperará]. || Følelse gir konjunktiv, og <se alegraron> er fortid: <esperara>.
+4-5 G Hvis de hadde blitt i Spania, ville mange ha havnet i fengsel. | Si se [hubieran|habrían|han] quedado en España, muchos habrían acabado en la cárcel. || Noe som ikke skjedde: <si> + <hubieran> + partisipp.
+3-5 O Skipet kom til Chile i september. | El barco llegó a Chile en septiembre. = En septiembre el barco llegó a Chile. = En septiembre llegó el barco a Chile. = En septiembre llegó a Chile el barco. = Llegó el barco a Chile en septiembre. = El barco llegó en septiembre a Chile. | llega || En hendelse som skjedde én gang: <llegó>.
+4-5 O De hadde forlatt alt i Spania. | (Ellos) [habían dejado/habían abandonado] todo en España. = (Ellos) lo habían dejado todo en España. = En España (ellos) [habían dejado/lo habían dejado] todo. | han/dejada || Det skjedde før ankomsten: <habían> + partisipp.
+4-5 O Mange kunne ikke reise hjem før Franco døde. | Muchos no [pudieron/podían] [volver/regresar] a [casa/España/su país] hasta [que murió Franco/que Franco murió/que no murió Franco/la muerte de Franco/después de la muerte de Franco]. = Muchos no [pudieron/podían] [volver/regresar] hasta [que murió Franco/que Franco murió]. | muriera/desde || «Ikke før» heter <no … hasta que>. Det har alt skjedd, så verbet står i vanlig fortid: <murió>.`);
 ferd({ id: "es12-republica", kap: "Historien", navn: "Republikken og borgerkrigen", ikon: "🕊️", om: "Spania fra 1931 til 1975: republikken, krigen og diktaturet under Franco.",
   forklar: () => [
     { t: "I 1931 ble Spania en republikk. Fem år senere gjorde en del av hæren opprør mot den valgte regjeringen. Det ble borgerkrig, og deretter diktatur i 36 år.", f: F.tidslinje([[1931, "Republikken"], [1936, "Kuppet"], [1937, "Gernika"], [1939, "Franco vinner"], [1975, "Franco dør"]], { perioder: [[1939, 1975, "Diktatur", "rod"]] }) },
     { t: "To sider, og hjelp fra hver sin kant:", f: spalter([["la República", "bla", ["el gobierno elegido", "ayuda de la URSS y México", "Brigadas Internacionales"]], ["los sublevados", "oransje", ["una parte del ejército", "ayuda de Alemania e Italia", "apoyo de gran parte de la Iglesia"]]]) },
     { t: "Det ble begått overgrep mot sivile på begge sider. Drapene var flere i opprørernes sone, og undertrykkelsen fortsatte i mange år etter at krigen var slutt." },
+    { t: "Nesten en halv million flyktet til Frankrike vinteren 1939. Høsten samme år kom over to tusen av dem til Chile med skipet Winnipeg. Dikteren Pablo Neruda hadde organisert reisen. Tegningen viser et skip som Winnipeg.", f: F.bilde("es-barco", { navn: true }) },
     { t: "Når du forteller historie på spansk: hendelser i <indefinido>, situasjonen i <imperfecto>, og det som hadde skjedd før, med <había>.", f: linjer([["La gente", ["tenía", "bla", "situasjon"], "hambre."], ["La guerra", ["terminó", "rod", "hendelse"], "en 1939."], ["Muchos ya", ["habían huido", "lilla", "før det"], "."]]) },
     { t: "Vær nøye med ordene. <El bando sublevado> er siden som gjorde opprør. De kalte seg selv <los nacionales>, og det er et ord med en mening i seg." }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BRP, grader([
     [RPO.par(4), RPO.b, forst(RPS, 0, 10), B.fyll(RPB), les(RPT)],
     [RPO.par(5), RPO.a, forst(RPS, 2, 17), B.fyll(RPB), RPV.bygg, replikk(RPR), les(RPT)],
     [RPD.par(4), av(RPS), av(RPS), B.velg(RPB), RPV.bygg, replikk(RPR), les(RPT)],
     [RPD.b, av(RPS), B.rett(RPB), B.bygg(RPB), RPV.skriv, replikk(RPR), les(RPT)],
-    [RPD.a, av(RPS), B.rett(RPB), B.flere(RPB), RPV.skriv, RPV.skriv, les(RPT)]]) });
+    [RPD.a, av(RPS), B.rett(RPB), B.flere(RPB), RPV.skriv, RPV.skriv, les(RPT)]])) });
 
 /* ==================== Historie: veien til demokrati, og minnet ====================
    Juan Carlos konge 22. november 1975. Suárez juli 1976. Kommunistpartiet lovlig 9. april 1977. Valg 15. juni 1977. Amnestiloven 15. oktober 1977 (Ley 46/1977). Grunnloven: folkeavstemning 6. desember 1978, rundt 88 % ja.
@@ -797,20 +823,37 @@ Profesor: …
 Visitante: Había vecinos enfrente. ¿No oían nada?
 Guía: …
 = Algunos oían. Muchos tenían miedo, y otros prefirieron no saber. | No, porque todos los vecinos eran sordos. | Enfrente hay un restaurante muy bueno. || Tre ulike grunner til taushet. Det er et spørsmål det ikke er lett å svare på.`);
+const BDT = bildeopp("es-panuelos", `1-2 X edificio | Es rosa y allí tiene su despacho el presidente del país. | Den er rosa, og der har presidenten i landet kontoret sitt. || Bygningen: <el edificio>. Den heter <la Casa Rosada>.
+1-3 X piramide | Es blanca, y las madres caminaban a su alrededor. | Den er hvit, og mødrene gikk rundt den. || Pyramiden: <la pirámide>. Den ligner mer på en søyle, men heter <la Pirámide de Mayo>.
+2-4 X plaza | La policía les prohibió quedarse quietas aquí, así que caminaron. | Politiet forbød dem å stå stille her, så de gikk. || Plassen: <la plaza>.
+2-4 X panuelo | Lo llevaban en la cabeza para reconocerse. | De bar det på hodet for å kjenne hverandre igjen. || Skautet: <el pañuelo>.
+3-5 X edificio | Hacia sus ventanas iba dirigida la protesta. | Det var mot vinduene her protesten var rettet. || Bygningen: <el edificio>. Det var der makten satt.
+4-5 X panuelo | Empezó siendo una prenda sencilla y acabó siendo un símbolo. | Det begynte som et enkelt plagg og endte som et symbol. || Skautet: <el pañuelo>. <La prenda> = plagget.
+1-3 S Los pañuelos están pintados en círculo. | V || De ligger i en ring rundt pyramiden.
+1-3 S La plaza está llena de gente. | F || Det er bare to personer der: <está casi vacía>.
+3-5 S Los pañuelos del suelo son de tela. | F || De er malt på bakken. Skautene mødrene bar, var av stoff.
+1-3 G Skautene er malt på bakken. | Los pañuelos están [pintados|pintadas|pintando] en el suelo. || <Estar> + partisipp, som retter seg etter <los pañuelos>.
+2-4 G Mødrene gikk rundt pyramiden. | Las madres caminaban [alrededor de|encima de|dentro de] la pirámide. || <Alrededor de> = rundt, <encima de> = oppå, <dentro de> = inni.
+2-4 G Ingen sa til dem hvor barna var. | Nadie les [decía|decían|decir] dónde estaban sus hijos. || <Nadie> er entall: <decía>.
+3-5 G De ønsket at barna deres skulle komme tilbake. | Querían que sus hijos [volvieran|volvían|volverían]. || Ønske i fortid: <querían que> + <volvieran> (eller <volviesen>).
+3-5 O De hvite skautene er et symbol. | Los pañuelos blancos son un símbolo. | están || Hva noe er: <ser>.
+4-5 O De pleide å møtes på plassen hver torsdag. | (Ellas) [solían reunirse/se solían reunir/solían encontrarse/se solían encontrar/solían juntarse/se reunían/se encontraban/se juntaban] en la plaza [todos los jueves/cada jueves/los jueves]. = [Todos los jueves/Cada jueves/Los jueves] [solían reunirse/se solían reunir/solían encontrarse/solían juntarse/se reunían/se encontraban/se juntaban] en la plaza. = (Ellas) [solían reunirse/se solían reunir/solían encontrarse/solían juntarse/se reunían/se encontraban/se juntaban] [todos los jueves/cada jueves/los jueves] en la plaza. | suelen/reunieron || Vane i fortiden: <solían> + infinitiv, eller <se reunían>.
+4-5 O De lette etter barna sine i mange år. | (Ellas) [buscaron/estuvieron buscando] a sus hijos [durante muchos años/muchos años/por muchos años]. = (Ellas) [buscaron/estuvieron buscando] durante muchos años a sus hijos. = Durante muchos años [buscaron/estuvieron buscando] a sus hijos. | para/buscan || <Buscar> tar <a> foran mennesker. Et avgrenset tidsrom gir <indefinido>.`);
 ferd({ id: "es12-dictaduras", kap: "Historien", navn: "Diktaturene i Chile og Argentina", ikon: "🤍", om: "Militærstyrene på 1970- og 1980-tallet, de forsvunne, og mødrene som nektet å gå hjem.",
   forklar: () => [
     { t: "På 1970-tallet tok militæret makten i mange land i Sør-Amerika. I Chile varte diktaturet fra 1973 til 1990, i Argentina fra 1976 til 1983.", f: F.tidslinje([[1973, "Kupp i Chile"], [1976, "Kupp i Argentina"], [1983, "Valg i Argentina"], [1988, "Chile sier No"], [1990, "Demokrati i Chile"]]) },
     { t: "Motstandere ble fengslet, torturert og drept. Mange ble borte uten at familien fikk vite noe: <los desaparecidos>. Dette er blant de groveste bruddene på menneskerettighetene i nyere historie." },
+    { t: "Skautene er malt rundt pyramiden på Plaza de Mayo i Buenos Aires, der mødrene gikk. I april 1977 var de fjorten. Å spørre høyt «Hvor er barna våre?» foran presidentpalasset var livsfarlig, og tre av mødrene forsvant selv.", f: F.bilde("es-panuelos", { navn: true }) },
     { t: "Militæret sa at de reddet landet fra kommunisme og kaos. Det var uro og vold også før kuppene. Men en stat som får sine egne innbyggere til å forsvinne, bryter alle lover den er satt til å verne.", f: spalter([["Chile", "bla", ["1973–1990", "Pinochet", "el plebiscito"]], ["Argentina", "oransje", ["1976–1983", "la junta militar", "las Madres y las Abuelas"]]]) },
     { t: "Verbet <desaparecer> brukes vanligvis slik: <El gato desapareció.> Her ble det et substantiv for mennesker: <los desaparecidos>. På Plaza de Mayo gikk mødrene hver uke, derfor <imperfecto>.", f: linjer([["Su hijo", ["desapareció", "rod", "én gang"], "un martes."], ["Ella", ["iba", "bla", "hver uke"], "a la plaza los jueves."]]) },
     { t: "Krav i fortiden: <Exigían que les dijeran la verdad.> De krevde at de skulle få vite sannheten." }
   ],
-  oppgave: grader([
+  oppgave: medBilde(BDT, grader([
     [DTO.par(4), DTO.b, forst(DTS, 0, 10), B.fyll(DTB), les(DTT)],
     [DTO.par(5), DTO.a, forst(DTS, 2, 17), B.fyll(DTB), DTV.bygg, replikk(DTR), les(DTT)],
     [DTD.par(4), av(DTS), av(DTS), B.velg(DTB), DTV.bygg, replikk(DTR), les(DTT)],
     [DTD.b, av(DTS), B.rett(DTB), B.bygg(DTB), DTV.skriv, replikk(DTR), les(DTT)],
-    [DTD.a, av(DTS), B.rett(DTB), B.flere(DTB), DTV.skriv, DTV.skriv, les(DTT)]]) });
+    [DTD.a, av(DTS), B.rett(DTB), B.flere(DTB), DTV.skriv, DTV.skriv, les(DTT)]])) });
 
 /* ==================== Historie: revolusjonene i Mexico og på Cuba ====================
    Mexico: opprøret 20. november 1910, Díaz gikk av 25. mai 1911, Plan de Ayala november 1911, Villa og Zapata i Mexico by desember 1914, grunnloven 5. februar 1917, Zapata drept 1919, Villa 1923. Minst én million færre innbyggere, også på grunn av sult, sykdom og utvandring.

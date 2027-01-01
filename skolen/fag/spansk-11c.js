@@ -164,8 +164,17 @@ const tidslinje = (l, { naa = 80, d = .3, lapp = "ahora" } = {}) => F.svg(440, 1
 const glos = t => L(t).map(x => x.split(" # ")), bordL = (G, a, b) => F.es.glosebord(G, a, b), barO = s => s.replace(/^(el|la|los|las) /, ""), artO = s => (/^(el|la|los|las) /.exec(s) || [""])[0];
 const medOgsaa = (o, G, ekstra = {}) => { const h = o.type === "fyll" && !o.godta && /\[([^|\]]+)\]/.exec(o.tekst || ""); if (!h) return o; const ord = h[1].toLowerCase(), g = G.find(x => x[0].split("|")[0] === o.glose), [a, ...b] = g ? g[0].split("|") : [""]; const l = [...(barO(a) === ord ? b.filter(x => artO(x) === artO(a)).map(barO) : []), ...(ekstra[h[1]] || "").split(", ").filter(Boolean)]; return l.length ? { ...o, godta: [l] } : o; };
 const par2 = t => Object.fromEntries(t.split(" ; ").map(x => x.split(" = ")));
-const tema = (id, kap, navn, ikon, om, G, ekstra, forklar, egne, andel = .55) => { const g = grader(egne); ferd({ id, kap, navn, ikon, om, forklar, oppgave: (n, r) => r.sjanse(andel) ? g(n, r) : medOgsaa(F.es.gloser(G, n, r), G, ekstra), rask: (r, n) => F.es.raskGlose(G, r, n) }); };
+const tema = (id, kap, navn, ikon, om, G, ekstra, forklar, egne, andel = .55, bilde) => { const g = grader(egne); ferd({ id, kap, navn, ikon, om, forklar, oppgave: medBilde(bilde, (n, r) => r.sjanse(andel) ? g(n, r) : medOgsaa(F.es.gloser(G, n, r), G, ekstra)), rask: (r, n) => F.es.raskGlose(G, r, n) }); };
 const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o);
+
+/* ---------- Oppgaver til en tegning ----------  «1-3 X …»: grad 1 til 3, og så slaget. Tegningen vises uten navn.
+   X delen | setningen | på norsk || hvorfor     S påstand | V eller F || hvorfor     G norsk | setning med [riktig|feil|feil] || regel     O norsk | spansk (som i obank) | ekstra brikker || regel (bygges på grad 3 og 4, skrives på grad 5) */
+const bildeopp = (bilde, tekst) => { const l = L(tekst).map(x => { const m = /^(\d)-(\d) ([XSGO]) (.+)$/.exec(x), [a, h] = m ? del(m[4], "||") : [], d = a ? del(a) : []; if (!h || d.length < 2) throw new Error("Bildeoppgave: " + x); return { fra: +m[1], til: +m[2], k: m[3], d, h, o: m[3] === "O" && OV(obank(m[4])) }; });
+  return (r, n) => { const x = r.av(l.filter(y => y.fra <= n && n <= y.til)), [a, b, c] = x.d; if (x.k === "X") return { type: "trykk", bilde, svar: a, sp: `Les, og trykk på det som passer.\n\n<${b}>`, losning: [{ t: `<${b}> (${c})` }, { t: x.h }], hint: "Let etter ett eller to ord du kjenner. De holder ofte." };
+    const fig = F.bilde(bilde); if (x.k === "S") return { type: "valg", sp: `<¿Verdadero o falso?>\n\n<${a}>`, valg: TF.slice(0, 2), svar: b === "V" ? TF[0] : TF[1], losning: x.h, ...ES, fig, hint: "Finn det setningen handler om, i bildet." };
+    return x.k === "G" ? FY(`${sp("fyll", n)} «${a}»`, b, [{ t: `<${hel(b)}> (${a})` }, { t: x.h }], { fig, hint: hj("fyll", n, "Se på bildet, og les den norske setningen en gang til.") }) : { ...x.o[n > 4 ? "skriv" : "bygg"](r, n), fig }; }; };
+// Omtrent hver femte oppgave handler om en tegning
+const medBilde = (b, g, p = .2) => b ? (n, r) => r.sjanse(p) ? r.av([].concat(b))(r, n) : g(n, r) : g;
 
 /* ==================== Hvem er jeg? ==================== */
 const GID = glos(`la identidad # identitet # Tu [identidad] cambia con los años. # Identiteten din endrer seg med årene.
@@ -953,14 +962,32 @@ Mi móvil dice que lo miro cinco horas al día. Lo he mirado otra vez para compr
 Último aviso: su paquete no se puede entregar. Pague dos euros en este enlace antes de medianoche. | ¿Qué parece este mensaje? | un engaño | una noticia | una invitación || Hastverk, et lite beløp og en lenke er vanlige tegn på svindel. <El engaño> = lureriet.
 El periódico ha corregido la noticia. La corrección está en la página treinta y dos. La noticia estaba en la primera. | ¿Qué critica la persona? | que la corrección casi no se ve | que el periódico nunca corrige | que hay demasiadas páginas || Feilen sto på forsiden, rettelsen på side 32.
 Le pedí a la máquina un poema de amor. Mi novia me preguntó quién era «estimado usuario». | ¿Qué descubrió la novia? | que él no escribió el poema | que él tiene otra novia | que el poema era antiguo || <Estimado usuario> = kjære bruker. Han hadde kopiert alt.`);
+const BPA = bildeopp("es-portada", `1-2 X titular | Es lo primero que lees de la noticia, en letras grandes. | Det er det første du leser av saken, med store bokstaver. || Overskriften: <el titular>.
+1-3 X fecha | Mírala antes de compartir: quizás la noticia sea vieja. | Se på den før du deler: Kanskje saken er gammel. || Datoen: <la fecha>. Gamle saker som deles på nytt, er en vanlig grunn til misforståelser.
+2-4 X cabecera | Te dice qué medio publica todo esto. | Det sier hvilket medium som har publisert alt dette. || Avishodet: <la cabecera>, her <El Diario de Puertosol>.
+2-4 X pie | Explica qué se ve en la imagen y quién la hizo. | Den forklarer hva man ser på bildet, og hvem som tok det. || Bildeteksten: <el pie de foto>.
+3-5 X columna | Esto no es una noticia: es lo que piensa una persona. | Dette er ikke en nyhet: Det er det én person mener. || Spalten er merket <OPINIÓN>. Da kan du være uenig i den, men ikke kalle den falsk.
+3-5 X entradilla | En tres líneas te cuenta lo más importante. | På tre linjer forteller den det viktigste. || Ingressen under overskriften: <la entradilla>.
+1-2 S El periódico es de un sábado. | V || Datoen sier det: <Sábado, 14 de marzo>.
+1-3 S El barrio ha perdido su biblioteca. | F || <El barrio salva su biblioteca>: Den er reddet.
+2-4 S Los vecinos han reunido más de diez mil firmas. | V || Ingressen sier 12 000. <La firma> = underskriften.
+3-5 S «Leer es un derecho» es un artículo de opinión. | V || Over tittelen står det <OPINIÓN>. Det skiller den fra nyhetene rundt.
+1-3 G Overskriften er kort. | El titular [es|está|hay] corto. || <Ser> brukes om hvordan noe er: <es corto>.
+2-4 G Bildet er tatt av Marta Ruiz. | La foto es [de|a|con] Marta Ruiz. || <Ser de> forteller hvem noe er av eller tilhører.
+2-4 G Naboene har samlet tusenvis av underskrifter. | Los vecinos [han reunido|han reunidos|ha reunido] miles de firmas. || Flere naboer: <han>. Partisippet etter <haber> bøyes aldri: <reunido>.
+3-5 G Kommunen kommer ikke til å selge bygningen. | El Ayuntamiento no [venderá|venderán|vendería] el edificio. || <El Ayuntamiento> er entall. <Venderá> er framtid, <vendería> betyr «ville selge».
+3-5 O Hvem har skrevet denne artikkelen? | ¿Quién [ha escrito/escribió] este artículo? | has || <Quién> er tredje person entall: <ha escrito>.
+4-5 O Bildet viser naboene foran biblioteket. | La [foto/imagen/fotografía] [muestra/enseña] a los vecinos [delante de/enfrente de/frente a] la biblioteca. = En la [foto/imagen/fotografía] se ve a los vecinos [delante de/enfrente de/frente a] la biblioteca. | muestran/detrás || Mennesker som objekt får <a>: <muestra a los vecinos>.
+4-5 O Jeg tror ikke at nyheten er falsk. | (Yo) no [creo/pienso] que la noticia sea falsa. = (Yo) no [creo/pienso] que sea falsa la noticia. | es/falso || <No creo que> gir konjunktiv: <sea>.`);
 tema("es11-pantallas", "Liv og samfunn", "Skjermliv og nyheter", "📱", "Sosiale medier, falske nyheter og kunstig intelligens: ordene, og hvordan du viser at du tviler.", GPA, par2("comprobar = revisar, chequear, verificar ; fiable = confiable ; engañar = estafar"), () => [
   { t: "Den viktigste setningen på nettet er et spørsmål: <¿De dónde has sacado eso?> Hvor har du det fra?" },
   { t: "Ordene om medier:", f: bordL(GPA, 0, 12) },
   { t: "Det du gjør på nettet:", f: bordL(GPA, 25, 34) },
   { t: "Tvil gir konjunktiv, sikkerhet gir indikativ:", f: spalter([["Sikker", "gronn", ["<Creo que es verdad.>", "<Está claro que es falso.>", "<Sé que existe.>"]], ["I tvil", "oransje", ["<No creo que sea verdad.>", "<Dudo que sea falso.>", "<No parece que exista.>"]]]) },
   { t: "Fire spørsmål før du deler noe:", f: tab([["Spør", "Det betyr"], ["<¿Quién lo dice?>", "Hvem sier det?"], ["<¿Cuándo se publicó?>", "Når ble det lagt ut?"], ["<¿Lo dicen otros medios?>", "Sier andre medier det samme?"], ["<¿Quién gana con esto?>", "Hvem tjener på det?"]]) },
+  { t: "En avisside er bygd slik at du raskt ser hva som er hva. Let etter tre ting: <la fecha> (er saken ny?), <el pie de foto> (hva viser bildet egentlig?) og ordet <OPINIÓN> (er det fakta eller en mening?). Avisa er oppdiktet.", f: F.bilde("es-portada", { navn: true }) },
   { t: "Kunstig intelligens (<la inteligencia artificial>, <la IA>) skriver flytende, men den kan finne på kilder. Spør den gjerne om språk, og kontroller alltid fakta et annet sted." }
-], [[replikk(SPA), forst(PPA, 0, 6), LPA], [replikk(SPA), forst(PPA, 0, 12), medArk(TPA), LPA], [av(PPA), replikk(SPA), medArk(TPA), OPA.bygg, LPA], [av(PPA), OPA.bygg, OPA.skriv, medArk(TPA), replikk(SPA)], [OPA.skriv, av(PPA), medArk(TPA), LPA]]);
+], [[replikk(SPA), forst(PPA, 0, 6), LPA], [replikk(SPA), forst(PPA, 0, 12), medArk(TPA), LPA], [av(PPA), replikk(SPA), medArk(TPA), OPA.bygg, LPA], [av(PPA), OPA.bygg, OPA.skriv, medArk(TPA), replikk(SPA)], [OPA.skriv, av(PPA), medArk(TPA), LPA]], .55, BPA);
 
 /* ==================== Bo og flytte ==================== */
 // Gjennomsnittsalder for å flytte hjemmefra i 2025: Spania 30,2 år, EU 26,3, Finland 21,4 (Eurostat). Rundt seks av ti spanske kommuner har under 1000 innbyggere, og bare ca. 3 % av folket bor der (INE).
@@ -1120,12 +1147,30 @@ salon | Por la noche vemos una serie en el sofá. | Om kvelden ser vi en serie i
 garaje | Las cajas de la mudanza siguen al lado del coche. | Flytteeskene står fortsatt ved siden av bilen. || Bilen står i garasjen: <el garaje>.
 jardin | La dueña nos deja plantar tomates. | Eieren lar oss plante tomater. || Tomater planter man i hagen: <el jardín>.
 escalera | No hay ascensor: subo por aquí con la compra. | Det er ingen heis: jeg går opp her med handleposene. || Uten heis blir det trappa: <la escalera>.`, true);
+const BVV = bildeopp("es-piso", `1-2 X buzon | Aquí dejan las cartas y las facturas. | Her legger de brevene og regningene. || Brev havner i postkassen: <el buzón>.
+1-3 X lavadora | Hoy me toca a mí meter aquí la ropa sucia. | I dag er det min tur til å legge skittentøyet inn her. || Skittentøy hører til i vaskemaskinen: <la lavadora>.
+1-3 X habitacion | Cierro la puerta, abro el portátil y estudio un rato. | Jeg lukker døra, åpner PC-en og leser litt. || Døra lukker man på sitt eget rom: <la habitación>. Der står også pulten.
+2-4 X salon | Dos compañeros charlan aquí en el sofá. | To i kollektivet prater her i sofaen. || Sofaen står i stua: <el salón>.
+3-5 X terraza | Uno ha salido a tomar el aire entre las flores. | En av dem har gått ut for å få luft mellom blomstene. || Blomstene henger på rekkverket ute på terrassen: <la terraza>.
+3-5 X cocina | Huele tan bien que pronto van a venir todos. | Det lukter så godt at alle snart kommer. || Gryta damper på kjøkkenet: <la cocina>.
+1-2 S Hay una bicicleta cerca de la escalera. | V || Sykkelen står nederst, rett ved trappa: <la escalera>.
+1-3 S El salón está encima de la cocina. | F || Stua og kjøkkenet ligger i samme etasje, ved siden av hverandre: <al lado de>. <Encima de> = oppå, over.
+2-4 S Las habitaciones están arriba y los buzones están abajo. | V || <Arriba> = oppe, <abajo> = nede.
+3-5 S La lavadora está en el baño. | F || Den står på kjøkkenet, ved siden av komfyren. I Spania er det helt vanlig.
+1-3 G Vaskemaskinen står på kjøkkenet. | La lavadora está [en|a|de] la cocina. || Sted med <estar>: <en>. <En> dekker både «i» og «på».
+2-4 G Hun øver på gitar på rommet sitt. | Está [tocando|tocado|toca] la guitarra en su habitación. || <Estar> + <-ando>: Hun holder på med det akkurat nå.
+2-4 G Øverst i huset er det to rom. | Arriba [hay|está|están] dos habitaciones. || <Hay> forteller at noe finnes. <Está> og <están> sier hvor noe bestemt er.
+3-5 G Postkassene henger nede, ved siden av døra. | Los buzones están abajo, [al lado de|encima de|dentro de] la puerta. || <Al lado de> = ved siden av, <encima de> = over, <dentro de> = inni.
+3-5 O Det står en sykkel ved siden av døra. | Hay una [bicicleta/bici] [al lado de/junto a] la puerta. = [Al lado de/Junto a] la puerta hay una [bicicleta/bici]. | está || <Hay> + <una>: du nevner sykkelen for første gang.
+4-5 O To av dem prater i sofaen. | Dos de ellos [charlan/hablan/conversan/están charlando/están hablando/están conversando] en el sofá. = En el sofá [charlan/hablan/conversan] dos de ellos. | la/charla || <Dos de ellos> er flertall: <charlan>.
+4-5 O Jenta som spiller gitar, leier et lyst rom. | La [chica/muchacha] que [toca/está tocando] la guitarra [alquila/renta/arrienda] [una habitación luminosa/un cuarto luminoso/una habitación con luz/una habitación con mucha luz]. | luminoso/quien || <Habitación> er hunkjønn: <luminosa>.`);
 tema("es11-vivienda", "Liv og samfunn", "Bo og flytte", "🔑", "By eller bygd, rom til leie og romkamerater, og hvorfor så mange spanjoler flytter hjemmefra sent.", GVV, par2("piso = apartamento, departamento ; fianza = depósito ; gastos = costes, costos"), () => [
   { t: "Ordet for leilighet og for å leie skifter fra land til land. Alle er riktige:", f: spalter([["Spania", "bla", ["<piso> (leilighet)", "<alquilar> (leie)"]], ["Mexico", "gronn", ["<departamento>", "<rentar>"]], ["Argentina", "oransje", ["<departamento>", "<alquilar>"]], ["Colombia", "lilla", ["<apartamento>", "<arrendar>"]]]) },
   { t: "Ordene om bolig:", f: bordL(GVV, 0, 12) },
   { t: "Ord til kontrakten og kollektivet:", f: bordL(GVV, 14, 24) },
+  { t: "I <un piso compartido> leier du ditt eget rom, <la habitación>, og deler resten: <Compartimos la cocina, el salón y la terraza.> Vaskemaskinen på kjøkkenet er vanlig i Spania.", f: F.bilde("es-piso", { navn: true }) },
   { t: "Har du rommet, bruker du indikativ. Leter du etter et du ikke vet om finnes, bruker du konjunktiv:", f: spalter([["Jeg har", "gronn", ["<una habitación que **tiene** balcón>"]], ["Jeg leter", "oransje", ["<una habitación que **tenga** balcón>"]]]) },
   { t: "I Spania flytter unge i snitt ut når de er 30,2 år, i EU 26,3 (Eurostat, 2025). I Norden skjer det mye tidligere. Husleie, lønn og studiestøtte forklarer mer enn kulturen gjør." },
   { t: "Be om ting uten å krangle: <¿Te importaría bajar la música?> eller <¿A quién le toca fregar?>" }
-], [[replikk(SVV), forst(PVV, 0, 7), IBV, LVV], [replikk(SVV), forst(PVV, 0, 12), medArk(TVV), LVV, IBV], [av(PVV), replikk(SVV), medArk(TVV), OVV.bygg, LVV], [av(PVV), OVV.bygg, OVV.skriv, medArk(TVV), replikk(SVV)], [OVV.skriv, av(PVV), medArk(TVV), LVV]]);
+], [[replikk(SVV), forst(PVV, 0, 7), IBV, LVV], [replikk(SVV), forst(PVV, 0, 12), medArk(TVV), LVV, IBV], [av(PVV), replikk(SVV), medArk(TVV), OVV.bygg, LVV], [av(PVV), OVV.bygg, OVV.skriv, medArk(TVV), replikk(SVV)], [OVV.skriv, av(PVV), medArk(TVV), LVV]], .55, BVV);
 }
