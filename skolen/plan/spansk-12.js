@@ -34,7 +34,7 @@ plan("spansk", 12, {
       "es12-republica": "KM12624 KM12621", "es12-transicion": "KM12624 KM12621", "es12-dictaduras": "KM12624 KM12621", "es12-revoluciones": "KM12624 KM12621" } },
     { navn: "Litteratur, film og kunst", om: "Lese, se, tolke og fortelle hva du opplevde.", tegn: ["esbilder", "esverden", "kart"], ferd: {
       "es12-literatura": "KM12625 KM12621", "es12-poesia": "KM12625 KM12621", "es12-cuento": "KM12621 KM12625", "es12-cinearte": "KM12625 KM12620" } },
-    { navn: "Klar for eksamen", om: "Lytte, diskutere, presentere, lese og skrive på eksamensnivå.", tegn: ["spansk", "esbilder"], ferd: {
+    { navn: "Klar for eksamen", om: "Lytte, diskutere, presentere, lese og skrive på eksamensnivå.", tegn: ["spansk", "esbilder", "esverden"], ferd: {
       "es12-lytt": "KM12618 KM12626", "es12-debate": "KM12619 KM12620", "es12-presentar": "KM12620 KM12625", "es12-lese": "KM12621 KM12624", "es12-skrive": "KM12622", "es12-bilde": "KM12622 KM12620", "es12-eksamen": "KM12622 KM12626" } }
   ]
 });
