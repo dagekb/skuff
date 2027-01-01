@@ -120,8 +120,10 @@ main{max-width:1100px;margin:0 auto;padding:8px 16px 0}
 .dor-t b{display:block;font-weight:800;font-size:22px;line-height:1.1}
 .dor-t small{font-weight:600;color:var(--myk);font-size:16px}
 .dor .les{position:absolute;top:10px;right:10px}
+.dor>a>img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+@media (max-width:999px){.dorer.spillrad{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Det siste kortet står alene på raden, så det ligger bortover */
-.dor:last-child{grid-column:1/-1}.dor:last-child>a{flex-direction:row}.dor:last-child>a>svg{flex:0 0 min(46%,330px);width:auto;height:150px;min-height:0}.dor:last-child .dor-t{border-top:0;border-left:3px solid var(--strek);flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 20px}
+.dorer:not(.spillrad)>.dor:last-child{grid-column:1/-1}.dorer:not(.spillrad)>.dor:last-child>a{flex-direction:row}.dorer:not(.spillrad)>.dor:last-child>a>svg{flex:0 0 min(46%,330px);width:auto;height:150px;min-height:0}.dorer:not(.spillrad)>.dor:last-child .dor-t{border-top:0;border-left:3px solid var(--strek);flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 20px}
 @media (max-width:999px){.dorer{grid-template-columns:repeat(3,minmax(0,1fr))}.dor.bred{grid-column:1/-1}.dor.bred>a>svg{min-height:210px}}
 @media (max-width:620px){.dorer{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dor.bred>a>svg{min-height:170px}.dor>a>svg{min-height:104px}.dor-t{padding:6px 10px 8px}.dor-t b{font-size:19px}.dor-t small{font-size:14px}.dor .les{top:7px;right:7px}}
 .bok{font-size:22px;text-anchor:middle;stroke:none;fill:#1d1a2f}

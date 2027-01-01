@@ -48,6 +48,11 @@ const STEDER = [
   { id: "spill", navn: "Spill", hva: "Spill sammen med noen.", kort: "Leke sammen", href: "/spill/?fra=barn" }
 ];
 
+// Spillene til de minste (/spill/<mappe>/). Bildene lages av spill/lag/bilder.js.
+const SMAASPILL = [
+  { id: "reven", navn: "Hjelp reven hjem", hva: "Legg piler, så går reven dit du vil.", kort: "Legg piler og finn veien" }
+];
+
 function hilsen() {
   const t = new Date().getHours();
   return t < 5 ? "Hei" : t < 10 ? "God morgen" : t < 18 ? "Hei" : "God kveld";
@@ -74,7 +79,9 @@ VIS.hjem = () => {
     </div>
   </section>
   <h2 class="linje">Lær og lek</h2>
-  <div class="dorer">${STEDER.map((s, i) => `<div class="dor ${i === 0 ? "bred" : ""}"><a href="${s.href}" aria-label="${s.navn}. ${s.hva}">${TEGNING[s.id]}<span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>`;
+  <div class="dorer">${STEDER.map((s, i) => `<div class="dor ${i === 0 ? "bred" : ""}"><a href="${s.href}" aria-label="${s.navn}. ${s.hva}">${TEGNING[s.id]}<span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>
+  <h2 class="linje">Små spill</h2>
+  <div class="dorer spillrad">${SMAASPILL.map(s => `<div class="dor"><a href="/spill/${s.id}/?fra=barn" aria-label="${s.navn}. ${s.hva}"><img src="/spill/bilder/${s.id}.svg" alt="" width="240" height="150"><span class="dor-t"><b>${s.navn}</b><small>${s.kort}</small></span></a>${lesKnapp(s.navn + ". " + s.hva)}</div>`).join("")}</div>`;
 };
 LESE.hjem = () => { const n = nesteKort(); return `${hilsen()}${navnet() ? ", " + navnet() : ""}! I dag er det ${UKEDAG[new Date().getDay()]}. ${n ? "Nå er det: " + n.tekst + "." : ""} Hva vil du gjøre?`; };
 

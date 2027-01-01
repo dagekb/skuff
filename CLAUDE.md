@@ -484,6 +484,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil (Flagg, Mattestykker, Sjakk og Minesveiper også på hver sin enhet). `spill/index.html` er portalen med kort til hvert spill.
+- Spillene for de minste står først i portalen og under «Små spill» på Barnas side, se «Spill for de minste».
 - Spillene: `sjakk/`, `minesveiper/`, `fjellposten/`, `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
   `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/`, `flagg/` og `matte/`.
   Legges et spill til, må det også inn i portalen.
@@ -514,6 +515,21 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Timer når man spiller alene (eieren ba om den 23. desember 2026): `spill/timer.js` (`TIMER`) med Av, 10, 20, 30 eller 60 sekunder på hver oppgave, av fra start og husket
   per spill på enheten (`flagg-timer`, `matte-timer`). Går tiden ut, vises svaret, og oppgaven teller som bom. Rommene har sin egen klokke.
 - Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
+
+### Spill for de minste (fra 4 år)
+- Eieren spurte 30. desember 2026 om spill som passer for 4-åringer, og ba 1. januar 2027 om alle fire forslagene: Hjelp reven hjem (`reven/`), Vendespill, Isbutikken og Let i bildet, «og legg ut etter hvert».
+- De skal kunne spilles uten å kunne lese: tegninger, store knapper og en knapp som leser høyt på hver side. Ingenting er låst, feil er ufarlig, og lyspæra hjelper alltid videre.
+- Felles: `spill/smaa.js` (`SMAA`: toppen, ikoner, lyder, `SMAA.si()`, lagring, mynter med høyst 30 om dagen per spill, og boksen når noe er klart) og `spill/smaa.css`. Øk `?v=` i alle spillene som bruker dem.
+  `SMAA.si(tekst)` leser bare når stemmen er på, `SMAA.si(tekst, true)` når noen trykket. Lydene slås av med noteknappen (localStorage `smaa-lyd`).
+- Kom barnet fra Barnas side (`?fra=barn`), fører tilbakeknappen dit, ellers til Spill.
+- Nytt spill her: kort i `spill/index.html`, `SMAASPILL` i `barn/hjem.js`, `KILDER` og `MEDALJER` i `barn/skatter.js`, `NOKLER` i `barn/synk.js`, `KOPINOKLER` i `barn/voksne.js`, og bildet i `spill/lag/bilder.js` (kjør den, så kommer `spill/bilder/<spill>.svg`).
+- Figurene er `FIGUR` fra Barnas side. Nye tegninger har samme mørke strek.
+
+#### Hjelp reven hjem (skuff.no/spill/reven/)
+- Barnet legger piler, og reven går den veien. Åtte verdener med ti baner (`js/verden.js`): gå med en gang, legge piler, bekk og bro, bær, hopp, to og tre skritt, hele programmet om igjen, og å styre slik reven ser det.
+- `js/motor.js` er reglene (også i Node) og lyspæra (`hjelp()`). `js/tegn.js` tegner reven, huset og landskapene. `js/baner.js` er laget av `node spill/reven/lag/baner.js --vis` og skal ikke rettes for hånd. Id-ene er faste, for stjernene ligger på dem.
+- Stjerne = reven er hjemme, krone = med færrest mulig kort. localStorage `skuff-reven-v1` (`s`: 1 eller 2 per bane). Mynter med kilden `reven`: 2 for en ny bane og 1 for kronen.
+- `node spill/reven/test.js` prøver alle banene og hjelpen, og `… test.js side` spiller alle banene på selve siden.
 
 ### Puslespill (skuff.no/spill/puslespill/)
 - Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
