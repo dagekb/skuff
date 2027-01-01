@@ -179,8 +179,7 @@ const BOK = (() => {
           <li><b>Uten gitar</b> kan alt gjøres på skjermen. Bruk luftgitaren og rytmespillet i bilen.</li>
           <li><b>Stjerner:</b> tre når det nesten ikke er feil, men én stjerne er nok til å gå videre. Hver ny leksjon gir 5 mynter i skattkista, og hver stjerne gir 1.</li>
           <li>På norsk heter den sjuende tonen <b>H</b>. I engelske sangbøker står det B.</li></ul></div>
-        <div class="box"><h3>Start på nytt</h3><p class="small">Sletter stjerner, rekorder, dagbok og innstillinger i Gitarboka. Myntene i skattkista beholdes.</p><button type="button" class="pill" id="vNull">Nullstill Gitarboka</button><p class="small">Alt lagres i denne nettleseren. Er en voksen logget inn på Livsplanleggeren, følger fremgangen med til de andre enhetene.</p></div>
-        <p class="bunn"><a href="/">Til forsiden av skuff.no</a></p>`;
+        <div class="box"><h3>Start på nytt</h3><p class="small">Sletter stjerner, rekorder, dagbok og innstillinger i Gitarboka. Myntene i skattkista beholdes.</p><button type="button" class="pill" id="vNull">Nullstill Gitarboka</button><p class="small">Alt lagres i denne nettleseren. Er en voksen logget inn på Livsplanleggeren, følger fremgangen med til de andre enhetene.</p></div>`;
       $("vVenstre").checked = !!S.innst.venstre; $("vNavn").value = S.navn;
       $("vVenstre").onchange = e => settInnst("venstre", e.target.checked); $("vNavn").oninput = e => { S.navn = e.target.value.trim(); lagre(); };
       v.querySelectorAll("[data-p]").forEach(i => { i.value = S.premier[i.dataset.p] || ""; i.oninput = () => { S.premier[i.dataset.p] = i.value.trim(); lagre(); }; });

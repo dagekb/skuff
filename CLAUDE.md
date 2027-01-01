@@ -159,7 +159,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   til hva, og det folk gjør, lagres på brukeren så det er der neste gang de kommer.
 - **Barnas sider er åpne for alle voksne med konto, og de lager profiler til barna** (eieren ba om det 1. januar 2027: «hvem som helst kan opprette en konto på barnas sider», «det er en voksen som må opprette konto», «alder må tastes inn på
   hver av profilene», og den voksne «kan bestemme hva de enkelte profilene skal ha tilgang til. Som standard skal alt være slått på»).
-  - Sidene er `KO_BARNA` i `app/konto.php` og `BARNA` i `konto.js` (må være like). Alle over 18 med fødselsdato slipper inn der uten å vente, og eieren får ikke e-post før noen selv trykker «Be om tilgang» eller «Be om mer». Resten av skuff.no er som før.
+  - Sidene er `KO_BARNA` i `app/konto.php` og `BARNA` i `konto.js` (må være like). Alle over 18 med fødselsdato slipper inn der uten å vente, og eieren får ikke e-post.
+  - **De slipper ikke inn på resten av skuff.no, heller ikke forsiden** (eieren, samme dag: «de som oppretter konto skal ikkje få tilgang til skuff.no»). `bare` i `konto.js` er sann for kontoer som bare har sidene i `BARNA`, og profilene deres.
+    De får «Kontoen din gjelder for Barnas side», og ingen knapp for å be om mer. Eieren kan gi mer under Brukere på `/konto/`.
+  - **Barnas sider lenker aldri til skuff.no**, heller ikke for eieren (samme dag). Spill, Bokstaver og Barnas kokebok går tilbake til `/barn/`, og `/konto/` og 404-siden gjør det samme for dem som hører til der. `bokstaver/index.html` lages i det private repoet: lenken må rettes der også.
+ 
     Den som oppgir å være under 18, får ikke laget konto der (bare på Skolen). Alderen er det folk selv skriver; den kontrolleres ikke.
   - En profil er en egen rad i `ol_brukere` med `forelder` og `figur`, uten e-post og passord. Derfor er alt som lagres per bruker, adskilt av seg selv. Den arver tilgangen til kontoen (`ko_tilgang()`), minus `ko_tilgang.av`, som er sidene den voksne har slått av.
     `av` går foran alt, også pinkoden og at Skolen er åpen (`laast()` i `pinmur.js`). Nye sider er på av seg selv. Alderen er måned og år (siste dag i måneden lagres). Høyst ti profiler.
@@ -197,7 +201,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - **Skolen er åpen for alle** (eieren ba om det 28. desember 2026: «100% åpen», men «det må komme tydelig fram at fremdriften som skjer der forblir kun i nettleseren»).
   Åpne områder står i `AAPNE` i `pinmur.js` og `KO_AAPNE` i `app/konto.php`, som må være like. `PINMUR.kan(omraade)` sier om noen slipper inn på et område.
 - Muren viser innlogging, og pinkoden ligger bak «Bruk pinkode». En dialog siden åpner bak muren, blir ikke vist (`showModal` er stoppet), ellers kunne ingen trykke på innloggingen. Eieren kan slå pinkoden av under Innstillinger på `/konto/`. Da må alle ha konto.
-- `/pinmur.js?v=7` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+- `/pinmur.js?v=8` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
   ikke `konto/`, og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
@@ -655,6 +659,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
   Skatter, og «For voksne» bak et gangestykke (åpent i 5 min). Lenker aldri til voksensider. Barnet omtales nøytralt som «barnet»;
   navnet finnes bare i dataene (`SKATT.profil().navn`, som fylles ut fra profilen på kontoen). Dyret øverst bytter profil, og sider som er slått av for profilen, vises ikke (`faar()` i `hjem.js`).
+- Innloggingen (eieren ba 1. januar 2027 om en gøyere en, der man ser at det er Barnas side): `mur.js` og `mur.css` pynter låsen fra `/pinmur.js` bare her, med navnet, et landskap (natt i mørkt tema) og fire venner. Vennene lukker øynene når noen er i
+  passordfeltet, og blir lei seg når noe er feil. Skjemaet kommer fortsatt fra `/konto.js`, og `mur.js` leser aldri det som skrives. Bobla leses bare når noen trykker på lytteknappen.
 - Klassiske skript med felles globale navn, i denne rekkefølgen: `skatt.js`, `figur.js` (`FIGUR.svg(figur, {uttrykk, storrelse})`, brukes
   også av Stjernereisen: ikke endre navn eller format), `ikoner.js` (`IKON`), `ting.js` (`TING`), Livsplanleggerens `kalender.js`,
   `kjerne.js`, `hjem.js`, `dag.js`, `tid.js`, `netter.js`, `skatter.js`, `voksne.js`, `start.js`, `synk.js`. Fanene er adresser (`#hjem`,
@@ -919,7 +925,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `premier`, `egen` sang, `innst`, `navn`, `nullstilt`). Tall skal bare øke, så `synk.js` kan flette.
 - Mynter (`SKATT`, kilde `gitar`): 5 per ny leksjon, 1 per stjerne, 2 per ny sang, 15 per medalje, 50 for diplomet og 3 for en dag med
   minst fem minutter øving. Hver gis bare én gang.
-- Lenker til `/barn/`. Lenken til forsiden av skuff.no står bare under «For voksne» (bak et regnestykke).
+- Lenker til `/barn/`, aldri til forsiden av skuff.no.
 
 ## Fløyteboka (skuff.no/floyteboka/)
 - Kurs i sopranblokkfløyte for barn (eieren ba om det 22. desember 2026): 11 kapitler, 103 leksjoner, 46 sanger og 33 egne øvelser.

@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=7"></script>
+<script src="/pinmur.js?v=8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ikke funnet – skuff</title>
 <meta name="robots" content="noindex">
@@ -21,7 +21,8 @@
 <body>
   <div>
     <h1>Tom skuff</h1>
-    <p>Det ligger ingenting her. <a href="/">Til forsiden</a></p>
+    <p>Det ligger ingenting her. <a href="/" id="hjem">Til forsiden</a></p>
+    <script>/* Herfra går barnas sider tilbake til Barnas side, ikke til skuff.no */ if (/^\/(spill|barn|skriveboka|tegnebrettet|oppskrifter|pianoboka|gitarboka|floyteboka|bokstaver)(\/(?!18-pluss)|$)/.test(location.pathname)) { hjem.href = "/barn/"; hjem.textContent = "Til Barnas side"; } else if (/^\/skolen(\/|$)/.test(location.pathname)) { hjem.href = "/skolen/"; hjem.textContent = "Til Skolen"; }</script>
   </div>
 </body>
 </html>

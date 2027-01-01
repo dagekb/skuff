@@ -11,7 +11,7 @@ fs.writeFileSync(path.join(__dirname, "index.html"), `<!DOCTYPE html>
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<script src="/pinmur.js?v=7"></script>
+<script src="/pinmur.js?v=8"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Kunstverkene på Skolen</title>

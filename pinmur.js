@@ -1,11 +1,11 @@
 // Låsen for hele skuff.no: konto, eller pinkode så lenge eieren tillater det.
-// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=7"></script>
+// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=8"></script>
 //
 // Konto: /konto.js (lastes herfra) spør tjenesten hvem som er innlogget og hva de har tilgang til, og husker svaret i
 // localStorage («skuff-konto»). En godkjent bruker slipper inn på områdene eieren har krysset av for på skuff.no/konto/.
 // Pinkode: hver enhet husker riktig kode («skuff_pin»). Eieren kan slå pinkoden helt av på skuff.no/konto/. Byttes koden, får HASH ny
 // verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene. Noen sider kan åpnes med en egen kode, se EGNE, og merkes med
-// data-kode på skriptet: <script src="/pinmur.js?v=7" data-kode="spill"></script>. Hovedkoden åpner alt, den egne bare de merkede sidene.
+// data-kode på skriptet: <script src="/pinmur.js?v=8" data-kode="spill"></script>. Hovedkoden åpner alt, den egne bare de merkede sidene.
 // Åpne områder: det som står i AAPNE, kan alle bruke uten konto og kode (eieren åpnet Skolen 28. desember 2026).
 // Låsen hindrer vanlige besøkende i å se sidene. Filene ligger åpent på GitHub. Det som er lagret på brukerne, er ekte beskyttet på tjeneren.
 (function () {
@@ -28,7 +28,7 @@
   var skript = document.currentScript;
   var egen = EGNE[(skript && skript.getAttribute("data-kode")) || ""] || null;
 
-  // Området siden hører til: mappen, eller «voksenspill» for /spill/18-pluss/. Forsiden er tom tekst og åpen for alle som er sluppet inn.
+  // Området siden hører til: mappen, eller «voksenspill» for /spill/18-pluss/. Forsiden er tom tekst. Den er stengt for kontoer som bare har barnas sider («bare»).
   function omraadeFor(sti) { var d = String(sti).split("/")[1] || ""; return /^\/spill\/18-pluss(\/|$)/.test(sti) ? "voksenspill" : d === "stjernereisen" ? "skolen" : /\./.test(d) ? "" : d; }
   // «ok», «egen» og «aapen» slipper inn. Uten omr gjelder det siden man er på.
   function avgjor(omr) {
@@ -41,14 +41,14 @@
       if (k.mangler) return "fodt";   // fødselsdatoen
       if (k.skjult && k.skjult.indexOf(o) >= 0) return "ung";   // under 18: gjelder også om pinkoden er tastet
       if (k.av && k.av.indexOf(o) >= 0) return "av";   // en profil der den voksne har slått av siden
-      if (k.status === "aktiv") return !o || k.admin || k.omraader.indexOf("alt") >= 0 || k.omraader.indexOf(o) >= 0 ? "ok" : "nekt";
+      if (k.status === "aktiv") return (o ? k.admin || k.omraader.indexOf("alt") >= 0 || k.omraader.indexOf(o) >= 0 : !k.bare) ? "ok" : "nekt";
     }
     if (!k || k.pin !== false) { if (hent(NOKKEL) === HASH) return "ok"; if (egen && hent(egen.nokkel) === egen.hash) return "egen"; }
     return k && k.id ? "venter" : "inn";
   }
   var P = window.PINMUR = { omraade: omraadeFor(location.pathname), omraadeFor: omraadeFor, avgjor: avgjor, aapne: AAPNE, inne: function (s) { return s === "ok" || s === "egen" || s === "aapen"; }, kan: function (o) { return P.inne(avgjor(o)); }, pin: true, boks: null };
   P.svar = avgjor();
-  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=11"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
+  var kjs = document.createElement("script"); kjs.src = "/konto.js?v=12"; kjs.async = true; kjs.onerror = function () { if (mur) visPin(); };
   document.head.appendChild(kjs);
   if (P.svar === "ok" || P.svar === "aapen") return;
   if (P.svar === "egen") { rot.classList.add("pin-egen"); return; }   // siden kan skjule lenker til det som fortsatt er låst

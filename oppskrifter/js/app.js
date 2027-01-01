@@ -160,6 +160,4 @@ function rute(stille) {
 }
 let sistY = 0; window.addEventListener("scroll", () => { if (!location.hash.slice(1)) sistY = scrollY; }, { passive: true });
 window.addEventListener("hashchange", () => { const y = sistY, hjem = !location.hash.slice(1); rute(); if (hjem) scrollTo(0, y); });
-// Kommer barnet fra Barnas side, går lenken øverst tilbake dit så lenge fanen er åpen
-{ let fra = /[?&]fra=barn\b/.test(location.search); try { if (fra) { sessionStorage.setItem("oppskrifter-fra-barn", "1"); history.replaceState(null, "", location.pathname + location.hash); } else fra = !!sessionStorage.getItem("oppskrifter-fra-barn"); } catch (e) {} if (fra) { const a = $(".hjem"); a.href = "/barn/"; a.textContent = "← Barnas side"; } }
 antallListe(); rute(true); tikk();

@@ -1,0 +1,51 @@
+/* Innloggingen på Barnas side, se mur.js. Alt ligger inni låsen fra /pinmur.js, og skjemaet kommer fra /konto.js. */
+html body #pinmur.barnmur{--pm-bg:transparent;--pm-fg:#1d1a2f;--pm-dempet:#4b4870;--pm-linje:#eef9f4;--pm-kort:#fff;--pm-aksent:#0b6f8a;--pm-knapp:#1d1a2f;--pm-paa:#1d1a2f;--pm-feil:#b3261e;
+  --bm-flate:#fffdf7;--bm-kant:#1d1a2f;--bm-himmel:linear-gradient(#7fd4ff,#c9f1ff 55%,#eafaf0);--bm-b1:#9be8b4;--bm-b2:#7bdc8f;--bm-b3:#5ccb78;
+  font-family:"Baloo 2",system-ui,sans-serif;font-weight:500;padding:0;display:block;background:var(--bm-himmel)}
+html[data-tema="mork"] body #pinmur.barnmur{--pm-fg:#f3f1ff;--pm-dempet:#c6c9ea;--pm-linje:#3b4775;--pm-kort:#1b2a4d;--pm-aksent:#7fe0ff;--pm-feil:#ffb0a6;
+  --bm-flate:#25305a;--bm-kant:#0b0a1c;--bm-himmel:linear-gradient(#141b45,#2b3474 55%,#4a4b92);--bm-b1:#2f6b66;--bm-b2:#2a5c58;--bm-b3:#234d4b}
+@media (prefers-color-scheme:dark){html:not([data-tema="lys"]) body #pinmur.barnmur{--pm-fg:#f3f1ff;--pm-dempet:#c6c9ea;--pm-linje:#3b4775;--pm-kort:#1b2a4d;--pm-aksent:#7fe0ff;--pm-feil:#ffb0a6;
+  --bm-flate:#25305a;--bm-kant:#0b0a1c;--bm-himmel:linear-gradient(#141b45,#2b3474 55%,#4a4b92);--bm-b1:#2f6b66;--bm-b2:#2a5c58;--bm-b3:#234d4b}}
+
+/* Himmelen og bakkene */
+.bm-himmel{position:fixed;inset:0;overflow:hidden;pointer-events:none}.bm-himmel>svg{position:absolute}
+.bm-land{overflow:visible;left:0;bottom:0;width:100%;height:max(46%,300px)}.bm-b1{fill:var(--bm-b1)}.bm-b2{fill:var(--bm-b2)}.bm-b3{fill:var(--bm-b3)}
+.bm-sol{width:clamp(84px,14vw,150px);right:4%;top:2%}.bm-straler{transform-origin:80px 80px;animation:bm-snurr 40s linear infinite}.bm-maane{width:clamp(70px,11vw,120px);right:5%;top:3%;display:none}
+.bm-sky{width:clamp(90px,15vw,170px)}.bm-a{left:3%;top:5%;animation:bm-flyt 19s ease-in-out infinite alternate}.bm-b{left:58%;top:20%;width:clamp(60px,9vw,110px)!important;animation:bm-flyt 26s ease-in-out infinite alternate-reverse}.bm-c{left:42%;top:5%;width:clamp(50px,8vw,100px)!important;animation:bm-flyt 23s ease-in-out infinite alternate}
+.bm-venner .fig-z{display:none}.bm-stjerner{display:none}.bm-stjerner i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff6cf;animation:bm-blink 3.6s ease-in-out infinite}
+html[data-tema="mork"] .bm-maane,html[data-tema="mork"] .bm-stjerner{display:block}html[data-tema="mork"] .bm-sol{display:none}html[data-tema="mork"] .bm-sky{opacity:.22}html[data-tema="mork"] .bm-land>g{filter:brightness(.7)}
+@media (prefers-color-scheme:dark){html:not([data-tema="lys"]) .bm-maane,html:not([data-tema="lys"]) .bm-stjerner{display:block}html:not([data-tema="lys"]) .bm-sol{display:none}html:not([data-tema="lys"]) .bm-sky{opacity:.22}html:not([data-tema="lys"]) .bm-land>g{filter:brightness(.7)}}
+
+/* Navnet, bobla og vennene */
+.bm-inn{position:relative;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.bm-topp{text-align:center;width:100%;max-width:460px}
+html body #pinmur.barnmur h1{margin:0;font-size:clamp(46px,14vw,72px);line-height:.95;font-weight:800;letter-spacing:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .26em;
+  text-shadow:3px 0 #1d1a2f,-3px 0 #1d1a2f,0 3px #1d1a2f,0 -3px #1d1a2f,2px 2px #1d1a2f,-2px 2px #1d1a2f,2px -2px #1d1a2f,-2px -2px #1d1a2f,0 7px #1d1a2f!important}
+.bm-ord{white-space:nowrap}.bm-ord span{display:inline-block;transform:rotate(var(--v));margin:0 .025em}
+.bm-boble{position:relative;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:4px 6px 4px 18px;min-height:48px;box-sizing:border-box;border:3px solid #1d1a2f;border-radius:26px;background:#fff;color:#1d1a2f;font-size:20px;font-weight:700;line-height:1.15;user-select:none;-webkit-user-select:none}
+.bm-boble::after{content:"";position:absolute;left:50%;bottom:-12px;width:18px;height:18px;margin-left:-9px;box-sizing:border-box;background:#fff;border:solid #1d1a2f;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.bm-boble button{width:44px;height:44px;flex:none;padding:9px;border:0;border-radius:50%;background:#ffd23f;color:#1d1a2f;cursor:pointer;touch-action:manipulation}.bm-boble button[hidden]{display:none}.bm-boble:has(button[hidden]){padding-right:18px}.bm-boble button:focus-visible{outline:3px solid #0b6f8a;outline-offset:2px}
+.bm-venner{display:flex;justify-content:center;align-items:flex-end;margin:12px auto -22px;padding:0 6px}.bm-venner button{flex:1 1 0;min-width:0;max-width:112px;margin:0 -4px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.bm-venner button:nth-child(even){transform:translateY(-8px)}
+
+/* Kortet med skjemaet */
+html body #pinmur.barnmur .pm-boks{position:relative;max-width:440px;margin:0;box-sizing:border-box;padding:18px 20px 16px;border:4px solid var(--bm-kant);border-radius:30px;background:var(--bm-flate);box-shadow:0 8px 0 var(--bm-kant)}
+#pinmur.barnmur .pm-ikon{display:none}#pinmur.barnmur .pm-konto{margin-top:0;min-height:0}#pinmur.barnmur .pm-konto:empty{min-height:220px}
+#pinmur.barnmur .ko,#pinmur.barnmur .ko-ark,#pinmur.barnmur .ko-ark h2{font-family:inherit}#pinmur.barnmur .ko-t{font-size:17px;line-height:1.35}#pinmur.barnmur .ko label{font-size:16px;font-weight:700}#pinmur.barnmur .ko form{gap:10px}
+#pinmur.barnmur .ko input{border:3px solid var(--bm-kant);border-radius:16px;padding:8px 14px}#pinmur.barnmur .ko input:focus-visible{outline:4px solid #5ab0ff;outline-offset:1px}
+#pinmur.barnmur .ko .ko-kn{min-height:54px;border:3px solid #1d1a2f;border-radius:18px;background:#6fe08a;color:#1d1a2f;font-size:20px;font-weight:800;box-shadow:0 5px 0 #1d1a2f}#pinmur.barnmur .ko .ko-kn.lys{background:#ffd23f;color:#1d1a2f;border-color:#1d1a2f}
+#pinmur.barnmur .ko .ko-kn:active{transform:translateY(4px);box-shadow:0 1px 0 #1d1a2f}#pinmur.barnmur .ko .ko-lenker{margin-top:12px}#pinmur.barnmur .ko .ko-liten{margin-top:8px}
+#pinmur.barnmur .ko .ko-hode,#pinmur.barnmur .ko .ko-konto{border:3px solid var(--bm-kant);border-radius:20px;box-shadow:0 5px 0 var(--bm-kant);font-weight:700}#pinmur.barnmur .ko .ko-hode:active,#pinmur.barnmur .ko .ko-konto:active{transform:translateY(4px);box-shadow:0 1px 0 var(--bm-kant)}
+#pinmur.barnmur .ko-fam li:nth-child(4n+1) i{background:#ffe3f0}#pinmur.barnmur .ko-fam li:nth-child(4n+2) i{background:#dcefff}#pinmur.barnmur .ko-fam li:nth-child(4n+3) i{background:#fff6cf}#pinmur.barnmur .ko-fam li:nth-child(4n) i{background:#e3f9d8}#pinmur.barnmur .ko-hode i{color:#1d1a2f}
+#pinmur.barnmur .ko-ark{background:var(--bm-flate);border:4px solid var(--bm-kant);border-radius:28px;font-weight:500}
+#pinmur.barnmur .pm-tekst{font-size:20px;font-weight:700;color:var(--pm-fg)}#pinmur.barnmur .pm-tekst.pm-feil{color:var(--pm-feil)}#pinmur.barnmur .pm-prikker{margin:14px 0 18px}#pinmur.barnmur .pm-prikker span{width:18px;height:18px;border-width:3px}#pinmur.barnmur .pm-prikker span.pa{background:#ff8fc4;border-color:#1d1a2f}
+#pinmur.barnmur .pm-taster{gap:12px}#pinmur.barnmur .pm-taster button:not(.pm-slett){border:3px solid #1d1a2f;color:#1d1a2f;font-weight:800;box-shadow:0 4px 0 #1d1a2f;background:#5ab0ff}#pinmur.barnmur .pm-taster button:nth-child(4n+2):not(.pm-slett){background:#ffd23f}#pinmur.barnmur .pm-taster button:nth-child(4n+3):not(.pm-slett){background:#ff8fc4}#pinmur.barnmur .pm-taster button:nth-child(4n):not(.pm-slett){background:#6fe08a}
+#pinmur.barnmur .pm-taster button:not(.pm-slett):active{transform:translateY(3px);box-shadow:0 1px 0 #1d1a2f}
+
+@media (max-width:699px){.bm-sol{width:92px;right:-24px;top:-22px}.bm-maane{width:58px;right:4px;top:4px}.bm-a{left:-28px;top:0}.bm-b,.bm-c{display:none}.bm-inn{padding-top:calc(34px + env(safe-area-inset-top))}}
+/* iPad på høykant: større venner. Liggende: vennene til venstre og kortet til høyre */
+@media (min-width:700px){.bm-topp{max-width:620px}html body #pinmur.barnmur h1{font-size:88px}.bm-venner{max-width:440px}.bm-venner button{max-width:150px}.bm-boble{font-size:23px;margin-top:20px}}
+@media (min-width:700px) and (orientation:landscape){.bm-inn{flex-direction:row;gap:clamp(20px,4vw,70px);padding-left:clamp(20px,4vw,60px);padding-right:clamp(20px,4vw,60px)}.bm-topp{flex:1 1 0;min-width:0}html body #pinmur.barnmur h1{font-size:clamp(50px,8.4vw,108px)}html body #pinmur.barnmur .pm-boks{flex:0 1 420px}.bm-venner{max-width:none;margin:18px auto 0}}
+@media (max-height:500px) and (orientation:landscape){html body #pinmur.barnmur h1{font-size:44px}.bm-venner button{max-width:84px}.bm-boble{margin-top:10px;font-size:18px}}
+
+@keyframes bm-snurr{to{transform:rotate(360deg)}}@keyframes bm-flyt{to{transform:translateX(60px)}}@keyframes bm-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.bm-himmel *{animation:none!important}}

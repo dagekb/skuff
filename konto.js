@@ -46,7 +46,7 @@ window.KONTO = (() => {
   let ko = hentKo(meg.id);
   function husk(d) {
     const id = d.innlogget ? d.id : 0; if (id !== (meg.id || 0)) { gjemKo(); ko = hentKo(id); if (meg.under18) sett("skuff_pin"); try { ["skuff-spill-lastet", "skuff-synk-lastet"].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } } // etter en på under 18 må pinkoden tastes på nytt
-    meg = { id, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], mangler: !!d.mangler, under18: !!d.under18, voksen: !!d.voksen, skjult: d.skjult || [], av: d.av || [], profil: !!d.profil, figur: d.figur || "", bedt: !!d.bedt, kontoer: d.kontoer || [], pin: d.pin !== undefined ? d.pin : meg.pin };
+    meg = { id, navn: d.navn || "", status: d.status || "", admin: !!d.admin, eier: !!d.eier, omraader: d.omraader || [], mangler: !!d.mangler, under18: !!d.under18, voksen: !!d.voksen, skjult: d.skjult || [], av: d.av || [], profil: !!d.profil, figur: d.figur || "", bedt: !!d.bedt, bare: !!d.innlogget && !d.admin && (d.omraader || []).every(o => BARNA.includes(o)), kontoer: d.kontoer || [], pin: d.pin !== undefined ? d.pin : meg.pin };
     sett("skuff-konto", JSON.stringify(meg)); if (id) byttBruker(id); document.dispatchEvent(new Event("konto"));
   }
   // Har noen byttet konto i en annen fane, starter denne på nytt. Det siden har i minnet, hører til den forrige og skal ikke lagres.
@@ -149,7 +149,7 @@ window.KONTO = (() => {
     const d = await kall("ut", alle ? { alle: true } : {}); runde++; ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil", "lpl_varsling", "lpl_inn"].forEach(k => sett(k)); husk({ innlogget: false, kontoer: d.kontoer }); return true;
   }
   function visMur() {
-    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp(meg.profil ? "Bytt profil" : "Bytt konto", "ko-l", velger), hjem = () => { const f = el("a", "ko-l", "Til forsiden"); f.href = "/"; return f; };
+    if (!MUR || !MUR.boks) return; stil(); const b = MUR.boks, s = MUR.svar, p = MUR.pin && meg.pin !== false, pinl = () => knapp("Bruk pinkode", "ko-l", () => MUR.visPin()), byttk = () => knapp(meg.profil ? "Bytt profil" : "Bytt konto", "ko-l", velger), tilBarn = BARNA.includes(OMR) || meg.bare || meg.profil && meg.under18, hjem = klasse => tilBarn && !MUR.kan("barn") ? "" : knapp(tilBarn ? "Til Barnas side" : "Til forsiden", klasse || "ko-l", () => { location.href = tilBarn ? "/barn/" : "/"; });
     MUR.visKonto(); b.className = "pm-konto ko";
     const barna = BARNA.includes(OMR);
     if (s === "inn") return (meg.kontoer || []).length ? kontoliste(b, p ? [pinl] : []) : skjema(b, etterInn(b), p ? [pinl] : [], !barna ? {} : { stor: true, tekst: "Kontoen er gratis og uten reklame.",
@@ -159,6 +159,7 @@ window.KONTO = (() => {
     if (s === "ung") { t.textContent = `${NAVN[OMR] || "Denne siden"} er bare for dem over 18 år.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
     if (s === "av") { t.textContent = `${NAVN[OMR] || "Denne siden"} er slått av for ${meg.navn}. Den voksne kan slå det på igjen på kontosiden.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
     if (s === "venter" && barna && meg.under18) { t.textContent = `Hei, ${meg.navn}! Be en voksen lage en konto her. Da kan de lage en profil til deg.`; l.append(...(p ? [pinl()] : []), byttk()); return b.replaceChildren(t, l); }
+    if (s === "nekt" && meg.bare) { t.textContent = `Hei, ${meg.navn}! Kontoen din gjelder for Barnas side.`; l.append(byttk()); return b.replaceChildren(t, hjem("ko-kn"), l); } // de som lager konto selv, slipper ikke inn på resten av skuff.no
     if (s === "nekt" && meg.profil) { t.textContent = `${NAVN[OMR] || "Denne siden"} er ikke med i kontoen deres.`; l.append(hjem(), byttk()); return b.replaceChildren(t, l); }
     if (s === "nekt") { t.textContent = `Hei, ${meg.navn}! Du har ikke tilgang til ${NAVN[OMR] || "denne siden"}.`; const be = knapp("Be om tilgang", "ko-kn", async () => { be.disabled = true; try { await kall("be", { omraade: OMR }); be.textContent = "Eieren har fått beskjed"; } catch (e) { be.disabled = false; be.textContent = e.message; } }); kn.push(be); l.append(hjem()); }
     else if (s === "sperret") t.textContent = "Kontoen din er stengt for skuff.no. Snakk med eieren hvis det er feil.";
