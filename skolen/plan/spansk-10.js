@@ -21,9 +21,9 @@ plan("spansk", 10, {
   ],
   ikke: [
     ["Bruke konjunktiv ({es:subjuntivo}) fritt, som i {es:quiero que vengas}", 11],
-    ["Fortelle hva som ville ha skjedd, med {es:condicional} og {es:pluscuamperfecto}", 12],
+    ["Si hva du ville gjort, med {es:condicional}", 11],
     ["Drøfte samfunnsspørsmål i lengre tekster på spansk", 12],
-    ["Lese hele romaner og analysere litteratur på spansk", 13]
+    ["Lese dikt og noveller på spansk og tolke virkemidlene", 12]
   ],
   kap: [
     { navn: "Fortelle om det som har skjedd", om: "Tre fortider, når du bruker hver av dem, og ordene som viser når noe skjedde.", tegn: ["spansk", "esbilder"], ferd: {
